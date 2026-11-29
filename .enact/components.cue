@@ -191,8 +191,9 @@ pipeline: {
 					tasks: [{command: "pnpm --filter @repo/eslint-plugin run build"}]
 				}
 				test: {
-					name:  "run eslint-plugin tests"
-					needs: ["build"]
+					name:        "run eslint-plugin tests"
+					needs:       ["build"]
+					recorded_by: ["enact-node", "enact-trace"]
 					tasks: [{
 						command: "\"$ENACT_EXE\" helper vitest --arg=--coverage.enabled=false {relative_targets}"
 						env: {
@@ -230,10 +231,11 @@ pipeline: {
 					tasks: [{command: "pnpm --filter @langfuse/icons run typecheck"}]
 				}
 				test: {
-					name:  "Run icons package tests"
-					needs: ["build"]
+					name:        "Run icons package tests"
+					needs:       ["build"]
+					recorded_by: ["enact-node", "enact-trace"]
 					tasks: [{
-						command: "sh -c 'if [ -n \"${ENACT_COLLECT_ONLY:-}\" ]; then printf \"%s\\n\" \"$@\"; else exec node --import tsx --test \"$@\"; fi' sh {relative_targets}"
+						command: "sh -c 'if [ \"$#\" -eq 0 ]; then set -- tests/*.test.tsx; fi; if [ -n \"${ENACT_COLLECT_ONLY:-}\" ]; then printf \"%s\\n\" \"$@\"; else exec node --import tsx --test \"$@\"; fi' sh {relative_targets}"
 						timeout: "15m"
 					}]
 				}
@@ -247,6 +249,7 @@ pipeline: {
 			watch_paths: ["packages/in-app-agent-sandbox-runtime/**"]
 			depends_on: ["@repo/typescript-config", "js-root"]
 			recorder: "own_linux"
+			recorded_by: ["enact-node", "enact-trace"]
 			target_scope: {
 				tests: ["packages/in-app-agent-sandbox-runtime/**/*.test.ts"]
 				exclude: ["packages/in-app-agent-sandbox-runtime/tests/**"]
@@ -350,6 +353,7 @@ pipeline: {
 					name:             "run shared tests"
 					environment_file: ".enact/env/pg-redis/enve.cue"
 					needs:            ["build"]
+					recorded_by:      ["enact-node", "enact-trace"]
 					tasks: [{
 						command: "\"$ENACT_EXE\" helper vitest {relative_targets}"
 						timeout: "15m"
@@ -455,11 +459,12 @@ pipeline: {
 					}]
 				}
 				test_client: {
-					name:     "run web Vitest client suite"
-					services: false
-					shards:   4
-					recorder: "own_linux"
-					needs:    ["@langfuse/icons:build", "@langfuse/shared:build"]
+					name:        "run web Vitest client suite"
+					services:    false
+					shards:      4
+					recorder:    "own_linux"
+					recorded_by: ["enact-node", "enact-trace"]
+					needs:       ["@langfuse/icons:build", "@langfuse/shared:build"]
 					resources: {
 						cpus:      2
 						memory_mb: 4096
@@ -484,8 +489,9 @@ pipeline: {
 					name:             "run web Vitest server suite"
 					environment_file: ".enact/env/services/enve.cue"
 					shards:           8
-					recorder: "own_linux"
-					needs:    ["@langfuse/icons:build", "@langfuse/shared:build"]
+					recorder:         "own_linux"
+					recorded_by:      ["enact-node", "enact-trace"]
+					needs:            ["@langfuse/icons:build", "@langfuse/shared:build"]
 					resources: {
 						cpus:      2
 						memory_mb: 5120
@@ -650,6 +656,7 @@ pipeline: {
 				test: {
 					name:             "run tests"
 					environment_file: ".enact/env/services/enve.cue"
+					recorded_by:      ["enact-node", "enact-trace"]
 					resources: {
 						cpus:      2
 						memory_mb: 5120
@@ -704,8 +711,9 @@ pipeline: {
 					name:             "run web HTTP API and server e2e suite"
 					environment_file: ".enact/env/services/enve.cue"
 					shards:           4
-					recorder: "own_linux"
-					needs:    ["web:build", "worker:build"]
+					recorder:         "own_linux"
+					recorded_by:      ["enact-node", "enact-trace"]
+					needs:            ["web:build", "worker:build"]
 					target_scope: {
 						tests: [
 							"web/src/__tests__/server/annotation-queue-assignments-api.servertest.ts",
@@ -805,6 +813,7 @@ pipeline: {
 			workspace_scope: include: [".agents/config.json", "packages/shared/src/server/llm/types.ts"]
 			depends_on: ["js-root"]
 			recorder: "trace"
+			recorded_by: ["enact-node", "enact-trace"]
 			target_scope: tests: ["scripts/model-price-audit/*.test.mjs"]
 			test: {
 				name: "Run root price audit script tests"

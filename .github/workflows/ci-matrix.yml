@@ -425,7 +425,7 @@ jobs:
       run: |
         set -euo pipefail
         mkdir -p bin/linux-x86_64
-        base="https://github.com/tonky/langfuse/releases/download/enact-bin-62820c4e7448f4a1"
+        base="https://github.com/tonky/langfuse/releases/download/enact-bin-7bf3b4dff3a4409e"
         curl -fsSL "$base/enact-linux-x86_64" -o bin/linux-x86_64/enact & _enact_fetch_p1=$!
         curl -fsSL "$base/enve-linux-x86_64" -o bin/linux-x86_64/enve & _enact_fetch_p2=$!
         curl -fsSL "$base/enact-ebpf-loader-linux-x86_64" -o bin/linux-x86_64/enact-ebpf-loader & _enact_fetch_p3=$!
@@ -1158,7 +1158,6 @@ jobs:
         retention-days: "1"
     - name: Upload Recorded Footprints
       if: ${{ (success() && (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref != github.event.repository.default_branch || github.event_name == 'workflow_dispatch' && inputs.warm_reach == 'true' && inputs.control_pin_required != 'true' && github.ref_name == github.event.repository.default_branch)) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
-      continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: ignore
@@ -1167,7 +1166,6 @@ jobs:
         retention-days: "1"
     - name: Upload No-Delta Disposition
       if: ${{ (success() && (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref != github.event.repository.default_branch || github.event_name == 'workflow_dispatch' && inputs.warm_reach == 'true' && inputs.control_pin_required != 'true' && github.ref_name == github.event.repository.default_branch)) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
-      continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
         if-no-files-found: ignore

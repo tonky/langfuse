@@ -636,7 +636,7 @@ jobs:
       run: |
         set -euo pipefail
         mkdir -p bin/linux-x86_64
-        base="https://github.com/tonky/langfuse/releases/download/enact-bin-62820c4e7448f4a1"
+        base="https://github.com/tonky/langfuse/releases/download/enact-bin-7bf3b4dff3a4409e"
         curl -fsSL "$base/enact-linux-x86_64" -o bin/linux-x86_64/enact & _enact_fetch_p1=$!
         curl -fsSL "$base/enve-linux-x86_64" -o bin/linux-x86_64/enve & _enact_fetch_p2=$!
         curl -fsSL "$base/enact-ebpf-loader-linux-x86_64" -o bin/linux-x86_64/enact-ebpf-loader & _enact_fetch_p3=$!
@@ -1135,7 +1135,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "matrix" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "matrix" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_icons__build" 'if has($k) then "true" else "false" end')
@@ -1344,7 +1347,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_native__build__lang_132f698f" 'if has($k) then "true" else "false" end')
@@ -1371,7 +1377,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_native__build__lang_132f698f" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_native__build__lang_132f698f" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build" 'if has($k) then "true" else "false" end')
@@ -1398,7 +1407,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583" 'if has($k) then "true" else "false" end')
@@ -1425,7 +1437,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build" 'if has($k) then "true" else "false" end')
@@ -1452,7 +1467,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a" 'if has($k) then "true" else "false" end')
@@ -1479,7 +1497,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build" 'if has($k) then "true" else "false" end')
@@ -1506,7 +1527,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build__repo_eslint_plugin__build" 'if has($k) then "true" else "false" end')
@@ -1533,7 +1557,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build__repo_eslint_plugin__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build__repo_eslint_plugin__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__repo_eslint_plugin__build" 'if has($k) then "true" else "false" end')
@@ -1560,7 +1587,10 @@ jobs:
           stage_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__repo_eslint_plugin__build" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__")' | paste -sd ',' -)
           if [ -n "$stage_shards" ]; then
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
-            expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_shards"
+            stage_recording_shards=$(printf '%s' "$expected_json" | jq -r --arg k "built__repo_eslint_plugin__build" --argjson non_rec "${ENACT_GATE_NON_RECORDING_SCOPES:-[]}" '(.[$k] // [])[] | select(. != "" and . != "__MISSING_TASK_ID__") | select(. as $s | ($non_rec | any(. as $p | $s == $p or ($s | startswith($p + "-")))) | not)' | paste -sd ',' -)
+            if [ -n "$stage_recording_shards" ]; then
+              expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
+            fi
           fi
         fi
         artifacts_json=""
@@ -1673,6 +1703,10 @@ jobs:
           fi
           expected_scopes_json=$(printf '%s' "$recorded_scopes" | tr ',' '\n' | awk 'NF' | jq -R . | jq -cs 'unique')
           idle_scopes_json=$(printf '%s' "$idle_scopes" | tr ',' '\n' | awk 'NF' | jq -R . | jq -cs 'unique')
+          expected_recorders_json="${ENACT_GATE_EXPECTED_RECORDERS:-}"
+          [ -n "$expected_recorders_json" ] || expected_recorders_json='[]'
+          scope_recorders_json="${ENACT_GATE_SCOPE_RECORDERS:-}"
+          [ -n "$scope_recorders_json" ] || scope_recorders_json='{}'
           jq -n \
             --argjson run_id "${GITHUB_RUN_ID}" \
             --argjson run_attempt "${GITHUB_RUN_ATTEMPT:-1}" \
@@ -1683,7 +1717,9 @@ jobs:
             --argjson tested_parents "$tested_parents" \
             --argjson expected_scopes "$expected_scopes_json" \
             --argjson idle_scopes "$idle_scopes_json" \
-            '{run_id: $run_id, run_attempt: $run_attempt, head_sha: $head_sha, selection_artifact_id: $selection_artifact_id, selection_artifact_digest: $selection_artifact_digest, tested_tree_sha: $tested_tree_sha, tested_parents: $tested_parents, expected_scopes: $expected_scopes, idle_scopes: $idle_scopes, expected_recorders: []}' \
+            --argjson expected_recorders "$expected_recorders_json" \
+            --argjson scope_recorders "$scope_recorders_json" \
+            '($expected_scopes | reduce .[] as $s ({}; ([($scope_recorders | to_entries[] | select(.key as $k | $s == $k or ($s | startswith($k + "-"))))] | sort_by(-(.key | length)) | .[0]) as $hit | if $hit != null then .[$s] = $hit.value else . end)) as $by_scope | {run_id: $run_id, run_attempt: $run_attempt, head_sha: $head_sha, selection_artifact_id: $selection_artifact_id, selection_artifact_digest: $selection_artifact_digest, tested_tree_sha: $tested_tree_sha, tested_parents: $tested_parents, expected_scopes: $expected_scopes, idle_scopes: $idle_scopes, expected_recorders: $expected_recorders, expected_recorders_by_scope: $by_scope}' \
             > "${RUNNER_TEMP}/enact-gate-attestation.json"
         fi
         echo "enact-gate: all required stages passed"
@@ -1691,8 +1727,11 @@ jobs:
         ENACT_GATE_DETECT_RESULT: ${{ needs.detect.result }}
         ENACT_GATE_EMPTY_PLAN: ${{ needs.detect.outputs.empty_plan }}
         ENACT_GATE_EXPECTED: ${{ needs.detect.outputs.gate_expected }}
+        ENACT_GATE_EXPECTED_RECORDERS: "[\"enact-trace\"]"
         ENACT_GATE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        ENACT_GATE_NON_RECORDING_SCOPES: "[]"
         ENACT_GATE_REQUIRE_FOOTPRINTS: ${{ (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch || github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref != github.event.repository.default_branch || github.event_name == 'workflow_dispatch' && inputs.warm_reach == 'true' && inputs.control_pin_required != 'true' && github.ref_name == github.event.repository.default_branch) && 'true' || 'false' }}
+        ENACT_GATE_SCOPE_RECORDERS: "{\"ai-gateway\":[\"enact-trace\"],\"ai-gateway-test\":[\"enact-trace\"],\"langfuse\":[\"enact-node\",\"enact-trace\"],\"langfuse-icons\":[\"enact-node\",\"enact-trace\"],\"langfuse-icons-test\":[\"enact-node\",\"enact-trace\"],\"langfuse-native\":[\"enact-trace\"],\"langfuse-native-test\":[\"enact-trace\"],\"langfuse-shared\":[\"enact-node\",\"enact-trace\"],\"langfuse-shared-test\":[\"enact-node\",\"enact-trace\"],\"langfuse-test\":[\"enact-node\",\"enact-trace\"],\"repo-eslint-plugin\":[\"enact-node\",\"enact-trace\"],\"repo-eslint-plugin-test\":[\"enact-node\",\"enact-trace\"],\"repo-in-app-agent-sandbox-runtime\":[\"enact-node\",\"enact-trace\"],\"repo-in-app-agent-sandbox-runtime-test\":[\"enact-node\",\"enact-trace\"],\"web\":[\"enact-node\",\"enact-trace\"],\"web-api\":[\"enact-node\",\"enact-trace\"],\"web-api-test\":[\"enact-node\",\"enact-trace\"],\"web-test\":[\"enact-node\",\"enact-trace\"],\"web-test_client\":[\"enact-node\",\"enact-trace\"],\"worker\":[\"enact-node\",\"enact-trace\"],\"worker-test\":[\"enact-node\",\"enact-trace\"]}"
         ENACT_GATE_STAGE_0_RESULT: ${{ needs.test.result }}
         ENACT_GATE_STAGE_10_RESULT: ${{ needs.test-built--langfuse-icons--build--langfuse-shared--build.result }}
         ENACT_GATE_STAGE_11_RESULT: ${{ needs.test-built--langfuse-icons--build--langfuse-shared--build--repo-bf8d6583.result }}
@@ -2080,7 +2119,7 @@ jobs:
       run: |
         set -euo pipefail
         mkdir -p bin/linux-x86_64
-        base="https://github.com/tonky/langfuse/releases/download/enact-bin-62820c4e7448f4a1"
+        base="https://github.com/tonky/langfuse/releases/download/enact-bin-7bf3b4dff3a4409e"
         curl -fsSL "$base/enact-linux-x86_64" -o bin/linux-x86_64/enact & _enact_fetch_p1=$!
         curl -fsSL "$base/enve-linux-x86_64" -o bin/linux-x86_64/enve & _enact_fetch_p2=$!
         curl -fsSL "$base/enact-ebpf-loader-linux-x86_64" -o bin/linux-x86_64/enact-ebpf-loader & _enact_fetch_p3=$!
