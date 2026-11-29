@@ -25,7 +25,7 @@ pipeline: {
 			fetch: """
 				set -euo pipefail
 				mkdir -p bin/linux-x86_64
-				base="https://github.com/tonky/langfuse/releases/download/enact-bin-7bf3b4dff3a4409e"
+				base="https://github.com/tonky/langfuse/releases/download/enact-bin-85584d240b6bb8b2"
 				curl -fsSL "$base/enact-linux-x86_64" -o bin/linux-x86_64/enact
 				curl -fsSL "$base/enve-linux-x86_64" -o bin/linux-x86_64/enve
 				curl -fsSL "$base/enact-ebpf-loader-linux-x86_64" -o bin/linux-x86_64/enact-ebpf-loader

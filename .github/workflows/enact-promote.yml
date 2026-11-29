@@ -20,9 +20,9 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     env:
-      ENACT_BIN_TAG: enact-bin-7bf3b4dff3a4409e
-      ENACT_BIN_SHA256: 0c053beba6837aad0892bc85c0b357cdb88e92f8be8897c57fa157799159d02c
-      ENACT_WORKFLOW_SHA256: sha256:c19abdd955de84c8ff978f648e95ff7ce543f071e3fedd6e4c9675c227f6f259
+      ENACT_BIN_TAG: enact-bin-85584d240b6bb8b2
+      ENACT_BIN_SHA256: d9865d66318e52eadd944606497317b4d7ffb03d5be4eaf5e6ed0a977809a5bd
+      ENACT_WORKFLOW_SHA256: sha256:70c5c7cd5ac01e51a01a28ebeb2330f935f284d758ea65fca9f0397d4b9523e1
     steps:
       - name: Fetch and verify enact binary
         timeout-minutes: 5
@@ -61,8 +61,20 @@ jobs:
             exit 0
           fi
 
-          runs_json=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${pr_head_sha}&event=pull_request&status=completed&per_page=100")
-          run_entry=$(printf '%s' "$runs_json" | jq -c '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml" and .conclusion == "success")] | sort_by(.run_number, .run_attempt) | last // empty')
+          run_entry=""
+          for attempt_i in $(seq 1 10); do
+            runs_json=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${pr_head_sha}&event=pull_request&per_page=100")
+            run_entry=$(printf '%s' "$runs_json" | jq -c '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml" and .status == "completed" and .conclusion == "success")] | sort_by(.run_number, .run_attempt) | last // empty')
+            if [ -n "$run_entry" ]; then
+              break
+            fi
+            in_flight=$(printf '%s' "$runs_json" | jq -r '[.workflow_runs[] | select(.path == ".github/workflows/ci.yml" and (.status == "in_progress" or .status == "queued"))] | length')
+            if [ "${in_flight:-0}" -eq 0 ] || [ "$attempt_i" -eq 10 ]; then
+              break
+            fi
+            echo "enact-promote: waiting for in-progress .github/workflows/ci.yml run on ${pr_head_sha} (attempt ${attempt_i}/10)..."
+            sleep 10
+          done
           if [ -z "$run_entry" ]; then
             echo "::error::enact-promote: no green .github/workflows/ci.yml pull_request run found for PR head ${pr_head_sha}" >&2
             exit 1
