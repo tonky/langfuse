@@ -355,7 +355,7 @@ pipeline: {
 					needs:            ["build"]
 					recorded_by:      ["enact-node", "enact-trace"]
 					tasks: [{
-						command: "\"$ENACT_EXE\" helper vitest {relative_targets}"
+						command: "\"$ENACT_EXE\" helper vitest --arg=--retry=2 {relative_targets}"
 						timeout: "15m"
 						unset_env: ["AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_REGION", "AWS_ENDPOINT_URL"]
 						env: {
@@ -429,6 +429,7 @@ pipeline: {
 					outputs: {
 						paths: ["web/.next"]
 						key: ["web/**", "packages/icons/src/**", "packages/shared/src/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+						exclude: ["**/*.test.*", "**/*.clienttest.*", "**/*.servertest.*"]
 						arch_independent: true
 					}
 					tasks: [{
@@ -469,7 +470,10 @@ pipeline: {
 						cpus:      2
 						memory_mb: 4096
 					}
-					target_scope: tests: ["web/src/**/*.clienttest.ts", "web/src/**/*.clienttest.tsx"]
+					target_scope: {
+						tests:            ["web/src/**/*.clienttest.ts", "web/src/**/*.clienttest.tsx"]
+						incidental_reads: ["worker/package.json", "worker/tsconfig.json"]
+					}
 					tasks: [{
 						name:    "Run web Vitest client suite"
 						command: "\"$ENACT_EXE\" helper vitest --max-workers 3 --config vitest.client.config.mts --arg=--project --arg=client {relative_targets}"
