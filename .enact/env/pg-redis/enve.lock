@@ -1,5 +1,2625 @@
 {
   "platforms": {
+    "aarch64-darwin": {
+      "binding": {
+        "environment_sha256": "7eee58c2e1c23134d9883bc440b7b5583a93a446537e31ef452af6d9d19c483a",
+        "inventory_sha256": "3f43aec58523cd5b48b99caec8b9f8a00ead892d5d3a47b9fed07ea93f3b5609",
+        "profile": null,
+        "version": 2
+      },
+      "closures": [
+        {
+          "hash_name": "0sfj1wg16y5lnlxf6b0phhpal0m6j0p5-publicsuffix-list-0-unstable-2026-09-02",
+          "nar_hash": "sha256:008v3d21lq0lrgcm8cv7r8fy65mv7m456x2np68xwds3yspdb9b0",
+          "nar_size": 338304,
+          "references": []
+        },
+        {
+          "hash_name": "0xvlm2gh32710pjdswinpjqyahpfifiq-bash-5.3p20",
+          "nar_hash": "sha256:18sqvp53w6v5mgmjd65pxqwvywyybm479lga4r51a2nq832w7fdc",
+          "nar_size": 2978280,
+          "references": [
+            "0xvlm2gh32710pjdswinpjqyahpfifiq-bash-5.3p20"
+          ]
+        },
+        {
+          "hash_name": "0yql4i5cglqsd391glai1m9cdmx1niyv-libidn2-2.3.8",
+          "nar_hash": "sha256:1kfnj95nvhb6n4q2qy2m419mbjx0gzn04841d3hlvvkz2ghvpy28",
+          "nar_size": 242520,
+          "references": [
+            "0yql4i5cglqsd391glai1m9cdmx1niyv-libidn2-2.3.8",
+            "nan80fd45k7fj3l2zidwwfkmgpgmydry-libiconv-1.19",
+            "zaxv6517csr1rhvd3bmg4mgpdmzda4gl-libunistring-1.4.2"
+          ]
+        },
+        {
+          "hash_name": "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20",
+          "nar_hash": "sha256:17s3f4qhr9d3bqk2sihnwwkwpgvhj1fzig1yvzzsb7kb276q6g6z",
+          "nar_size": 8504752,
+          "references": [
+            "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20",
+            "amm8bhb8zb68d276gkjq5f1jfxcgizb7-ncurses-6.6",
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1",
+            "zwvm2p59f7bzky5ywfkrhl2v4maj9n3k-readline-8.3p3"
+          ]
+        },
+        {
+          "hash_name": "19fin0sr3bmy5glsz6znxna991sl3pl6-nodejs-slim-24.22.2",
+          "nar_hash": "sha256:0hkyy2zy44j7yx6krlcwcdahzaax2rb0mvb44rbsb7mgmabwfk6k",
+          "nar_size": 71045400,
+          "references": [
+            "19fin0sr3bmy5glsz6znxna991sl3pl6-nodejs-slim-24.22.2",
+            "1g8p8yv414dxh42w20an34pc8b4ngkcp-hdrhistogram_c-0.11.10",
+            "31s2nscwxz6sxy5kgr2khls9dbr3lyin-merve-1.2.2",
+            "3xx44dz11w2kpsvn023y2i6r5ad4iccy-c-ares-1.34.9",
+            "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7",
+            "6f035yjvg90pqkw4rf6wz1nrpr432d27-libcxx-20.1.8",
+            "aqixdhq9qaax45z3vz2n5hvw4c7hr8j7-nbytes-0.1.4",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+            "dv6qarixy4h60p4y94ikdp5ibd1gcacx-simdjson-5.0.5",
+            "fl0dbrap3casf1mcvddg3rk8faz08jwi-sqlite-3.54.0",
+            "hs9ab14r1ml1i3ndmax2k7abhbsnv69y-llhttp-9.4.3",
+            "lx4c4ilfz6xv1jn1bifpmgzrfq00dj31-icu4c-78.3",
+            "n1dfvr35hsa2yxvnmaavqsblr2xkxv3h-uvwasi-0.0.23",
+            "nvw2hk36ayg8ck84kxq5pfancdxxnwz5-brotli-1.2.1-lib",
+            "sa81x9lbfg39lapfvgkisv37kwm22rss-nghttp2-1.70.0-lib",
+            "syw87qchwih07fii60ym7whg9wkhgk2c-libuv-1.53.0",
+            "vqpx4xd2mj91d1c2i79y8g1xl3zilsr5-ada-4.0.0",
+            "x7ib03mlvxy2wdm9r8b6ci44w2526aj0-gtest-1.18.0"
+          ]
+        },
+        {
+          "hash_name": "1g8p8yv414dxh42w20an34pc8b4ngkcp-hdrhistogram_c-0.11.10",
+          "nar_hash": "sha256:1b5c0f40njjiijsbkkmg5ij6an7mlc6dvhpy47zbdfpmk8nnvnkx",
+          "nar_size": 482240,
+          "references": [
+            "1g8p8yv414dxh42w20an34pc8b4ngkcp-hdrhistogram_c-0.11.10",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "1jaa46kycwasapag8sadw1jmvrgcnypr-libssh2-1.11.1",
+          "nar_hash": "sha256:1zvxirf6zk4hybx5fdqfwd4jndb6d64mjs87wxlyj1gnqjidlf5y",
+          "nar_size": 300600,
+          "references": [
+            "1jaa46kycwasapag8sadw1jmvrgcnypr-libssh2-1.11.1",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "2d2vj6a8is5afkc5mj64rcm35yz2cn5z-tzdata-2026f",
+          "nar_hash": "sha256:02wfx96izxx3gs6l53365r5clvf2gbr20vdffdqh5mvzalwlf4gl",
+          "nar_size": 2129904,
+          "references": []
+        },
+        {
+          "hash_name": "2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7",
+          "nar_hash": "sha256:08vmyrq6xh7642ldzigxdsyf2a3xidvmxm7g3avk0hs2620ks9gb",
+          "nar_size": 25543240,
+          "references": [
+            "2d2vj6a8is5afkc5mj64rcm35yz2cn5z-tzdata-2026f",
+            "2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7",
+            "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+            "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+            "hyl24x3lvgg72yvg873iw2jc03i75lym-lz4-1.10.0-lib",
+            "i34fymrlkqyasq3zq8ncqw2sjybf61fr-postgresql-18.7-lib",
+            "lx4c4ilfz6xv1jn1bifpmgzrfq00dj31-icu4c-78.3",
+            "q217gdi35g06rhcpppcsfsgykb85hjwk-libxml2-2.15.4",
+            "y8cq344hrzswfcbp5mhhbdb728bkz3y0-adv_cmds-237",
+            "zwvm2p59f7bzky5ywfkrhl2v4maj9n3k-readline-8.3p3"
+          ]
+        },
+        {
+          "hash_name": "31s2nscwxz6sxy5kgr2khls9dbr3lyin-merve-1.2.2",
+          "nar_hash": "sha256:1r82z7hrf9xfj4jnfinfmfajfppq9x74636wng60rlrlqvmihr9l",
+          "nar_size": 93032,
+          "references": [
+            "31s2nscwxz6sxy5kgr2khls9dbr3lyin-merve-1.2.2"
+          ]
+        },
+        {
+          "hash_name": "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+          "nar_hash": "sha256:0nc74y7g9jw3rqbkf24z1c25faa81p4di1j46lfdh386p481paj9",
+          "nar_size": 2617528,
+          "references": [
+            "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+            "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "3pzwjbf4hvq8fvc48bgjl04rxbklhg6l-nodejs-slim-24.22.2-npm",
+          "nar_hash": "sha256:03qqzy3g25smf1mqbh8kgb9lad5wgj8sy872zva9wi53b5nl1bjb",
+          "nar_size": 12864200,
+          "references": [
+            "0xvlm2gh32710pjdswinpjqyahpfifiq-bash-5.3p20",
+            "19fin0sr3bmy5glsz6znxna991sl3pl6-nodejs-slim-24.22.2"
+          ]
+        },
+        {
+          "hash_name": "3xx44dz11w2kpsvn023y2i6r5ad4iccy-c-ares-1.34.9",
+          "nar_hash": "sha256:0grkj316jacxbd0jz0zvs5bg98s7ipwphvp3nk72f3z270iibsd4",
+          "nar_size": 368464,
+          "references": [
+            "3xx44dz11w2kpsvn023y2i6r5ad4iccy-c-ares-1.34.9",
+            "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96"
+          ]
+        },
+        {
+          "hash_name": "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7",
+          "nar_hash": "sha256:1rf0p12vkffyi8a8rsn06p1p02dlrlblas5fpzjyyg6mcyr0485c",
+          "nar_size": 928960,
+          "references": [
+            "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7"
+          ]
+        },
+        {
+          "hash_name": "6f035yjvg90pqkw4rf6wz1nrpr432d27-libcxx-20.1.8",
+          "nar_hash": "sha256:0ffh2v6zhzir45wc68sh2sfricfby2vr7a9mk5ak2z3v4mz3ihy3",
+          "nar_size": 4462608,
+          "references": [
+            "6f035yjvg90pqkw4rf6wz1nrpr432d27-libcxx-20.1.8"
+          ]
+        },
+        {
+          "hash_name": "amm8bhb8zb68d276gkjq5f1jfxcgizb7-ncurses-6.6",
+          "nar_hash": "sha256:0n36aq4bzs6fxzwxsjnb7sn79fkf11fv76hx645506zzsgkk9h4i",
+          "nar_size": 3859544,
+          "references": [
+            "amm8bhb8zb68d276gkjq5f1jfxcgizb7-ncurses-6.6"
+          ]
+        },
+        {
+          "hash_name": "aqixdhq9qaax45z3vz2n5hvw4c7hr8j7-nbytes-0.1.4",
+          "nar_hash": "sha256:10a2pa3alnz5dvvbqxaf1cp7xszypk39c4vd38gpw2dnlchsmxkj",
+          "nar_size": 35384,
+          "references": [
+            "aqixdhq9qaax45z3vz2n5hvw4c7hr8j7-nbytes-0.1.4"
+          ]
+        },
+        {
+          "hash_name": "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96",
+          "nar_hash": "sha256:11qanh7rf7r55mpv9v9hrfpa0793ag6bibslx9hms519n89yscng",
+          "nar_size": 219736,
+          "references": [
+            "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96"
+          ]
+        },
+        {
+          "hash_name": "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+          "nar_hash": "sha256:0qw45z3sy3610sy0fdpdss9mhv1b4ykakriz3xi76kyg5c62rcsw",
+          "nar_size": 6510232,
+          "references": [
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+          "nar_hash": "sha256:07b4689nq1sicdp2n18sbb37agr2l2x8hkc72c73gp7k64s66ajg",
+          "nar_size": 110256,
+          "references": [
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "cd0mjxbqrxw3y1c60527l6plhjglsfj3-redis-8.10.3",
+          "nar_hash": "sha256:1rdb9siqvz6mi752r0jygkk2rcy9n0bab0l7xy53bx0qr5lc9vkv",
+          "nar_size": 3942184,
+          "references": [
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "cwj7p4b159iwy4jv6h6cz3wblh2qxh1f-ngtcp2-1.23.0",
+          "nar_hash": "sha256:01m5202kwpszaz0zvizj01hr58fgxyyiaxm2f61rvingsq1i9hy7",
+          "nar_size": 435992,
+          "references": [
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "cwj7p4b159iwy4jv6h6cz3wblh2qxh1f-ngtcp2-1.23.0"
+          ]
+        },
+        {
+          "hash_name": "dg2br8qi3sjjw5154i08waslyj7zr5bp-pcre2-10.49",
+          "nar_hash": "sha256:0mrk73w2brpw3vfb9l70xgxxfs8f14ysf45xga4d4abws3fy9pzg",
+          "nar_size": 2254896,
+          "references": [
+            "dg2br8qi3sjjw5154i08waslyj7zr5bp-pcre2-10.49"
+          ]
+        },
+        {
+          "hash_name": "dv6qarixy4h60p4y94ikdp5ibd1gcacx-simdjson-5.0.5",
+          "nar_hash": "sha256:0kvgcpaclp9s1r325hgcjxrr7l8hj63wvppnjx4g71p094483czf",
+          "nar_size": 194080,
+          "references": [
+            "dv6qarixy4h60p4y94ikdp5ibd1gcacx-simdjson-5.0.5"
+          ]
+        },
+        {
+          "hash_name": "fl0dbrap3casf1mcvddg3rk8faz08jwi-sqlite-3.54.0",
+          "nar_hash": "sha256:1y8cd1fshgz5v7dc4ddvnl1ig2grpphpmza75r8f1lr924qz1nl2",
+          "nar_size": 6460792,
+          "references": [
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+            "fl0dbrap3casf1mcvddg3rk8faz08jwi-sqlite-3.54.0"
+          ]
+        },
+        {
+          "hash_name": "gaq30i78mjd4ib5cm7y423h101p500v1-ripgrep-15.2.0",
+          "nar_hash": "sha256:109pzkz53g3r0b7db5z4vsm5xh5iv12j6zyrpr9d7fci9yiy6ww0",
+          "nar_size": 6134976,
+          "references": [
+            "dg2br8qi3sjjw5154i08waslyj7zr5bp-pcre2-10.49",
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1"
+          ]
+        },
+        {
+          "hash_name": "h3gqkwm80m4q4hicnl7xzdv22w30fyw3-curl-8.23.0-bin",
+          "nar_hash": "sha256:1gfa2svw6b3x546c1hk5zk39w4ngim5y1z47w4bdx46f4pyrinsy",
+          "nar_size": 253488,
+          "references": [
+            "0xvlm2gh32710pjdswinpjqyahpfifiq-bash-5.3p20",
+            "0yql4i5cglqsd391glai1m9cdmx1niyv-libidn2-2.3.8",
+            "1jaa46kycwasapag8sadw1jmvrgcnypr-libssh2-1.11.1",
+            "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+            "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7",
+            "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+            "cwj7p4b159iwy4jv6h6cz3wblh2qxh1f-ngtcp2-1.23.0",
+            "h60i6sraqy8ws2ny0fk4z0dmzfsl3y1a-curl-8.23.0",
+            "nvw2hk36ayg8ck84kxq5pfancdxxnwz5-brotli-1.2.1-lib",
+            "s98aydxi0kcxp0cj3rakj4258jrd079g-nghttp3-1.18.0",
+            "sa81x9lbfg39lapfvgkisv37kwm22rss-nghttp2-1.70.0-lib",
+            "x2amnjark5dk5p3ln89zd93ar42p61l0-libpsl-0.23.3"
+          ]
+        },
+        {
+          "hash_name": "h60i6sraqy8ws2ny0fk4z0dmzfsl3y1a-curl-8.23.0",
+          "nar_hash": "sha256:0mdd4vamrny2fq3grlyg7sfzkr6bbx7nwb12s1873l0znif9z980",
+          "nar_size": 1002224,
+          "references": [
+            "0yql4i5cglqsd391glai1m9cdmx1niyv-libidn2-2.3.8",
+            "1jaa46kycwasapag8sadw1jmvrgcnypr-libssh2-1.11.1",
+            "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+            "559fgq5j3aw9vkyv00gj0ql3qx2wplms-zstd-1.5.7",
+            "b6j6inyhicwmf0nhg7glk3yywvkhyp86-libresolv-96",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "bvn7181c2d8208834gpgng80imlyrsk5-zlib-1.3.2",
+            "cwj7p4b159iwy4jv6h6cz3wblh2qxh1f-ngtcp2-1.23.0",
+            "h60i6sraqy8ws2ny0fk4z0dmzfsl3y1a-curl-8.23.0",
+            "nvw2hk36ayg8ck84kxq5pfancdxxnwz5-brotli-1.2.1-lib",
+            "s98aydxi0kcxp0cj3rakj4258jrd079g-nghttp3-1.18.0",
+            "sa81x9lbfg39lapfvgkisv37kwm22rss-nghttp2-1.70.0-lib",
+            "x2amnjark5dk5p3ln89zd93ar42p61l0-libpsl-0.23.3"
+          ]
+        },
+        {
+          "hash_name": "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1",
+          "nar_hash": "sha256:0a9lam77r1pj9b5sraj5xsm7kd6h2gqpy0l2zji9y8vm3r3hn1ry",
+          "nar_size": 45830800,
+          "references": [
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1"
+          ]
+        },
+        {
+          "hash_name": "hs9ab14r1ml1i3ndmax2k7abhbsnv69y-llhttp-9.4.3",
+          "nar_hash": "sha256:1lnn283x5rxlyb2zvvy0mx1zb48mn0zb42yq4vasznhdb99l5jxk",
+          "nar_size": 94744,
+          "references": [
+            "hs9ab14r1ml1i3ndmax2k7abhbsnv69y-llhttp-9.4.3"
+          ]
+        },
+        {
+          "hash_name": "hyl24x3lvgg72yvg873iw2jc03i75lym-lz4-1.10.0-lib",
+          "nar_hash": "sha256:138dvnvqy2088sg06g2986skmrz6748gkaismva21kvkjcgir29s",
+          "nar_size": 193320,
+          "references": [
+            "hyl24x3lvgg72yvg873iw2jc03i75lym-lz4-1.10.0-lib"
+          ]
+        },
+        {
+          "hash_name": "i34fymrlkqyasq3zq8ncqw2sjybf61fr-postgresql-18.7-lib",
+          "nar_hash": "sha256:078qqap0yvmhnrrw7yv6ad9wpmg2fg30kpb0jzs0kipw4pwyccm2",
+          "nar_size": 677208,
+          "references": [
+            "3h04wr217fxajbywh7ny17rzb59nnlgj-krb5-1.22.2-lib",
+            "bm84yg0c8y8z0in61ywbxb0r3kcv2s7p-openssl-3.5.9",
+            "h60i6sraqy8ws2ny0fk4z0dmzfsl3y1a-curl-8.23.0",
+            "i34fymrlkqyasq3zq8ncqw2sjybf61fr-postgresql-18.7-lib"
+          ]
+        },
+        {
+          "hash_name": "isy7sb8a8qyg7i2in7w7l6739zl1w7ix-gmp-with-cxx-6.3.0",
+          "nar_hash": "sha256:1zw3h3jrk60hqvclbcnz6lbmj1hdyk8xpz33chvzxgyrl5m53qzl",
+          "nar_size": 516648,
+          "references": [
+            "isy7sb8a8qyg7i2in7w7l6739zl1w7ix-gmp-with-cxx-6.3.0"
+          ]
+        },
+        {
+          "hash_name": "lk5xy9z1ygjp7mphxh8qjkdnic476cpd-adv_cmds-237-ps",
+          "nar_hash": "sha256:14h5ijsv9vfglm70br8w0clin0xllk8d77ccv7gkcwhph9mdzb56",
+          "nar_size": 74576,
+          "references": []
+        },
+        {
+          "hash_name": "lx4c4ilfz6xv1jn1bifpmgzrfq00dj31-icu4c-78.3",
+          "nar_hash": "sha256:017w7bqga47xdprib2k70dv2j3cv0hbxyrdf59ppzjmm4kyrjwa0",
+          "nar_size": 39610128,
+          "references": [
+            "lx4c4ilfz6xv1jn1bifpmgzrfq00dj31-icu4c-78.3"
+          ]
+        },
+        {
+          "hash_name": "n1dfvr35hsa2yxvnmaavqsblr2xkxv3h-uvwasi-0.0.23",
+          "nar_hash": "sha256:03vrnklcaxa0q6hamhw1djngx94vkqjkr8m3j637n1sg1r4ximjv",
+          "nar_size": 158728,
+          "references": [
+            "n1dfvr35hsa2yxvnmaavqsblr2xkxv3h-uvwasi-0.0.23",
+            "syw87qchwih07fii60ym7whg9wkhgk2c-libuv-1.53.0"
+          ]
+        },
+        {
+          "hash_name": "nan80fd45k7fj3l2zidwwfkmgpgmydry-libiconv-1.19",
+          "nar_hash": "sha256:1vrx175jjql85vh3v43nm14rb7dcw45kk8mqw7w0xixhjd3qizjd",
+          "nar_size": 1190368,
+          "references": [
+            "nan80fd45k7fj3l2zidwwfkmgpgmydry-libiconv-1.19"
+          ]
+        },
+        {
+          "hash_name": "nvw2hk36ayg8ck84kxq5pfancdxxnwz5-brotli-1.2.1-lib",
+          "nar_hash": "sha256:0j7s2730s1dr5gmmf126fcpn7dng18700b53g5xwr7jp6djn0a6q",
+          "nar_size": 976000,
+          "references": [
+            "nvw2hk36ayg8ck84kxq5pfancdxxnwz5-brotli-1.2.1-lib"
+          ]
+        },
+        {
+          "hash_name": "q217gdi35g06rhcpppcsfsgykb85hjwk-libxml2-2.15.4",
+          "nar_hash": "sha256:17qmlmvh91msnd7fc5z00qpa879k2az0fw9vprzn9q4rc2pfzgfz",
+          "nar_size": 1228856,
+          "references": [
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1",
+            "q217gdi35g06rhcpppcsfsgykb85hjwk-libxml2-2.15.4"
+          ]
+        },
+        {
+          "hash_name": "r20p02cb4bzwas88bf9j5jq651p7yv03-libxo-1.7.5",
+          "nar_hash": "sha256:0ykvrn3maw6i5rv5k5a0b2h9bz24ms3ym0xqcjmpd25zjazjkxf5",
+          "nar_size": 691440,
+          "references": [
+            "r20p02cb4bzwas88bf9j5jq651p7yv03-libxo-1.7.5",
+            "vw6q0cafgsh3x85br30jg2jyila7dqaq-gettext-1.0"
+          ]
+        },
+        {
+          "hash_name": "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12",
+          "nar_hash": "sha256:1dxszyc1i2dn92dqfx3pc0dzffljdnz1zwjn48z1zm17lvgx0jhm",
+          "nar_size": 1488416,
+          "references": [
+            "isy7sb8a8qyg7i2in7w7l6739zl1w7ix-gmp-with-cxx-6.3.0",
+            "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12"
+          ]
+        },
+        {
+          "hash_name": "s98aydxi0kcxp0cj3rakj4258jrd079g-nghttp3-1.18.0",
+          "nar_hash": "sha256:09z55npz0yx30xj2di8cbcqjd20sc89gvav3pgvndg4wc8ylzrc2",
+          "nar_size": 204632,
+          "references": [
+            "s98aydxi0kcxp0cj3rakj4258jrd079g-nghttp3-1.18.0"
+          ]
+        },
+        {
+          "hash_name": "sa81x9lbfg39lapfvgkisv37kwm22rss-nghttp2-1.70.0-lib",
+          "nar_hash": "sha256:104d77h74452cy67h1w042ly96d2b86374lqx26fz9yi8yf4nrdn",
+          "nar_size": 212424,
+          "references": [
+            "sa81x9lbfg39lapfvgkisv37kwm22rss-nghttp2-1.70.0-lib"
+          ]
+        },
+        {
+          "hash_name": "syw87qchwih07fii60ym7whg9wkhgk2c-libuv-1.53.0",
+          "nar_hash": "sha256:0x1zzsb593c77lzbvpjrar8l9yzqipmwrlrzczb7qx2w8cklqv40",
+          "nar_size": 222456,
+          "references": [
+            "syw87qchwih07fii60ym7whg9wkhgk2c-libuv-1.53.0"
+          ]
+        },
+        {
+          "hash_name": "vqpx4xd2mj91d1c2i79y8g1xl3zilsr5-ada-4.0.0",
+          "nar_hash": "sha256:0bvry4ra1z483n400skkh0p91aichv8rcpprcf9bk5q47cjpkfi2",
+          "nar_size": 558504,
+          "references": [
+            "vqpx4xd2mj91d1c2i79y8g1xl3zilsr5-ada-4.0.0",
+            "z20r9rz3lp5prjykcrzfswpd28rhhv15-simdutf-9.3.3"
+          ]
+        },
+        {
+          "hash_name": "vvy0ppa22hd0ab0mbk63gq9qrga2fzlm-pnpm-12.16.1"
+        },
+        {
+          "hash_name": "vw3ip2b236f1wq8z6d8f8rwpsc8hlhyp-findutils-4.11.0",
+          "nar_hash": "sha256:09srd6qb85plplr7s1hfv8z7d21s5k926444wqihw11ws1jfi24f",
+          "nar_size": 559960,
+          "references": [
+            "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12"
+          ]
+        },
+        {
+          "hash_name": "vw6q0cafgsh3x85br30jg2jyila7dqaq-gettext-1.0",
+          "nar_hash": "sha256:0w9vkdh50wy6wqqihqnbx67vcj334n9l2x4p9jia970nhfnbkshp",
+          "nar_size": 24822512,
+          "references": [
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1",
+            "vw6q0cafgsh3x85br30jg2jyila7dqaq-gettext-1.0"
+          ]
+        },
+        {
+          "hash_name": "vxh4ylwcdwyqhils1q6084ih7l5qinwk-nodejs-24.22.2",
+          "nar_hash": "sha256:1b6v102f8kzjqpymyfn38p46nbpd15pbp1s5qkyr01p9d2mg06mh",
+          "nar_size": 821264,
+          "references": [
+            "19fin0sr3bmy5glsz6znxna991sl3pl6-nodejs-slim-24.22.2",
+            "3pzwjbf4hvq8fvc48bgjl04rxbklhg6l-nodejs-slim-24.22.2-npm",
+            "xfki4fnvfbnlla4rxa0839rwc4c25av1-nodejs-slim-24.22.2-corepack"
+          ]
+        },
+        {
+          "hash_name": "x2amnjark5dk5p3ln89zd93ar42p61l0-libpsl-0.23.3",
+          "nar_hash": "sha256:1xv1gk5gmn7wj0qlfz0mscv60rfiv1wrq06kib5wlb84qjm2gyar",
+          "nar_size": 162816,
+          "references": [
+            "0sfj1wg16y5lnlxf6b0phhpal0m6j0p5-publicsuffix-list-0-unstable-2026-09-02",
+            "0yql4i5cglqsd391glai1m9cdmx1niyv-libidn2-2.3.8",
+            "nan80fd45k7fj3l2zidwwfkmgpgmydry-libiconv-1.19",
+            "x2amnjark5dk5p3ln89zd93ar42p61l0-libpsl-0.23.3",
+            "zaxv6517csr1rhvd3bmg4mgpdmzda4gl-libunistring-1.4.2"
+          ]
+        },
+        {
+          "hash_name": "x7ib03mlvxy2wdm9r8b6ci44w2526aj0-gtest-1.18.0",
+          "nar_hash": "sha256:1g83xr87nbp7ainig5i5xisxdlrgjbak9blvzk6g7lrmxz8wx9rf",
+          "nar_size": 764360,
+          "references": [
+            "x7ib03mlvxy2wdm9r8b6ci44w2526aj0-gtest-1.18.0"
+          ]
+        },
+        {
+          "hash_name": "xfki4fnvfbnlla4rxa0839rwc4c25av1-nodejs-slim-24.22.2-corepack",
+          "nar_hash": "sha256:07wwldknjkavkz2jkahz24ydcg279js128vvpipg2inm2wb75rl4",
+          "nar_size": 620936,
+          "references": [
+            "0xvlm2gh32710pjdswinpjqyahpfifiq-bash-5.3p20",
+            "19fin0sr3bmy5glsz6znxna991sl3pl6-nodejs-slim-24.22.2"
+          ]
+        },
+        {
+          "hash_name": "xymwlnl7clwdzp4cniaai5dbibq8dvr3-bash-interactive-5.3p20-dev",
+          "nar_hash": "sha256:10037zl5s00mljd9ci5f4mvpi8fi7zjm40lv8rg5nx1mshx4hdfq",
+          "nar_size": 357040,
+          "references": [
+            "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20",
+            "xymwlnl7clwdzp4cniaai5dbibq8dvr3-bash-interactive-5.3p20-dev"
+          ]
+        },
+        {
+          "hash_name": "y8cq344hrzswfcbp5mhhbdb728bkz3y0-adv_cmds-237",
+          "nar_hash": "sha256:0572lwh5nmicj4145785lgzp73lm4rbkp9yi0p8ilh5ja93c6k2w",
+          "nar_size": 900712,
+          "references": [
+            "amm8bhb8zb68d276gkjq5f1jfxcgizb7-ncurses-6.6",
+            "lk5xy9z1ygjp7mphxh8qjkdnic476cpd-adv_cmds-237-ps",
+            "r20p02cb4bzwas88bf9j5jq651p7yv03-libxo-1.7.5",
+            "y8cq344hrzswfcbp5mhhbdb728bkz3y0-adv_cmds-237"
+          ]
+        },
+        {
+          "hash_name": "z20r9rz3lp5prjykcrzfswpd28rhhv15-simdutf-9.3.3",
+          "nar_hash": "sha256:1cjzsjf5s3bksy22mbwrm15y76vbykas3w8mq67cxb3q1p1w4b0g",
+          "nar_size": 648752,
+          "references": [
+            "hbm3p1v0bxydsbvy0zh2hbladdf9a4lh-libiconv-115.100.1",
+            "z20r9rz3lp5prjykcrzfswpd28rhhv15-simdutf-9.3.3"
+          ]
+        },
+        {
+          "hash_name": "zaxv6517csr1rhvd3bmg4mgpdmzda4gl-libunistring-1.4.2",
+          "nar_hash": "sha256:1874dfazx7rf1dx85701byq1zvf2wcpdh7ih0hvx3m9k492a62jk",
+          "nar_size": 2082888,
+          "references": [
+            "nan80fd45k7fj3l2zidwwfkmgpgmydry-libiconv-1.19",
+            "zaxv6517csr1rhvd3bmg4mgpdmzda4gl-libunistring-1.4.2"
+          ]
+        },
+        {
+          "hash_name": "zwvm2p59f7bzky5ywfkrhl2v4maj9n3k-readline-8.3p3",
+          "nar_hash": "sha256:0j6m7pl6f46l1j1daiw32csm438d6fkg8m36lr2vxkl6v9dymchg",
+          "nar_size": 405576,
+          "references": [
+            "amm8bhb8zb68d276gkjq5f1jfxcgizb7-ncurses-6.6",
+            "zwvm2p59f7bzky5ywfkrhl2v4maj9n3k-readline-8.3p3"
+          ]
+        }
+      ],
+      "coherence": {
+        "buildIdentities": {
+          "pnpm": [
+            123,
+            73,
+            135,
+            238,
+            81,
+            123,
+            160,
+            163,
+            186,
+            8,
+            0,
+            136,
+            95,
+            178,
+            65,
+            82,
+            237,
+            214,
+            42,
+            223,
+            147,
+            66,
+            231,
+            3,
+            64,
+            163,
+            120,
+            225,
+            195,
+            200,
+            225,
+            205
+          ]
+        },
+        "graph": {
+          "packages": [
+            {
+              "constraint": {
+                "attr": "bash",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "bash",
+                "name": "bash-interactive",
+                "origin": {
+                  "Channel": {
+                    "build": 352351286,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "dev": "/nix/store/xymwlnl7clwdzp4cniaai5dbibq8dvr3-bash-interactive-5.3p20-dev",
+                  "doc": "/nix/store/w5kzxppakb0i6g9wrbbiwdixycc16lhj-bash-interactive-5.3p20-doc",
+                  "info": "/nix/store/4y8vrg7d09aja2jk1ipcs2hr428v7x5b-bash-interactive-5.3p20-info",
+                  "man": "/nix/store/707kml2xwx5hmgvky0936jbzzc9m0a2l-bash-interactive-5.3p20-man",
+                  "out": "/nix/store/16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20"
+                ],
+                "version": "5.3p20"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "coreutils",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "coreutils",
+                "name": "coreutils",
+                "origin": {
+                  "Channel": {
+                    "build": 352360237,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "info": "/nix/store/anb5viyiqh161jwma2agpfhb4j1arrbh-coreutils-9.12-info",
+                  "out": "/nix/store/s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12"
+                ],
+                "version": "9.12"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "curl",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "curl",
+                "name": "curl",
+                "origin": {
+                  "Channel": {
+                    "build": 352361177,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "bin": "/nix/store/h3gqkwm80m4q4hicnl7xzdv22w30fyw3-curl-8.23.0-bin",
+                  "dev": "/nix/store/qvsj80f20gnbdqwsjh7ni0w0v0flrhii-curl-8.23.0-dev",
+                  "devdoc": "/nix/store/smwvrraghym7r1b0fa2j9fxkyfmna884-curl-8.23.0-devdoc",
+                  "man": "/nix/store/2r4gipiviycnp3dpgmz8sy7k9h9siq99-curl-8.23.0-man",
+                  "out": "/nix/store/h60i6sraqy8ws2ny0fk4z0dmzfsl3y1a-curl-8.23.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/h3gqkwm80m4q4hicnl7xzdv22w30fyw3-curl-8.23.0-bin"
+                ],
+                "version": "8.23.0"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "findutils",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "findutils",
+                "name": "findutils",
+                "origin": {
+                  "Channel": {
+                    "build": 352367156,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "info": "/nix/store/vy7cdkw43ii9bla24lqq3y32mwxkmczv-findutils-4.11.0-info",
+                  "locate": "/nix/store/9sw1x9ih8qhghygf9k8mj99s37sdjvrj-findutils-4.11.0-locate",
+                  "out": "/nix/store/vw3ip2b236f1wq8z6d8f8rwpsc8hlhyp-findutils-4.11.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/vw3ip2b236f1wq8z6d8f8rwpsc8hlhyp-findutils-4.11.0"
+                ],
+                "version": "4.11.0"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "nodejs_24",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": "24"
+              },
+              "package": {
+                "attr_path": "nodejs_24",
+                "name": "nodejs",
+                "origin": {
+                  "Channel": {
+                    "build": 352428244,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/vxh4ylwcdwyqhils1q6084ih7l5qinwk-nodejs-24.22.2"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/vxh4ylwcdwyqhils1q6084ih7l5qinwk-nodejs-24.22.2"
+                ],
+                "version": "24.22.2"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "postgresql",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "postgresql",
+                "name": "postgresql",
+                "origin": {
+                  "Channel": {
+                    "build": 353056048,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "dev": "/nix/store/p4za3zscx55h8wd0xyvb8wbfffxkr4r8-postgresql-18.7-dev",
+                  "doc": "/nix/store/v0g772x257xsasgdgh8z4ivnf2i4mb28-postgresql-18.7-doc",
+                  "jit": "/nix/store/n1rh6bdanh00q2lgkxrhlbk5s5zilryx-postgresql-18.7-jit",
+                  "lib": "/nix/store/i34fymrlkqyasq3zq8ncqw2sjybf61fr-postgresql-18.7-lib",
+                  "man": "/nix/store/6lyp4zyi7dvhq6pcvj2gxznxhn68zi7x-postgresql-18.7-man",
+                  "out": "/nix/store/2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7",
+                  "plperl": "/nix/store/4xcw31fdmq5gm9z8s4n2wchwmp0jzvjv-postgresql-18.7-plperl",
+                  "plpython3": "/nix/store/g672zsn2gnfsb8z0wg48km50gjms295h-postgresql-18.7-plpython3",
+                  "pltcl": "/nix/store/sjvm4rzl3532k6l5qc07dlhviaw0gnkw-postgresql-18.7-pltcl"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7"
+                ],
+                "version": "18.7"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "redis",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "redis",
+                "name": "redis",
+                "origin": {
+                  "Channel": {
+                    "build": 352528349,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/cd0mjxbqrxw3y1c60527l6plhjglsfj3-redis-8.10.3"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/cd0mjxbqrxw3y1c60527l6plhjglsfj3-redis-8.10.3"
+                ],
+                "version": "8.10.3"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "ripgrep",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-darwin",
+                "version": null
+              },
+              "package": {
+                "attr_path": "ripgrep",
+                "name": "ripgrep",
+                "origin": {
+                  "Channel": {
+                    "build": 352529044,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/gaq30i78mjd4ib5cm7y423h101p500v1-ripgrep-15.2.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/gaq30i78mjd4ib5cm7y423h101p500v1-ripgrep-15.2.0"
+                ],
+                "version": "15.2.0"
+              }
+            }
+          ],
+          "selectionPolicy": 1,
+          "snapshot": {
+            "evaluation": 1831771,
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "revision": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          }
+        },
+        "lockSourcePath": "enve.lock",
+        "projectSha256": "148a79953b20757da42adb34a6b14cc72120abaa09adf64e7698953954e33a65"
+      },
+      "environment": {
+        "AWS_ENDPOINT_URL": "",
+        "CI": "true",
+        "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+        "DATABASE_URL": "postgresql://postgres@127.0.0.1:${ENVE_SERVICE_POSTGRES_PORT}/postgres",
+        "ENVE_SERVICE_POSTGRES_HOST": "127.0.0.1",
+        "ENVE_SERVICE_POSTGRES_PORT": "5432",
+        "ENVE_SERVICE_POSTGRES_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+        "ENVE_SERVICE_REDIS_HOST": "127.0.0.1",
+        "ENVE_SERVICE_REDIS_PORT": "6379",
+        "ENVE_SERVICE_REDIS_URL": "redis://127.0.0.1:6379/0",
+        "NODE_ENV": "test",
+        "PNPM_MANAGE_PACKAGE_MANAGER_VERSIONS": "false",
+        "POSTGRES_HOST": "127.0.0.1",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+        "REDIS_AUTH": "",
+        "REDIS_CONNECTION_STRING": "redis://127.0.0.1:${ENVE_SERVICE_REDIS_PORT}",
+        "REDIS_HOST": "127.0.0.1",
+        "REDIS_PORT": "6379",
+        "REDIS_URL": "redis://127.0.0.1:6379/0",
+        "TURBO_TELEMETRY_DISABLED": "1",
+        "TZ": "UTC",
+        "VITEST_MAX_WORKERS": "4"
+      },
+      "resolutionVersion": 3,
+      "tools": {
+        "bash": {
+          "closure": "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20",
+          "outputs": [
+            "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20"
+          ],
+          "source": {
+            "attr": "bash",
+            "build": 352351286,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "5.3p20"
+        },
+        "coreutils": {
+          "closure": "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12",
+          "outputs": [
+            "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12"
+          ],
+          "source": {
+            "attr": "coreutils",
+            "build": 352360237,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "9.12"
+        },
+        "curl": {
+          "closure": "h3gqkwm80m4q4hicnl7xzdv22w30fyw3-curl-8.23.0-bin",
+          "outputs": [
+            "h3gqkwm80m4q4hicnl7xzdv22w30fyw3-curl-8.23.0-bin"
+          ],
+          "source": {
+            "attr": "curl",
+            "build": 352361177,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "8.23.0"
+        },
+        "findutils": {
+          "closure": "vw3ip2b236f1wq8z6d8f8rwpsc8hlhyp-findutils-4.11.0",
+          "outputs": [
+            "vw3ip2b236f1wq8z6d8f8rwpsc8hlhyp-findutils-4.11.0"
+          ],
+          "source": {
+            "attr": "findutils",
+            "build": 352367156,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "4.11.0"
+        },
+        "nodejs": {
+          "closure": "vxh4ylwcdwyqhils1q6084ih7l5qinwk-nodejs-24.22.2",
+          "outputs": [
+            "vxh4ylwcdwyqhils1q6084ih7l5qinwk-nodejs-24.22.2"
+          ],
+          "source": {
+            "attr": "nodejs_24",
+            "build": 352428244,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "24.22.2"
+        },
+        "pnpm": {
+          "buildIdentity": [
+            123,
+            73,
+            135,
+            238,
+            81,
+            123,
+            160,
+            163,
+            186,
+            8,
+            0,
+            136,
+            95,
+            178,
+            65,
+            82,
+            237,
+            214,
+            42,
+            223,
+            147,
+            66,
+            231,
+            3,
+            64,
+            163,
+            120,
+            225,
+            195,
+            200,
+            225,
+            205
+          ],
+          "buildInputs": [
+            "16imcy0hiwbc3c6j2n0cn17a6z1mncd5-bash-interactive-5.3p20",
+            "s3nhfncnjczym02h4rz782phaz760jr8-coreutils-9.12",
+            "xymwlnl7clwdzp4cniaai5dbibq8dvr3-bash-interactive-5.3p20-dev"
+          ],
+          "closure": "vvy0ppa22hd0ab0mbk63gq9qrga2fzlm-pnpm-12.16.1",
+          "version": "12.16.1"
+        },
+        "postgresql": {
+          "closure": "2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7",
+          "outputs": [
+            "2dh0znrqyxvriv95wv0h238md4mqrrl3-postgresql-18.7"
+          ],
+          "source": {
+            "attr": "postgresql",
+            "build": 353056048,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "18.7"
+        },
+        "redis": {
+          "closure": "cd0mjxbqrxw3y1c60527l6plhjglsfj3-redis-8.10.3",
+          "outputs": [
+            "cd0mjxbqrxw3y1c60527l6plhjglsfj3-redis-8.10.3"
+          ],
+          "source": {
+            "attr": "redis",
+            "build": 352528349,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "8.10.3"
+        },
+        "ripgrep": {
+          "closure": "gaq30i78mjd4ib5cm7y423h101p500v1-ripgrep-15.2.0",
+          "outputs": [
+            "gaq30i78mjd4ib5cm7y423h101p500v1-ripgrep-15.2.0"
+          ],
+          "source": {
+            "attr": "ripgrep",
+            "build": 352529044,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "15.2.0"
+        }
+      }
+    },
+    "aarch64-linux": {
+      "binding": {
+        "environment_sha256": "7eee58c2e1c23134d9883bc440b7b5583a93a446537e31ef452af6d9d19c483a",
+        "inventory_sha256": "dcd21293e8d89410fe58b041afa6bafd04c0108d92e68516ae4d5a3498ff5683",
+        "profile": null,
+        "version": 2
+      },
+      "closures": [
+        {
+          "hash_name": "0d0s3z0fv51klzy72ikqwh7vi1qz4hbr-systemd-262",
+          "nar_hash": "sha256:1d0gp96i68365rqgw74ynqc54y1qxmabv24gj41anzpfbp1g1gyf",
+          "nar_size": 71214024,
+          "references": [
+            "0d0s3z0fv51klzy72ikqwh7vi1qz4hbr-systemd-262",
+            "1gp08d9qslrbq26mhnlibzl2vninb1lk-cryptsetup-2.8.8",
+            "1pmikw04vih8x99piq6mk3fn0nh3sfbx-qrencode-4.1.1",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "2ixc246biv8qmw2yqnadf8w91frv2g39-kbd-2.9.0",
+            "348afxqag876n4bfsav0r86x5h3w3vmm-libapparmor-5.0.2",
+            "41fan0i9m2gavba00h5w5b93j4vjlrfq-kexec-tools-2.0.32",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "52n2ing0f4sra7rlv9l10g0ns7rmi679-kmod-31",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8",
+            "avdsjbxcpih48gxjbcyxnp1k5pf1jsw3-audit-4.2.1-lib",
+            "dy455a2qncqiv0gajv7n7fcz3s9bz4wl-libfido2-1.17.0",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "fqfy1lllxaw0ank5m74i0a8n3vshalmc-util-linux-minimal-2.42.4-login",
+            "h7pxbnay6qblah41fpf4mawhai2lailp-elfutils-0.195",
+            "jdx4q5cr8sdrjdkvxnr86f8z66vxjfll-p11-kit-0.26.5",
+            "jjac45hsbgvzd3lxkz86f76b1mjwyplb-libarchive-3.8.10-lib",
+            "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12",
+            "m1qjr4ibi3sch864plv577ch9f4s776x-libpwquality-1.4.5-lib",
+            "pxkpq51baf2alvgwvaix5if1wg601lw0-kmod-31-lib",
+            "q2r36g9izvvpw8gwqkja3yvkfhy7k8p2-acl-2.4.0",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib",
+            "qdfg7f6l6d61jsywqzx21zn6kvpn5pbi-pcre2-10.49",
+            "vflrq602cnrgync3q2jcz5cg8hfvjcs5-libxcrypt-4.5.2",
+            "wj5mqzwdhxl2d3z4gywx8ln1m3r7i9yw-libseccomp-2.6.1-lib",
+            "wk8jpf94q9j5q8ih6a0qm9nv0j78awv0-tpm2-tss-4.2.1",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0",
+            "x96dlbrbpmd91fr5mj0ib828czz7vc35-libbpf-1.8.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "z4j8flcrz8asydcsqx63jmsqj6m9652h-linux-pam-1.7.2",
+            "zg095hlh9d8lnvignhjyqg5xk15n4d15-lz4-1.10.0-lib",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8",
+            "znnxphds3nc4bv19b2vp1rh52d7f2k9x-util-linux-minimal-2.42.4-mount",
+            "zzc1y7g3qzfrs6awhzcm6s7p3dbny7hl-util-linux-minimal-2.42.4-swap",
+            "zzjnawvkhx6m72lcjlp15b0frw7bgjav-libmicrohttpd-1.0.10"
+          ]
+        },
+        {
+          "hash_name": "0hhgbij2wvdb35m9awyd6n90jd1rxx82-gcc-16.2.0-libgcc",
+          "nar_hash": "sha256:1bi49grzcc7096aimmss91p0wgzh5ixdb92kmlzhhqhs4jjfm4pv",
+          "nar_size": 153960,
+          "references": []
+        },
+        {
+          "hash_name": "0xz6nh082066ixxvixnprm332fz8qdwr-ada-4.0.0",
+          "nar_hash": "sha256:1mlhiwklhkgb0z43jlb3a1xw5rb7libzx6pa7h83jj8jqfxjxc46",
+          "nar_size": 805816,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "910c0adr31bhcj2ambkrh20nja65l304-simdutf-9.3.3",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "1fyngphwizrqdykdynz8p5fr6b4mnp1d-bash-interactive-5.3p20-dev",
+          "nar_hash": "sha256:07n8d07krhr1x59d15w8yyg2yhhi5h4vr1c19llkp2pmzaqwraip",
+          "nar_size": 335040,
+          "references": [
+            "1fyngphwizrqdykdynz8p5fr6b4mnp1d-bash-interactive-5.3p20-dev",
+            "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+          ]
+        },
+        {
+          "hash_name": "1gp08d9qslrbq26mhnlibzl2vninb1lk-cryptsetup-2.8.8",
+          "nar_hash": "sha256:098yx532vwk7j5dccdw3dvrhhhwhfi840xr43qdpfk0pj7p3sibd",
+          "nar_size": 3173456,
+          "references": [
+            "1gp08d9qslrbq26mhnlibzl2vninb1lk-cryptsetup-2.8.8",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "ghghabrad9wpxgl8fvvw9j3dhv7wdqy4-json-c-0.19",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "xrl3kials8w4kcs7r9sznwknc2i709mp-lvm2-2.03.41-lib"
+          ]
+        },
+        {
+          "hash_name": "1pmikw04vih8x99piq6mk3fn0nh3sfbx-qrencode-4.1.1",
+          "nar_hash": "sha256:0rvyqshad01a87567h53jyk65fz10x14ac695r7nfpjcj02q1d3s",
+          "nar_size": 77832,
+          "references": [
+            "1pmikw04vih8x99piq6mk3fn0nh3sfbx-qrencode-4.1.1",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+          "nar_hash": "sha256:0dihswq6y1m8q9ircxvqrnzqw4mfzzdadzdh55bfbagc1iaqz9hh",
+          "nar_size": 46943424,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "9lvlihnvvwdnjc0bmha7v1rgx9i9pcyk-xgcc-16.2.0-libgcc",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "1r8dpvcp6g026ms2kqvdr7rrfcprwibx-nghttp2-1.70.0-lib",
+          "nar_hash": "sha256:0ys5wmvfjkn6b493pvky3a9j4q2zda7m3928lma0hkd84kx1gmym",
+          "nar_size": 234672,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "1r8dpvcp6g026ms2kqvdr7rrfcprwibx-nghttp2-1.70.0-lib"
+          ]
+        },
+        {
+          "hash_name": "2ixc246biv8qmw2yqnadf8w91frv2g39-kbd-2.9.0",
+          "nar_hash": "sha256:04kndbmsjf1rncmp35k212bmrigjyiyfvz950hvfy2ccbgji2159",
+          "nar_size": 6011024,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "2ixc246biv8qmw2yqnadf8w91frv2g39-kbd-2.9.0",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "2pjxr4ghmdwkxgzkkqdjwh0siyvsaww8-readline-8.3p3",
+          "nar_hash": "sha256:1xyk7fllq97yc4fiyvbd0hkdxayvl8n42dqqnlqx3712zc48gfgn",
+          "nar_size": 553648,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "sp2y53mjk9fifz049rakcb53vrdxgvvb-ncurses-6.6"
+          ]
+        },
+        {
+          "hash_name": "348afxqag876n4bfsav0r86x5h3w3vmm-libapparmor-5.0.2",
+          "nar_hash": "sha256:1pg4362rbz8wg1i4bdr99wxy46pggjs43qj6pcammrfxrr8mpvx5",
+          "nar_size": 748800,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "348afxqag876n4bfsav0r86x5h3w3vmm-libapparmor-5.0.2"
+          ]
+        },
+        {
+          "hash_name": "3d5m1h0n001na0ksapl8ngla4mnv8ay0-libcap-ng-0.9.6",
+          "nar_hash": "sha256:0qgj5fz2rl31c36r4045cxyx2d2sp797anh9xp5y6hnq802q7fiq",
+          "nar_size": 373488,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3d5m1h0n001na0ksapl8ngla4mnv8ay0-libcap-ng-0.9.6"
+          ]
+        },
+        {
+          "hash_name": "3f3ppivxwvwpa8b9ajv91gvh76hdwy7y-libtpms-0.10.2-unstable-2026-05-06",
+          "nar_hash": "sha256:0i85bgw7wppb1xzfk6dnrr64vxbyhl0bxagk5vnrl7vip24rrnlb",
+          "nar_size": 1225696,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3f3ppivxwvwpa8b9ajv91gvh76hdwy7y-libtpms-0.10.2-unstable-2026-05-06",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "3jidz6iw6l5x213lkzldpqm06jpjz75j-libxml2-2.15.4",
+          "nar_hash": "sha256:0ldj8w7m4xnliz2sx0wgv06d545pi52wzbf1xagjjigpp1apb23w",
+          "nar_size": 1576056,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3jidz6iw6l5x213lkzldpqm06jpjz75j-libxml2-2.15.4"
+          ]
+        },
+        {
+          "hash_name": "3l8x8a3nimjhn2z0yyb87xll8fry0sss-libffi-3.8.0",
+          "nar_hash": "sha256:19iwx8zm8yijc33pq0bzzifkgh8ga5i7rb6kfzgmak9ycq9d0n7h",
+          "nar_size": 145848,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3l8x8a3nimjhn2z0yyb87xll8fry0sss-libffi-3.8.0"
+          ]
+        },
+        {
+          "hash_name": "41fan0i9m2gavba00h5w5b93j4vjlrfq-kexec-tools-2.0.32",
+          "nar_hash": "sha256:195d7wg24vcahrnkcxbyik9kxhsrvmdzx38ixg10p2mdfy56afbc",
+          "nar_size": 304432,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+          "nar_hash": "sha256:0iz5jwk5fnqcx6x5bwwpbq7525jgfpib446kc07cjgs6fqfw01lw",
+          "nar_size": 873736,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4"
+          ]
+        },
+        {
+          "hash_name": "4clzk2h831a61d38k2az08p3pn3m4igg-uvwasi-0.0.23",
+          "nar_hash": "sha256:0gm0q1qnsdyq6crph8vwg90jgbz5k5aanlzdld2fzzykw9cz8dqw",
+          "nar_size": 268904,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "rjrgfi7w300grphd6x87r7va5rqgf6lz-libuv-1.53.0"
+          ]
+        },
+        {
+          "hash_name": "4x2knmgc6k5i4j1l5gh0c14i22lx0mab-gmp-with-cxx-6.3.0",
+          "nar_hash": "sha256:0l9rcpnxzcbw269qlm4z31w33szq8r8i22czhhb2256bwzvikg55",
+          "nar_size": 670136,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4x2knmgc6k5i4j1l5gh0c14i22lx0mab-gmp-with-cxx-6.3.0",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+          "nar_hash": "sha256:11dxyc6b1js1yhp0wmlsqkl27wz6751jrv058x1yb2314gzkddph",
+          "nar_size": 2656976,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "fqfy1lllxaw0ank5m74i0a8n3vshalmc-util-linux-minimal-2.42.4-login",
+            "zg095hlh9d8lnvignhjyqg5xk15n4d15-lz4-1.10.0-lib"
+          ]
+        },
+        {
+          "hash_name": "52n2ing0f4sra7rlv9l10g0ns7rmi679-kmod-31",
+          "nar_hash": "sha256:11q485wdh013xnnnkv6jiym0c1gw5r7d5v6pvq2xqxcy1s2rrqlw",
+          "nar_size": 243064,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7"
+          ]
+        },
+        {
+          "hash_name": "68g0fr19125n2vd34sj9bgzz0a5rs85d-c-ares-1.34.9",
+          "nar_hash": "sha256:1y3v4l11xq1zqridr54qx3mnb42sd5l6jim9ma175q7rm5sqlis6",
+          "nar_size": 520888,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "68g0fr19125n2vd34sj9bgzz0a5rs85d-c-ares-1.34.9"
+          ]
+        },
+        {
+          "hash_name": "6bh157933k1lknlsphk8x2bv42zpa35h-ngtcp2-1.23.0",
+          "nar_hash": "sha256:027261ycixhv0k9sbs9hdwcns5wnlrfvgqpphlwzkiz1kr1xdmq6",
+          "nar_size": 532648,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "6bh157933k1lknlsphk8x2bv42zpa35h-ngtcp2-1.23.0",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "6iyxidgw801ibiaxsbl1y33a1rfh5pw6-gmp-with-cxx-6.3.0",
+          "nar_hash": "sha256:06gp792fksz6xjwc9lf54193qj355m1rgcydrz19fjx2l4a5khvy",
+          "nar_size": 670136,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "6iyxidgw801ibiaxsbl1y33a1rfh5pw6-gmp-with-cxx-6.3.0",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0",
+          "nar_hash": "sha256:0546isx1468axshk2903nhh4p1dvg2gy9ap5i12261bs8ahx9l5f",
+          "nar_size": 2055304,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0",
+            "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12"
+          ]
+        },
+        {
+          "hash_name": "6wpni70igkx9i89p8i8hdr7xnb613xv5-nettle-3.10.2",
+          "nar_hash": "sha256:081bapif12z9j4mqmswcj7w8vhwbjdrks1p12wjgby55bgm5lvqj",
+          "nar_size": 821528,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4x2knmgc6k5i4j1l5gh0c14i22lx0mab-gmp-with-cxx-6.3.0",
+            "6wpni70igkx9i89p8i8hdr7xnb613xv5-nettle-3.10.2"
+          ]
+        },
+        {
+          "hash_name": "734lixsifl61rfnv819fp670a742xi0p-unbound-1.26.2-lib",
+          "nar_hash": "sha256:0zjfls61z3xf06f2wbixr4zcy7mvzi3ims2gj5mkcr07yg6m0rih",
+          "nar_size": 1202344,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4x2knmgc6k5i4j1l5gh0c14i22lx0mab-gmp-with-cxx-6.3.0",
+            "6wpni70igkx9i89p8i8hdr7xnb613xv5-nettle-3.10.2",
+            "734lixsifl61rfnv819fp670a742xi0p-unbound-1.26.2-lib",
+            "qavrqxkw5rcjqwjw000kp49y7g75bwff-libevent-2.1.13"
+          ]
+        },
+        {
+          "hash_name": "76bbldfx3g88jxaqjakksgc5mvl1c3kb-ripgrep-15.2.0",
+          "nar_hash": "sha256:0fr6r5x2k6vqkk73nzmgq27xfxji0559mwjx5n744v67ggiy3rsn",
+          "nar_size": 7341664,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "qdfg7f6l6d61jsywqzx21zn6kvpn5pbi-pcre2-10.49",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "76h5vsp4kvkfr6db4q7iq6rk3lkmq898-redis-8.10.3",
+          "nar_hash": "sha256:1wdb1mvhb1aqihvgsxbxbgbr0n74jm0rcqpgffp279sak5gavmfh",
+          "nar_size": 6202784,
+          "references": [
+            "0d0s3z0fv51klzy72ikqwh7vi1qz4hbr-systemd-262",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "vj2la1xpq5fad7ly71c35qq44b4qsbc3-jemalloc-5.4.0"
+          ]
+        },
+        {
+          "hash_name": "7vwcwwix50jyhbh8apl9rn9s7n4f5955-liburing-2.14",
+          "nar_hash": "sha256:097z5j72f0cy5y4pbj1h7rra87vzwj6phkdk12d70pcliyry6k3s",
+          "nar_size": 154304,
+          "references": []
+        },
+        {
+          "hash_name": "910c0adr31bhcj2ambkrh20nja65l304-simdutf-9.3.3",
+          "nar_hash": "sha256:1hqphyb1v99m24y20cprppkvx99380bgxdx6akmagcwn89cfjgbr",
+          "nar_size": 1155608,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "9k16vs4qj1c8p142g4ra30k0swf2hf7k-publicsuffix-list-0-unstable-2026-09-02",
+          "nar_hash": "sha256:008v3d21lq0lrgcm8cv7r8fy65mv7m456x2np68xwds3yspdb9b0",
+          "nar_size": 338304,
+          "references": []
+        },
+        {
+          "hash_name": "9lvlihnvvwdnjc0bmha7v1rgx9i9pcyk-xgcc-16.2.0-libgcc",
+          "nar_hash": "sha256:0ik4x86wi4hx5a19m0hrqb82v8pwywwk872j6xqs6cbsmirmckm4",
+          "nar_size": 153824,
+          "references": []
+        },
+        {
+          "hash_name": "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+          "nar_hash": "sha256:1m2haw4a9y8gx24mvrf6bhlhw0mjkwzl64s4gk5x66ihj4igmhnl",
+          "nar_size": 1253624,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8",
+          "nar_hash": "sha256:1jarvmv1vcjnhf6kj08ldjxy6s3icda3dplk0scvdmfhjplrzqdk",
+          "nar_size": 143632,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8"
+          ]
+        },
+        {
+          "hash_name": "af7vxqwx3sizcfgbf6qx1d4afggd8k5z-hdrhistogram_c-0.11.10",
+          "nar_hash": "sha256:0cygvb774d6nl22mgv91md5zblr7bi77igxa20pvk683593h2ggp",
+          "nar_size": 774784,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "af7vxqwx3sizcfgbf6qx1d4afggd8k5z-hdrhistogram_c-0.11.10",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "avdsjbxcpih48gxjbcyxnp1k5pf1jsw3-audit-4.2.1-lib",
+          "nar_hash": "sha256:02dw3i12vg88n6h2iz2hw2nr7v01hgil7idca2sjl8wx0xk85igi",
+          "nar_size": 517384,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3d5m1h0n001na0ksapl8ngla4mnv8ay0-libcap-ng-0.9.6",
+            "avdsjbxcpih48gxjbcyxnp1k5pf1jsw3-audit-4.2.1-lib"
+          ]
+        },
+        {
+          "hash_name": "awhzch45pzazbqpcnx2ikrkyysg5spdd-libcbor-0.14.0",
+          "nar_hash": "sha256:1hqr8490dw2pf2x3jsyydr7l9cmyil1h0xmyzq8z090pzi0xi04g",
+          "nar_size": 149680,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "c3r7y7sicn6r625p0nyikkh3pk40imi2-merve-1.2.2",
+          "nar_hash": "sha256:05pfxjachdivyqcmgvd6z203a3gh6zkmxv5nhzpdnqmmc7873nnc",
+          "nar_size": 140448,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "c954451nk8b0h3kp3mnxwsxl6mkgr7g9-attr-2.6.0",
+          "nar_hash": "sha256:1y1svrjhlnjhhdljgd9sa7h064fr8zk7rxbkfjz1rcsdiwxxy8vf",
+          "nar_size": 133240,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "c954451nk8b0h3kp3mnxwsxl6mkgr7g9-attr-2.6.0"
+          ]
+        },
+        {
+          "hash_name": "dwgb5q2ghqwizanbak5lkbcyyw8i6aqy-sqlite-3.54.0",
+          "nar_hash": "sha256:0d4drgshk6gdmf7bz3b82f2hc9nsylvazsmrfiq6mg0vqqyw18xx",
+          "nar_size": 6154544,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "dy455a2qncqiv0gajv7n7fcz3s9bz4wl-libfido2-1.17.0",
+          "nar_hash": "sha256:0mp9ihn7mnfgfjsgsrky85d23h7jwjqhk5pyjss0c77ld4419xik",
+          "nar_size": 1280712,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+            "awhzch45pzazbqpcnx2ikrkyysg5spdd-libcbor-0.14.0",
+            "dy455a2qncqiv0gajv7n7fcz3s9bz4wl-libfido2-1.17.0",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "v9dh0sjhhkcifyl9d01kdh0w4z4a6z8n-pcsclite-2.5.2-lib",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7",
+          "nar_hash": "sha256:1bds130c5hmyyrn59vvm2mkvgqrmyra4ifyz86v5wvkhf4mhrrn2",
+          "nar_size": 26645168,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "2pjxr4ghmdwkxgzkkqdjwh0siyvsaww8-readline-8.3p3",
+            "3jidz6iw6l5x213lkzldpqm06jpjz75j-libxml2-2.15.4",
+            "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+            "7vwcwwix50jyhbh8apl9rn9s7n4f5955-liburing-2.14",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "lpr30ybpiwhw2zxfz4hrw57jvsq7bkg7-postgresql-18.7-lib",
+            "nccd0hyy08sdz7yb2ssxzylmalfbcz7g-numactl-2.0.18",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib",
+            "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib",
+            "slx7wiyxr3aswspbslqypi7c1zq8c6lb-icu4c-78.3",
+            "vbifgniaj4l3zgbkh60lxhrd2vzcyiss-tzdata-2026f",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "yfs9m43wkcrwf9pl35k6a3n3xajb46m4-glibc-2.44-57-bin",
+            "z4j8flcrz8asydcsqx63jmsqj6m9652h-linux-pam-1.7.2",
+            "zg095hlh9d8lnvignhjyqg5xk15n4d15-lz4-1.10.0-lib"
+          ]
+        },
+        {
+          "hash_name": "ff0l1whvka07jcyc7sdgjlcp9q0nza10-curl-8.23.0-bin",
+          "nar_hash": "sha256:1zdwhkknn91ylziac1mpj8qkabwd5w7kn6lzq6kwyssl60w57a5p",
+          "nar_size": 308032,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "1r8dpvcp6g026ms2kqvdr7rrfcprwibx-nghttp2-1.70.0-lib",
+            "6bh157933k1lknlsphk8x2bv42zpa35h-ngtcp2-1.23.0",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "gp2pwr1z9skh72i3xih4gc71437n09ch-libpsl-0.23.3",
+            "jvxrfyxq5m1l735yv3a9ppw1i51i4dkm-nghttp3-1.18.0",
+            "knba38mdn5za7d82z8n876bylrvn7h3c-brotli-1.2.1-lib",
+            "p03fiza66glycn84xg4vma16sh0wsdrm-libssh2-1.11.1",
+            "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+          "nar_hash": "sha256:1cgl9sk67r0niavnv40xrs3n07xnal9kxdq8l5i4bvb6v1rc2qzv",
+          "nar_size": 9243896,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9"
+          ]
+        },
+        {
+          "hash_name": "fqfy1lllxaw0ank5m74i0a8n3vshalmc-util-linux-minimal-2.42.4-login",
+          "nar_hash": "sha256:1spswhzm1hvi0q1zkna1dpdshwiyn2vmw13d97mf57viymg42kkm",
+          "nar_size": 158800,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "vflrq602cnrgync3q2jcz5cg8hfvjcs5-libxcrypt-4.5.2"
+          ]
+        },
+        {
+          "hash_name": "ghghabrad9wpxgl8fvvw9j3dhv7wdqy4-json-c-0.19",
+          "nar_hash": "sha256:051qlflp5ghsm9clzwcqn6wqnnr1yncq9vvnkm78fbwy48qy493p",
+          "nar_size": 328184,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "gp2pwr1z9skh72i3xih4gc71437n09ch-libpsl-0.23.3",
+          "nar_hash": "sha256:1w0w09xm65xj48xy59n0cva76nv5809a7ybckxkdkk04w3yv7id5",
+          "nar_size": 218024,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "9k16vs4qj1c8p142g4ra30k0swf2hf7k-publicsuffix-list-0-unstable-2026-09-02",
+            "gp2pwr1z9skh72i3xih4gc71437n09ch-libpsl-0.23.3",
+            "rmyaaa0jky4184n36cxfxyb61sdyn8nl-libunistring-1.4.2",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "h7pxbnay6qblah41fpf4mawhai2lailp-elfutils-0.195",
+          "nar_hash": "sha256:0hnmlharc11r52l14kjfc2zxk6qj8a0nr2afqqjsfbfs2gqhlx77",
+          "nar_size": 4427784,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "ghghabrad9wpxgl8fvvw9j3dhv7wdqy4-json-c-0.19",
+            "h7pxbnay6qblah41fpf4mawhai2lailp-elfutils-0.195",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "i2wxz1wgfz8rwf4zxc4x9nlyq1cpvjb5-simdjson-5.0.5",
+          "nar_hash": "sha256:189mwfrjkn1w1g0ncwpy7iiib7qsb8yjn7drv367waiq5spdj2w1",
+          "nar_size": 212784,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "i9lvw1jgkh587q9bjjj8z5gbng9hzsgb-gnutls-3.8.13",
+          "nar_hash": "sha256:1r8n5gzgz7bpadjqw6iia2y0h9pqpcq1p78ci9a6q0w327lkybja",
+          "nar_size": 3674248,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4x2knmgc6k5i4j1l5gh0c14i22lx0mab-gmp-with-cxx-6.3.0",
+            "6wpni70igkx9i89p8i8hdr7xnb613xv5-nettle-3.10.2",
+            "734lixsifl61rfnv819fp670a742xi0p-unbound-1.26.2-lib",
+            "i9lvw1jgkh587q9bjjj8z5gbng9hzsgb-gnutls-3.8.13",
+            "j2ib9km120nb2ijs8mqqrhxg50a2pfr2-dns-root-data-2025-04-14",
+            "jdx4q5cr8sdrjdkvxnr86f8z66vxjfll-p11-kit-0.26.5",
+            "rmyaaa0jky4184n36cxfxyb61sdyn8nl-libunistring-1.4.2",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "z4c6zr08nvc2wacklxcgnrsx8hfvy8h9-libtasn1-4.21.0",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "ihlpbh84xzxxrqrjbs5j9smzyif5jh22-db-4.8.30",
+          "nar_hash": "sha256:0rwryw7ab0n9sdcn02kccjb0sylz32lcfxm1lll52b1zxlvmgqb5",
+          "nar_size": 3653744,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "ihlpbh84xzxxrqrjbs5j9smzyif5jh22-db-4.8.30",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "j2ib9km120nb2ijs8mqqrhxg50a2pfr2-dns-root-data-2025-04-14",
+          "nar_hash": "sha256:1svg8wvqhl7sr3jfzf2wr1g9wg27dl49i7k6sn2s0mwqharqlcf1",
+          "nar_size": 4968,
+          "references": []
+        },
+        {
+          "hash_name": "jdx4q5cr8sdrjdkvxnr86f8z66vxjfll-p11-kit-0.26.5",
+          "nar_hash": "sha256:1rp4n36w2zwy7h98sg7dg02fqrh6d8nag90ks8ba11jb0r0c97r7",
+          "nar_size": 6572888,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3l8x8a3nimjhn2z0yyb87xll8fry0sss-libffi-3.8.0",
+            "jdx4q5cr8sdrjdkvxnr86f8z66vxjfll-p11-kit-0.26.5",
+            "z4c6zr08nvc2wacklxcgnrsx8hfvy8h9-libtasn1-4.21.0"
+          ]
+        },
+        {
+          "hash_name": "jjac45hsbgvzd3lxkz86f76b1mjwyplb-libarchive-3.8.10-lib",
+          "nar_hash": "sha256:0xcnz6qqbn1yxq3xr9jva9p6b1qljy5fvlh61wyvcp8glppng30s",
+          "nar_size": 996616,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3jidz6iw6l5x213lkzldpqm06jpjz75j-libxml2-2.15.4",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "adb8yysavjhkz3m1k7lpmk2xs9dmr9gp-bzip2-1.0.8",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "jjac45hsbgvzd3lxkz86f76b1mjwyplb-libarchive-3.8.10-lib",
+            "q2r36g9izvvpw8gwqkja3yvkfhy7k8p2-acl-2.4.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "jvxrfyxq5m1l735yv3a9ppw1i51i4dkm-nghttp3-1.18.0",
+          "nar_hash": "sha256:0jskydgaa48qwd0yrwccp4qjglqdpx2zz3vqbnxa754bs061sypa",
+          "nar_size": 237976,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12",
+          "nar_hash": "sha256:08azvcgd1rv14bk971rwy81z64mvni4p5lch80gqdmc97fksi4mg",
+          "nar_size": 1779520,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "6iyxidgw801ibiaxsbl1y33a1rfh5pw6-gmp-with-cxx-6.3.0",
+            "c954451nk8b0h3kp3mnxwsxl6mkgr7g9-attr-2.6.0",
+            "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12",
+            "q2r36g9izvvpw8gwqkja3yvkfhy7k8p2-acl-2.4.0"
+          ]
+        },
+        {
+          "hash_name": "knba38mdn5za7d82z8n876bylrvn7h3c-brotli-1.2.1-lib",
+          "nar_hash": "sha256:0lqy7hyjcc0z71jbn7mkm9f0x1pv90vc19pa0xlf4zkc92snliqn",
+          "nar_size": 1145312,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "knba38mdn5za7d82z8n876bylrvn7h3c-brotli-1.2.1-lib"
+          ]
+        },
+        {
+          "hash_name": "lpr30ybpiwhw2zxfz4hrw57jvsq7bkg7-postgresql-18.7-lib",
+          "nar_hash": "sha256:11lcfr2367s5ndzw957zbl6vyfpw73i6v2qdlgwbkp0nm9i8i0sl",
+          "nar_size": 713232,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "lpr30ybpiwhw2zxfz4hrw57jvsq7bkg7-postgresql-18.7-lib",
+            "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0"
+          ]
+        },
+        {
+          "hash_name": "m1qjr4ibi3sch864plv577ch9f4s776x-libpwquality-1.4.5-lib",
+          "nar_hash": "sha256:1nf2ik87brkrh82b28l6ag7r8bjlm5rn64gs2awh6310cx830351",
+          "nar_size": 484144,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "m1qjr4ibi3sch864plv577ch9f4s776x-libpwquality-1.4.5-lib",
+            "slx2dws1hay05bmvwcabmiplfbywd1db-cracklib-2.10.3",
+            "z4j8flcrz8asydcsqx63jmsqj6m9652h-linux-pam-1.7.2"
+          ]
+        },
+        {
+          "hash_name": "mm4dqphhravgip1i35fwfk9nalh6irii-nodejs-slim-24.22.2-corepack",
+          "nar_hash": "sha256:191gq6l8b4q1f80qlhjqhha5601blmlj6rp90wli7waqdqq6r8l1",
+          "nar_size": 620936,
+          "references": [
+            "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20",
+            "ycwb9dbr67z9y7wdzm73bgjs4gsq8kb6-nodejs-slim-24.22.2"
+          ]
+        },
+        {
+          "hash_name": "mp82fv7cswcmkv80mbch3fhakhbnq3n1-llhttp-9.4.3",
+          "nar_hash": "sha256:0467brlbvd3hdcn8cbva2jb7lv7iqdzwbyzhw6lg8m7dxlwpbw82",
+          "nar_size": 145880,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "mzmsjj454wk6pgc9slwdz9hqxjmavbcq-nodejs-slim-24.22.2-npm",
+          "nar_hash": "sha256:0zifnh5845a74dcrchyzyghrs5apmx4ank8641nyjxsjvjh7g9sa",
+          "nar_size": 12782408,
+          "references": [
+            "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20",
+            "ycwb9dbr67z9y7wdzm73bgjs4gsq8kb6-nodejs-slim-24.22.2"
+          ]
+        },
+        {
+          "hash_name": "n8ix1n8kfs8yil2zq7bzm2jxz2v77151-keyutils-1.6.3-lib",
+          "nar_hash": "sha256:170lwblwd151c80y9k9dvvqv17kdhs0vpgnqjdcyx0bry3s3hgh2",
+          "nar_size": 91320,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "nccd0hyy08sdz7yb2ssxzylmalfbcz7g-numactl-2.0.18",
+          "nar_hash": "sha256:10jcf9pw386igh0jsz1mskc2dzc243h2awz77y791zp6rr5v6f6k",
+          "nar_size": 532960,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "nccd0hyy08sdz7yb2ssxzylmalfbcz7g-numactl-2.0.18"
+          ]
+        },
+        {
+          "hash_name": "p03fiza66glycn84xg4vma16sh0wsdrm-libssh2-1.11.1",
+          "nar_hash": "sha256:0np1i4pmj9w2ghfz593walx6vascj1qbxla9zgqw7hjvh82wy243",
+          "nar_size": 369904,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "p03fiza66glycn84xg4vma16sh0wsdrm-libssh2-1.11.1",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "pl77fywj3l09rzgsssy5drc52lpk9n0d-nodejs-24.22.2",
+          "nar_hash": "sha256:07q6fbxvi8b85s4c5hsk9q06cd5br84im883wsaf83l63nf4l8s1",
+          "nar_size": 820912,
+          "references": [
+            "mm4dqphhravgip1i35fwfk9nalh6irii-nodejs-slim-24.22.2-corepack",
+            "mzmsjj454wk6pgc9slwdz9hqxjmavbcq-nodejs-slim-24.22.2-npm",
+            "ycwb9dbr67z9y7wdzm73bgjs4gsq8kb6-nodejs-slim-24.22.2"
+          ]
+        },
+        {
+          "hash_name": "pxkpq51baf2alvgwvaix5if1wg601lw0-kmod-31-lib",
+          "nar_hash": "sha256:10jzjfxw3i9rbci77wr20v5ynashi61dbdi9y7x607iz7cdmwgla",
+          "nar_size": 161696,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "4cfiirzwpv2g6nnmkd4k98frdynzb7nb-xz-5.8.4",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "pxkpq51baf2alvgwvaix5if1wg601lw0-kmod-31-lib"
+          ]
+        },
+        {
+          "hash_name": "q2r36g9izvvpw8gwqkja3yvkfhy7k8p2-acl-2.4.0",
+          "nar_hash": "sha256:1d3r13x6als8xif5ly71zdlas10x2m6qv38qhc24wixhklxgdcvi",
+          "nar_size": 158496,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "q2r36g9izvvpw8gwqkja3yvkfhy7k8p2-acl-2.4.0"
+          ]
+        },
+        {
+          "hash_name": "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib",
+          "nar_hash": "sha256:0j8kwz6v8xc5cspzhg80sbvg2g6xl2k34g4cgbzz9fp6jh7ihv46",
+          "nar_size": 2389504,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib"
+          ]
+        },
+        {
+          "hash_name": "qavrqxkw5rcjqwjw000kp49y7g75bwff-libevent-2.1.13",
+          "nar_hash": "sha256:1hlg1pfq41xj3d8a0c2fnwylcr2j9p1pvrfqfn091h01f7qf2i82",
+          "nar_size": 1062776,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "qavrqxkw5rcjqwjw000kp49y7g75bwff-libevent-2.1.13"
+          ]
+        },
+        {
+          "hash_name": "qdfg7f6l6d61jsywqzx21zn6kvpn5pbi-pcre2-10.49",
+          "nar_hash": "sha256:0rcgy1i3qwyal1kfqhghhfsadml0zjskm1r3s7bn15xvqr0vdcs4",
+          "nar_size": 1984920,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "qdfg7f6l6d61jsywqzx21zn6kvpn5pbi-pcre2-10.49"
+          ]
+        },
+        {
+          "hash_name": "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib",
+          "nar_hash": "sha256:1x63j62zmmi2xh9l8igbf0bv9925zxzqwgqb920s2ys0abjvrlgj",
+          "nar_size": 3402792,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "n8ix1n8kfs8yil2zq7bzm2jxz2v77151-keyutils-1.6.3-lib",
+            "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib"
+          ]
+        },
+        {
+          "hash_name": "rjrgfi7w300grphd6x87r7va5rqgf6lz-libuv-1.53.0",
+          "nar_hash": "sha256:10082cj3xpzk8fgqrp12l86f88w04hx0aac3fy308vpcf87w3xlw",
+          "nar_size": 311472,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "rjrgfi7w300grphd6x87r7va5rqgf6lz-libuv-1.53.0"
+          ]
+        },
+        {
+          "hash_name": "rmyaaa0jky4184n36cxfxyb61sdyn8nl-libunistring-1.4.2",
+          "nar_hash": "sha256:1plxgkkvwc433kbhajsjjabpk3lxj20rajpri52gg6acq3qsrk23",
+          "nar_size": 2128288,
+          "references": [
+            "rmyaaa0jky4184n36cxfxyb61sdyn8nl-libunistring-1.4.2"
+          ]
+        },
+        {
+          "hash_name": "slx2dws1hay05bmvwcabmiplfbywd1db-cracklib-2.10.3",
+          "nar_hash": "sha256:02picas022cjxjq5bmqxbxnxf6q6wnp1jwnv4yxrx01qhf08bzgq",
+          "nar_size": 844000,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "slx2dws1hay05bmvwcabmiplfbywd1db-cracklib-2.10.3",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "slx7wiyxr3aswspbslqypi7c1zq8c6lb-icu4c-78.3",
+          "nar_hash": "sha256:1c98z2jv8ssndipkpycn09i8im8i68cv2560whc92id1adhf02lz",
+          "nar_size": 41566832,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "slx7wiyxr3aswspbslqypi7c1zq8c6lb-icu4c-78.3",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "sp2y53mjk9fifz049rakcb53vrdxgvvb-ncurses-6.6",
+          "nar_hash": "sha256:1bs33yn4knjn86bjivrhzpgc7dzzfivmhx24yqxymc7ixz3rgr73",
+          "nar_size": 4254432,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "sp2y53mjk9fifz049rakcb53vrdxgvvb-ncurses-6.6"
+          ]
+        },
+        {
+          "hash_name": "v9dh0sjhhkcifyl9d01kdh0w4z4a6z8n-pcsclite-2.5.2-lib",
+          "nar_hash": "sha256:0jvi43qjl7vqk1p6s36hbxwjnbwwm2awk0khx3w06ll62ibcaff9",
+          "nar_size": 225000,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "v9dh0sjhhkcifyl9d01kdh0w4z4a6z8n-pcsclite-2.5.2-lib"
+          ]
+        },
+        {
+          "hash_name": "vbifgniaj4l3zgbkh60lxhrd2vzcyiss-tzdata-2026f",
+          "nar_hash": "sha256:02wfx96izxx3gs6l53365r5clvf2gbr20vdffdqh5mvzalwlf4gl",
+          "nar_size": 2129904,
+          "references": []
+        },
+        {
+          "hash_name": "vflrq602cnrgync3q2jcz5cg8hfvjcs5-libxcrypt-4.5.2",
+          "nar_hash": "sha256:0b0ic9d469v7dkavsfcd8qcrnfaffwp111r14pqz5i1mx4m442z7",
+          "nar_size": 159120,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "vflrq602cnrgync3q2jcz5cg8hfvjcs5-libxcrypt-4.5.2"
+          ]
+        },
+        {
+          "hash_name": "vj2la1xpq5fad7ly71c35qq44b4qsbc3-jemalloc-5.4.0",
+          "nar_hash": "sha256:0n30xxqvqs750bki5y43rsqzc7xzp4b34a58c436cxizshngvn9m",
+          "nar_size": 1171152,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "vj2la1xpq5fad7ly71c35qq44b4qsbc3-jemalloc-5.4.0",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20"
+          ]
+        },
+        {
+          "hash_name": "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+          "nar_hash": "sha256:0vlxvk4q8gpvrwns2dis63c8raxh9almdpmi8v8nxrf2psq4d6mr",
+          "nar_size": 10156496,
+          "references": [
+            "0hhgbij2wvdb35m9awyd6n90jd1rxx82-gcc-16.2.0-libgcc",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "wj5mqzwdhxl2d3z4gywx8ln1m3r7i9yw-libseccomp-2.6.1-lib",
+          "nar_hash": "sha256:07b8hyia474s7d93xw87vm1i89r7z29r6lv0nwgv53m2xz5fvzl7",
+          "nar_size": 217784,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "wj5mqzwdhxl2d3z4gywx8ln1m3r7i9yw-libseccomp-2.6.1-lib"
+          ]
+        },
+        {
+          "hash_name": "wk8jpf94q9j5q8ih6a0qm9nv0j78awv0-tpm2-tss-4.2.1",
+          "nar_hash": "sha256:0ga4fw62bl0xvqshgh1mrd7w5bb6fqbv8p5kxlzc256pr4gl1i6w",
+          "nar_size": 4239984,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "3f3ppivxwvwpa8b9ajv91gvh76hdwy7y-libtpms-0.10.2-unstable-2026-05-06",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "ghghabrad9wpxgl8fvvw9j3dhv7wdqy4-json-c-0.19",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib",
+            "wk8jpf94q9j5q8ih6a0qm9nv0j78awv0-tpm2-tss-4.2.1",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0"
+          ]
+        },
+        {
+          "hash_name": "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0",
+          "nar_hash": "sha256:1260bbcky5slgb0bl3wp57ga1qfanf08phdidc54zp2h313i2gsj",
+          "nar_size": 1260040,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "1r8dpvcp6g026ms2kqvdr7rrfcprwibx-nghttp2-1.70.0-lib",
+            "6bh157933k1lknlsphk8x2bv42zpa35h-ngtcp2-1.23.0",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "gp2pwr1z9skh72i3xih4gc71437n09ch-libpsl-0.23.3",
+            "jvxrfyxq5m1l735yv3a9ppw1i51i4dkm-nghttp3-1.18.0",
+            "knba38mdn5za7d82z8n876bylrvn7h3c-brotli-1.2.1-lib",
+            "p03fiza66glycn84xg4vma16sh0wsdrm-libssh2-1.11.1",
+            "r06vg0n5y9n0k65v3bf95jsrmjcp6iga-krb5-1.22.2-lib",
+            "wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20",
+          "nar_hash": "sha256:13maskgfwbazpijrf8wrlhivzjmk1q28zfzh9ri7shr78wzprk59",
+          "nar_size": 9557944,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "2pjxr4ghmdwkxgzkkqdjwh0siyvsaww8-readline-8.3p3",
+            "sp2y53mjk9fifz049rakcb53vrdxgvvb-ncurses-6.6",
+            "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+          ]
+        },
+        {
+          "hash_name": "x96dlbrbpmd91fr5mj0ib828czz7vc35-libbpf-1.8.0",
+          "nar_hash": "sha256:0s8qdkvyif7fv4kjl904xjl8hxpcs033a53fygfil0pq84ijrqgc",
+          "nar_size": 2309592,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "h7pxbnay6qblah41fpf4mawhai2lailp-elfutils-0.195",
+            "x96dlbrbpmd91fr5mj0ib828czz7vc35-libbpf-1.8.0",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2"
+          ]
+        },
+        {
+          "hash_name": "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+          "nar_hash": "sha256:055q8vxg4ishpgav1nffn0k6mfzyj82d5il5l919bk7mj72rlnsl",
+          "nar_size": 147040,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20",
+          "nar_hash": "sha256:0dmjgh0sp056zykvljspfw3gbqwn7qfgm83zwhafxvi4b7y1a8ay",
+          "nar_size": 4019864,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "xl3n26zm1kv1zhj3mma2x929f4sx3dlh-bash-5.3p20"
+          ]
+        },
+        {
+          "hash_name": "xrl3kials8w4kcs7r9sznwknc2i709mp-lvm2-2.03.41-lib",
+          "nar_hash": "sha256:1grg2s4pcfzvcxcxlsshblngllz8q9q9d6pyjwmsvcvy0ln5a3v9",
+          "nar_size": 514848,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+            "xrl3kials8w4kcs7r9sznwknc2i709mp-lvm2-2.03.41-lib"
+          ]
+        },
+        {
+          "hash_name": "yabi0l2qdjwa9dfvv233xzkaq78f6fw3-gtest-1.18.0",
+          "nar_hash": "sha256:0zzzfknni8qi8krdi73cdk1zzqvca7av0cwqgx0arfnfq4s1cvkc",
+          "nar_size": 947760,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "yabi0l2qdjwa9dfvv233xzkaq78f6fw3-gtest-1.18.0"
+          ]
+        },
+        {
+          "hash_name": "ybm1jkh3g1y61ggrdlb2l51mh2gm2hc0-pnpm-12.16.1"
+        },
+        {
+          "hash_name": "ycwb9dbr67z9y7wdzm73bgjs4gsq8kb6-nodejs-slim-24.22.2",
+          "nar_hash": "sha256:0j19qzk30kf2adcig7pwg0hp2j0zm61rmpi45viba8nanlddysd8",
+          "nar_size": 79332616,
+          "references": [
+            "0xz6nh082066ixxvixnprm332fz8qdwr-ada-4.0.0",
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "1r8dpvcp6g026ms2kqvdr7rrfcprwibx-nghttp2-1.70.0-lib",
+            "4clzk2h831a61d38k2az08p3pn3m4igg-uvwasi-0.0.23",
+            "68g0fr19125n2vd34sj9bgzz0a5rs85d-c-ares-1.34.9",
+            "9mfhqszzd8cz0si8pg1cdjid35zpy9bm-zstd-1.5.7",
+            "af7vxqwx3sizcfgbf6qx1d4afggd8k5z-hdrhistogram_c-0.11.10",
+            "c3r7y7sicn6r625p0nyikkh3pk40imi2-merve-1.2.2",
+            "dwgb5q2ghqwizanbak5lkbcyyw8i6aqy-sqlite-3.54.0",
+            "fnf24f2z4n30ixsjv6vyhikylj7czx0m-openssl-3.5.9",
+            "i2wxz1wgfz8rwf4zxc4x9nlyq1cpvjb5-simdjson-5.0.5",
+            "knba38mdn5za7d82z8n876bylrvn7h3c-brotli-1.2.1-lib",
+            "mp82fv7cswcmkv80mbch3fhakhbnq3n1-llhttp-9.4.3",
+            "rjrgfi7w300grphd6x87r7va5rqgf6lz-libuv-1.53.0",
+            "slx7wiyxr3aswspbslqypi7c1zq8c6lb-icu4c-78.3",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib",
+            "xgs0r5n1g5g6hsaiyvrnn65za4gvjmjr-zlib-1.3.2",
+            "yabi0l2qdjwa9dfvv233xzkaq78f6fw3-gtest-1.18.0",
+            "ycwb9dbr67z9y7wdzm73bgjs4gsq8kb6-nodejs-slim-24.22.2",
+            "zh2w22nb4sfz6hzpl81mdbhp96giyk6v-nbytes-0.1.4"
+          ]
+        },
+        {
+          "hash_name": "yfs9m43wkcrwf9pl35k6a3n3xajb46m4-glibc-2.44-57-bin",
+          "nar_hash": "sha256:1vdsmdkz50qgxbqhhgc6zapz3369zmyvg5vp0mf16jn7ji76zixp",
+          "nar_size": 3213112,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "9lvlihnvvwdnjc0bmha7v1rgx9i9pcyk-xgcc-16.2.0-libgcc",
+            "yfs9m43wkcrwf9pl35k6a3n3xajb46m4-glibc-2.44-57-bin"
+          ]
+        },
+        {
+          "hash_name": "z4c6zr08nvc2wacklxcgnrsx8hfvy8h9-libtasn1-4.21.0",
+          "nar_hash": "sha256:1b8hnppwypg2wz8pvyk9h09pc9pwrkkjk6h87ljx36kjlcw1237v",
+          "nar_size": 145112,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "z4c6zr08nvc2wacklxcgnrsx8hfvy8h9-libtasn1-4.21.0"
+          ]
+        },
+        {
+          "hash_name": "z4j8flcrz8asydcsqx63jmsqj6m9652h-linux-pam-1.7.2",
+          "nar_hash": "sha256:03lv40h8zw2i7f96h73qmsgw2v7nn4nq07ijwrs7wndid1v4w645",
+          "nar_size": 4487480,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "50cx9dj584m2zhfjy5qkcqphap07hjmi-systemd-minimal-libs-262",
+            "avdsjbxcpih48gxjbcyxnp1k5pf1jsw3-audit-4.2.1-lib",
+            "ihlpbh84xzxxrqrjbs5j9smzyif5jh22-db-4.8.30",
+            "vflrq602cnrgync3q2jcz5cg8hfvjcs5-libxcrypt-4.5.2",
+            "z4j8flcrz8asydcsqx63jmsqj6m9652h-linux-pam-1.7.2"
+          ]
+        },
+        {
+          "hash_name": "zg095hlh9d8lnvignhjyqg5xk15n4d15-lz4-1.10.0-lib",
+          "nar_hash": "sha256:0nf03133c7jlamvjxn913dwj7yk7jg3im7h13nfd9943vffx0hck",
+          "nar_size": 341376,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57"
+          ]
+        },
+        {
+          "hash_name": "zh2w22nb4sfz6hzpl81mdbhp96giyk6v-nbytes-0.1.4",
+          "nar_hash": "sha256:13x5pdjslg5v6p3dn02svc77nyfmk98jwwckhryr87rlhqlazsfz",
+          "nar_size": 70888,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "w79cl5jdx1hggkmy4miwhb1j9w1pb7qg-gcc-16.2.0-lib"
+          ]
+        },
+        {
+          "hash_name": "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8",
+          "nar_hash": "sha256:1a2qx1w56d2pqxz3sfl7kw6rinf0rxv1lzv40432w1mkwsx0cx22",
+          "nar_size": 374928,
+          "references": [
+            "rmyaaa0jky4184n36cxfxyb61sdyn8nl-libunistring-1.4.2",
+            "zh4wmlrq51lsfyqwmfjsi95zckq2ijxk-libidn2-2.3.8"
+          ]
+        },
+        {
+          "hash_name": "znnxphds3nc4bv19b2vp1rh52d7f2k9x-util-linux-minimal-2.42.4-mount",
+          "nar_hash": "sha256:0pdsviib7lbm863gaywind8zsbj8pniw0v2wbwyd4jgqbyhsq8pd",
+          "nar_size": 300456,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib"
+          ]
+        },
+        {
+          "hash_name": "zzc1y7g3qzfrs6awhzcm6s7p3dbny7hl-util-linux-minimal-2.42.4-swap",
+          "nar_hash": "sha256:00mkn8d5fp10381azpljjhl7k72vi5cn14g0nrmg3iq6bxfbk7fs",
+          "nar_size": 232808,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "q3z2k03w70g0g1b1qc45r1aqk22xrvaw-util-linux-minimal-2.42.4-lib"
+          ]
+        },
+        {
+          "hash_name": "zzjnawvkhx6m72lcjlp15b0frw7bgjav-libmicrohttpd-1.0.10",
+          "nar_hash": "sha256:0brak5ycxgh4qaqz458vf0j5p2y21pg44y7zdns7df9v0fqmp1xk",
+          "nar_size": 289888,
+          "references": [
+            "1q857rs68rs3gijls9wdnsjqnwnv5zd8-glibc-2.44-57",
+            "i9lvw1jgkh587q9bjjj8z5gbng9hzsgb-gnutls-3.8.13",
+            "zzjnawvkhx6m72lcjlp15b0frw7bgjav-libmicrohttpd-1.0.10"
+          ]
+        }
+      ],
+      "coherence": {
+        "buildIdentities": {
+          "pnpm": [
+            123,
+            73,
+            135,
+            238,
+            81,
+            123,
+            160,
+            163,
+            186,
+            8,
+            0,
+            136,
+            95,
+            178,
+            65,
+            82,
+            237,
+            214,
+            42,
+            223,
+            147,
+            66,
+            231,
+            3,
+            64,
+            163,
+            120,
+            225,
+            195,
+            200,
+            225,
+            205
+          ]
+        },
+        "graph": {
+          "packages": [
+            {
+              "constraint": {
+                "attr": "bash",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "bash",
+                "name": "bash-interactive",
+                "origin": {
+                  "Channel": {
+                    "build": 352351283,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "debug": "/nix/store/alzsk1hrys02lv83w0jhx706c3i9bs6p-bash-interactive-5.3p20-debug",
+                  "dev": "/nix/store/1fyngphwizrqdykdynz8p5fr6b4mnp1d-bash-interactive-5.3p20-dev",
+                  "doc": "/nix/store/pnc507jbjz4g8v12jh5a85p15vcl9v2c-bash-interactive-5.3p20-doc",
+                  "info": "/nix/store/h8ibb69i6lf853hdnb2051hh63720sw5-bash-interactive-5.3p20-info",
+                  "man": "/nix/store/4lx7m369lp1y5xn0y2lnbhlxqrdd743s-bash-interactive-5.3p20-man",
+                  "out": "/nix/store/x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+                ],
+                "version": "5.3p20"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "coreutils",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "coreutils",
+                "name": "coreutils",
+                "origin": {
+                  "Channel": {
+                    "build": 352360233,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "debug": "/nix/store/74a6jzwpnvq11yfvigcsjawnkbnmn1zk-coreutils-9.12-debug",
+                  "info": "/nix/store/mdj34p061d09vkij5mk46a2n7zzy61x7-coreutils-9.12-info",
+                  "out": "/nix/store/jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12"
+                ],
+                "version": "9.12"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "curl",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "curl",
+                "name": "curl",
+                "origin": {
+                  "Channel": {
+                    "build": 352361178,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "bin": "/nix/store/ff0l1whvka07jcyc7sdgjlcp9q0nza10-curl-8.23.0-bin",
+                  "debug": "/nix/store/pgm7lxma61nszx8nlqwdf7p53d4p9rjq-curl-8.23.0-debug",
+                  "dev": "/nix/store/s1l42xl0mgki7g1vpmgak36jg8qcajh5-curl-8.23.0-dev",
+                  "devdoc": "/nix/store/hcfrlm7q26iblyjyk3b3nv45ag6infzw-curl-8.23.0-devdoc",
+                  "man": "/nix/store/ynm3hqsd1wkglln52jjm7yavd3nnyc4d-curl-8.23.0-man",
+                  "out": "/nix/store/wlvrr34v3blb3gcfrw856007290qk69v-curl-8.23.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/ff0l1whvka07jcyc7sdgjlcp9q0nza10-curl-8.23.0-bin"
+                ],
+                "version": "8.23.0"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "findutils",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "findutils",
+                "name": "findutils",
+                "origin": {
+                  "Channel": {
+                    "build": 352367160,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "info": "/nix/store/g403n8x0lb4q2k8mm8gwq232xdan11ly-findutils-4.11.0-info",
+                  "locate": "/nix/store/p3qgm2ccax7rvfqamc75njy679kgndxx-findutils-4.11.0-locate",
+                  "out": "/nix/store/6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0"
+                ],
+                "version": "4.11.0"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "nodejs_24",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": "24"
+              },
+              "package": {
+                "attr_path": "nodejs_24",
+                "name": "nodejs",
+                "origin": {
+                  "Channel": {
+                    "build": 352428245,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/pl77fywj3l09rzgsssy5drc52lpk9n0d-nodejs-24.22.2"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/pl77fywj3l09rzgsssy5drc52lpk9n0d-nodejs-24.22.2"
+                ],
+                "version": "24.22.2"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "postgresql",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "postgresql",
+                "name": "postgresql",
+                "origin": {
+                  "Channel": {
+                    "build": 353056049,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "debug": "/nix/store/5yzilr4v9hwyy5f5cb08k6qgkab3hg3b-postgresql-18.7-debug",
+                  "dev": "/nix/store/jwmnn3l6g0pl78r6qdr01a258sn51hnk-postgresql-18.7-dev",
+                  "doc": "/nix/store/762gn1dakqqa84bwssm6iy4377x8c8w1-postgresql-18.7-doc",
+                  "jit": "/nix/store/zvw9sw278vg6jin50d9chgym3vngw0a5-postgresql-18.7-jit",
+                  "lib": "/nix/store/lpr30ybpiwhw2zxfz4hrw57jvsq7bkg7-postgresql-18.7-lib",
+                  "man": "/nix/store/syx2sis117kklw00sjfl5mg6fsyzwsns-postgresql-18.7-man",
+                  "out": "/nix/store/fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7",
+                  "plperl": "/nix/store/0sm962k9vjvs044nvlg7x45plky8mi0z-postgresql-18.7-plperl",
+                  "plpython3": "/nix/store/wl78wd1vzw7dp9xxqdfnwbnamyj4c9sr-postgresql-18.7-plpython3",
+                  "pltcl": "/nix/store/033ad42ih3929k2rwqm2zyf57m5shff5-postgresql-18.7-pltcl"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7"
+                ],
+                "version": "18.7"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "redis",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "redis",
+                "name": "redis",
+                "origin": {
+                  "Channel": {
+                    "build": 352528350,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/76h5vsp4kvkfr6db4q7iq6rk3lkmq898-redis-8.10.3"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/76h5vsp4kvkfr6db4q7iq6rk3lkmq898-redis-8.10.3"
+                ],
+                "version": "8.10.3"
+              }
+            },
+            {
+              "constraint": {
+                "attr": "ripgrep",
+                "context": "profiles.dev",
+                "output": null,
+                "system": "aarch64-linux",
+                "version": null
+              },
+              "package": {
+                "attr_path": "ripgrep",
+                "name": "ripgrep",
+                "origin": {
+                  "Channel": {
+                    "build": 352529043,
+                    "evaluation": 1831771,
+                    "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/"
+                  }
+                },
+                "outputs": {
+                  "out": "/nix/store/76bbldfx3g88jxaqjakksgc5mvl1c3kb-ripgrep-15.2.0"
+                },
+                "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
+                "store_paths": [
+                  "/nix/store/76bbldfx3g88jxaqjakksgc5mvl1c3kb-ripgrep-15.2.0"
+                ],
+                "version": "15.2.0"
+              }
+            }
+          ],
+          "selectionPolicy": 1,
+          "snapshot": {
+            "evaluation": 1831771,
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "revision": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          }
+        },
+        "lockSourcePath": "enve.lock",
+        "projectSha256": "148a79953b20757da42adb34a6b14cc72120abaa09adf64e7698953954e33a65"
+      },
+      "environment": {
+        "AWS_ENDPOINT_URL": "",
+        "CI": "true",
+        "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+        "DATABASE_URL": "postgresql://postgres@127.0.0.1:${ENVE_SERVICE_POSTGRES_PORT}/postgres",
+        "ENVE_SERVICE_POSTGRES_HOST": "127.0.0.1",
+        "ENVE_SERVICE_POSTGRES_PORT": "5432",
+        "ENVE_SERVICE_POSTGRES_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+        "ENVE_SERVICE_REDIS_HOST": "127.0.0.1",
+        "ENVE_SERVICE_REDIS_PORT": "6379",
+        "ENVE_SERVICE_REDIS_URL": "redis://127.0.0.1:6379/0",
+        "NODE_ENV": "test",
+        "PNPM_MANAGE_PACKAGE_MANAGER_VERSIONS": "false",
+        "POSTGRES_HOST": "127.0.0.1",
+        "POSTGRES_PORT": "5432",
+        "POSTGRES_URL": "postgresql://postgres@127.0.0.1:5432/postgres",
+        "REDIS_AUTH": "",
+        "REDIS_CONNECTION_STRING": "redis://127.0.0.1:${ENVE_SERVICE_REDIS_PORT}",
+        "REDIS_HOST": "127.0.0.1",
+        "REDIS_PORT": "6379",
+        "REDIS_URL": "redis://127.0.0.1:6379/0",
+        "TURBO_TELEMETRY_DISABLED": "1",
+        "TZ": "UTC",
+        "VITEST_MAX_WORKERS": "4"
+      },
+      "resolutionVersion": 3,
+      "tools": {
+        "bash": {
+          "closure": "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20",
+          "outputs": [
+            "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+          ],
+          "source": {
+            "attr": "bash",
+            "build": 352351283,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "5.3p20"
+        },
+        "coreutils": {
+          "closure": "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12",
+          "outputs": [
+            "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12"
+          ],
+          "source": {
+            "attr": "coreutils",
+            "build": 352360233,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "9.12"
+        },
+        "curl": {
+          "closure": "ff0l1whvka07jcyc7sdgjlcp9q0nza10-curl-8.23.0-bin",
+          "outputs": [
+            "ff0l1whvka07jcyc7sdgjlcp9q0nza10-curl-8.23.0-bin"
+          ],
+          "source": {
+            "attr": "curl",
+            "build": 352361178,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "8.23.0"
+        },
+        "findutils": {
+          "closure": "6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0",
+          "outputs": [
+            "6mzjnmv4r2mdf44vbxxd4syy916q4w6r-findutils-4.11.0"
+          ],
+          "source": {
+            "attr": "findutils",
+            "build": 352367160,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "4.11.0"
+        },
+        "nodejs": {
+          "closure": "pl77fywj3l09rzgsssy5drc52lpk9n0d-nodejs-24.22.2",
+          "outputs": [
+            "pl77fywj3l09rzgsssy5drc52lpk9n0d-nodejs-24.22.2"
+          ],
+          "source": {
+            "attr": "nodejs_24",
+            "build": 352428245,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "24.22.2"
+        },
+        "pnpm": {
+          "buildIdentity": [
+            123,
+            73,
+            135,
+            238,
+            81,
+            123,
+            160,
+            163,
+            186,
+            8,
+            0,
+            136,
+            95,
+            178,
+            65,
+            82,
+            237,
+            214,
+            42,
+            223,
+            147,
+            66,
+            231,
+            3,
+            64,
+            163,
+            120,
+            225,
+            195,
+            200,
+            225,
+            205
+          ],
+          "buildInputs": [
+            "1fyngphwizrqdykdynz8p5fr6b4mnp1d-bash-interactive-5.3p20-dev",
+            "jw0lpdmxdr8ixp4a0hmjpvdg4r6y7p35-coreutils-9.12",
+            "x5b3k5pnynrjijw5bzvqrcbdhi5p81d3-bash-interactive-5.3p20"
+          ],
+          "closure": "ybm1jkh3g1y61ggrdlb2l51mh2gm2hc0-pnpm-12.16.1",
+          "version": "12.16.1"
+        },
+        "postgresql": {
+          "closure": "fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7",
+          "outputs": [
+            "fczz6wqw6m79yddszs13qvv0l5krcg8f-postgresql-18.7"
+          ],
+          "source": {
+            "attr": "postgresql",
+            "build": 353056049,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "18.7"
+        },
+        "redis": {
+          "closure": "76h5vsp4kvkfr6db4q7iq6rk3lkmq898-redis-8.10.3",
+          "outputs": [
+            "76h5vsp4kvkfr6db4q7iq6rk3lkmq898-redis-8.10.3"
+          ],
+          "source": {
+            "attr": "redis",
+            "build": 352528350,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "8.10.3"
+        },
+        "ripgrep": {
+          "closure": "76bbldfx3g88jxaqjakksgc5mvl1c3kb-ripgrep-15.2.0",
+          "outputs": [
+            "76bbldfx3g88jxaqjakksgc5mvl1c3kb-ripgrep-15.2.0"
+          ],
+          "source": {
+            "attr": "ripgrep",
+            "build": 352529043,
+            "evaluation": 1831771,
+            "kind": "channel",
+            "release": "nixpkgs/nixpkgs-26.11pre1126808.619c39f6eac5/",
+            "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356"
+          },
+          "version": "15.2.0"
+        }
+      }
+    },
     "x86_64-linux": {
       "binding": {
         "environment_sha256": "7eee58c2e1c23134d9883bc440b7b5583a93a446537e31ef452af6d9d19c483a",

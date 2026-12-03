@@ -2,7 +2,10 @@ package enact
 
 pipeline: {
 	ci: {
-		gate: true
+		gate:           true
+		soft_placement: {fallback_seconds: 15}
+		scheduler: {makespan_tolerance: 1.05, default_task_sec: 180}
+		history: {workflow: ".github/workflows/ci.yml"}
 		concurrency: {
 			max_parallel_jobs: 20
 		}
@@ -20,28 +23,100 @@ pipeline: {
 			branch:     "enact"
 		}
 		binaries: {
-			// langfuse-speed v2: refresh cached enact-linux-x86_64 binary
 			inputs: [".enact/ci.cue"]
 			fetch: """
 				set -euo pipefail
-				mkdir -p bin/linux-x86_64
-				base="https://github.com/tonky/langfuse/releases/download/enact-bin-85584d240b6bb8b2"
-				curl -fsSL "$base/enact-linux-x86_64" -o bin/linux-x86_64/enact
-				curl -fsSL "$base/enve-linux-x86_64" -o bin/linux-x86_64/enve
-				curl -fsSL "$base/enact-ebpf-loader-linux-x86_64" -o bin/linux-x86_64/enact-ebpf-loader
-				chmod +x bin/linux-x86_64/enact bin/linux-x86_64/enve bin/linux-x86_64/enact-ebpf-loader
+				arch="$(uname -m)"
+				case "$arch" in
+				  x86_64|amd64)
+				    arch="x86_64"
+				    S_enact="ba05926989bbcaad428ee787d4b82186fee427d0c2aa1dd09312fb4698535a64"
+				    S_enve="380eb6c718f5f5b66e80ebaeffac9cb4a14827366f191bbfe4da49b3c211971b"
+				    S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
+				    ;;
+				  aarch64|arm64)
+				    arch="aarch64"
+				    S_enact="188d20ea431f3b4eff7d40ca05feac2a03e4d5632862a8f011b6dce20e7fd2e0"
+				    S_enve="7c7e129bbdff86fc639a17fdaf5d19a93d04294cf0f3f0cd22cccc3631089603"
+				    S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
+				    ;;
+				  *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+				esac
+				mkdir -p "bin/linux-${arch}"
+				tag="enact-bin-1969afe7129cb809"
+				base="https://github.com/tonky/langfuse/releases/download/$tag"
+				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact"
+				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve"
+				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader"
+				printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader" | sha256sum -c --quiet -
+				chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
 				"""
 		}
 		workers: {
-			standard: {
-				preset:          "github-public"
-				labels: [
-					"ubuntu-26.04",
-				]
-				tier:            "on_demand"
-				available:       20
-				cost_per_min:    0
+			github: {
+				preset: "github-public", labels: ["ubuntu-26.04"], quota_group: "github-public"
+				tier: "on_demand", available: 20, cost_per_min: 0
+				setup_overhead_sec: 80
+				throughput:         0.75
+				timeout_minutes:    60
+			}
+			"mac1": {
+				labels:          ["self-hosted", "Linux", "ARM64", "tonky-ci"]
+				host_id:         "mac1"
+				tier:            "dedicated"
+				available:       1
+				cost_per_min:    0.010
+				throughput:      1.35
 				timeout_minutes: 60
+				pool: {
+					cpus:      16
+					memory_mb: 36864
+					quantization: {
+						label_prefix:       "tonky-ci"
+						cpu_step:           1
+						memory_step_mb:     1024
+						runtime_reserve_mb: 2048
+						min: {cpus: 1, memory_mb: 4096}
+						max: {cpus: 6, memory_mb: 13312}
+						control: {cpus: 2, memory_mb: 6144}
+					}
+				}
+			}
+			"standard": {
+				labels:          ["self-hosted", "Linux", "X64", "tonky-ci"]
+				host_id:         "ibp8"
+				tier:            "dedicated"
+				available:       1
+				cost_per_min:    0.010
+				timeout_minutes: 60
+				pool: {
+					cpus:      14
+					memory_mb: 28672
+					quantization: {
+						label_prefix:       "tonky-ci"
+						cpu_step:           1
+						memory_step_mb:     1024
+						runtime_reserve_mb: 2048
+						min: {cpus: 1, memory_mb: 4096}
+						max: {cpus: 6, memory_mb: 13312}
+						control: {cpus: 2, memory_mb: 6144}
+					}
+				}
+			}
+			l7: {
+				labels: ["self-hosted", "Linux", "X64", "tonky-ci"], host_id: "l7", tier: "dedicated", available: 1, cost_per_min: 0.006, throughput: 0.95, timeout_minutes: 60
+				pool: {
+					cpus: 16, memory_mb: 13312
+					quantization: {
+						label_prefix:       "tonky-ci"
+						cpu_step:           1
+						memory_step_mb:     1024
+						runtime_reserve_mb: 2048
+						min: {cpus: 1, memory_mb: 4096}
+						max: {cpus: 8, memory_mb: 8192}
+						control: {cpus: 2, memory_mb: 6144}
+					}
+				}
 			}
 		}
 	}
