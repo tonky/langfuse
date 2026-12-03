@@ -30,20 +30,20 @@ pipeline: {
 				case "$arch" in
 				  x86_64|amd64)
 				    arch="x86_64"
-				    S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+				    S_enact="210ff094fd41badca64dafd7d46614099177d77d8e0850ab4440f5a9b3195591"
 				    S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
 				    S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
 				    ;;
 				  aarch64|arm64)
 				    arch="aarch64"
-				    S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+				    S_enact="ed759ba231b3615abc59ad78319cd0074dd9ad164ee35c070bd8768829aabb20"
 				    S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
 				    S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
 				    ;;
 				  *) echo "unsupported arch: $arch" >&2; exit 1 ;;
 				esac
 				mkdir -p "bin/linux-${arch}"
-				tag="enact-bin-76b65a827eca84c3"
+				tag="enact-bin-bf1957457fc705b5"
 				base="https://github.com/tonky/langfuse/releases/download/$tag"
 				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact"
 				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve"

@@ -119,6 +119,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -142,6 +143,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -165,6 +167,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -188,6 +191,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -211,6 +215,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -236,6 +241,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -261,6 +267,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -302,7 +309,8 @@ jobs:
       history_input_artifact: ${{ steps.history_restore.outputs.artifact }}
       matrix: ${{ steps.diff.outputs.matrix }}
       reach_map_ready: ${{ steps.diff.outputs.reach_map_ready }}
-      recording_reach_ready: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' }}
+      recording_reach_artifact: ${{ steps.upload-recording-reach.outcome == 'success' && steps.pr-reach-seed.outputs.artifact || '' }}
+      recording_reach_ready: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' && steps.upload-recording-reach.outcome == 'success' }}
       shard_manifest_artifact_id: ${{ steps.upload_shard_manifest.outputs.artifact-id }}
     steps:
     - name: Probe Runner Caches
@@ -663,20 +671,20 @@ jobs:
         case "$arch" in
           x86_64|amd64)
             arch="x86_64"
-            S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+            S_enact="210ff094fd41badca64dafd7d46614099177d77d8e0850ab4440f5a9b3195591"
             S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
             S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
             ;;
           aarch64|arm64)
             arch="aarch64"
-            S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+            S_enact="ed759ba231b3615abc59ad78319cd0074dd9ad164ee35c070bd8768829aabb20"
             S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
             S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
             ;;
           *) echo "unsupported arch: $arch" >&2; exit 1 ;;
         esac
         mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-76b65a827eca84c3"
+        tag="enact-bin-bf1957457fc705b5"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
@@ -960,8 +968,10 @@ jobs:
           --scope-recorders-json "$ENACT_SCOPE_RECORDERS_JSON"
         if [ -s "$RUNNER_TEMP/enact-recording-reach/map.bin" ]; then
           echo "ready=true" >> "$GITHUB_OUTPUT"
+          echo "artifact=enact-recording-reach-a${GITHUB_RUN_ATTEMPT:-1}" >> "$GITHUB_OUTPUT"
         else
           echo "ready=false" >> "$GITHUB_OUTPUT"
+          echo "artifact=" >> "$GITHUB_OUTPUT"
         fi
       env:
         ENACT_HEAD_BRANCH: ${{ github.head_ref }}
@@ -1251,6 +1261,7 @@ jobs:
         path: ${{ runner.temp }}/enact-reach
         retention-days: "1"
     - name: Upload PR Recording Reach Map
+      id: upload-recording-reach
       if: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' }}
       continue-on-error: true
       uses: actions/upload-artifact@v7
@@ -1304,20 +1315,20 @@ jobs:
         case "$arch" in
           x86_64|amd64)
             arch="x86_64"
-            S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+            S_enact="210ff094fd41badca64dafd7d46614099177d77d8e0850ab4440f5a9b3195591"
             S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
             S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
             ;;
           aarch64|arm64)
             arch="aarch64"
-            S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+            S_enact="ed759ba231b3615abc59ad78319cd0074dd9ad164ee35c070bd8768829aabb20"
             S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
             S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
             ;;
           *) echo "unsupported arch: $arch" >&2; exit 1 ;;
         esac
         mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-76b65a827eca84c3"
+        tag="enact-bin-bf1957457fc705b5"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
@@ -1355,27 +1366,40 @@ jobs:
         set -eu
         fail=0
         succeeded_non_matrix_stages=0
+        nl='
+        '
+        stage_records=""
+        detect_err=""
+        empty_plan_err=""
+        missing_receipts=""
+        missing_fp_steps=""
+        missing_fp_arts=""
         expected_json="${ENACT_GATE_EXPECTED:-}"
         [ -n "$expected_json" ] || expected_json='{}'
         expected_shards="${ENACT_GATE_EXPECTED_SHARDS:-}"
         expected_recording_shards="${ENACT_GATE_EXPECTED_SHARDS:-}"
         ENACT_GATE_EXPECTED_SHARDS_OVERRIDE="$expected_shards"
         if [ "${ENACT_GATE_DETECT_RESULT:-}" != "success" ]; then
-          echo "::error::enact-gate: required job 'detect' did not succeed (result=${ENACT_GATE_DETECT_RESULT:-<empty>})" >&2
+          detect_err="required job 'detect' did not succeed (result=${ENACT_GATE_DETECT_RESULT:-<empty>})"
           fail=1
         fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "matrix" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "matrix" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_0_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test' did not succeed (result=${ENACT_GATE_STAGE_0_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1398,18 +1422,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test' --arg res "${ENACT_GATE_STAGE_0_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_icons__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_icons__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_1_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs--langfuse-icons--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs--langfuse-icons--build' did not succeed (result=${ENACT_GATE_STAGE_1_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1424,18 +1457,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs--langfuse-icons--build' --arg res "${ENACT_GATE_STAGE_1_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_native__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_native__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_2_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs--langfuse-native--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs--langfuse-native--build' did not succeed (result=${ENACT_GATE_STAGE_2_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1450,18 +1492,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs--langfuse-native--build' --arg res "${ENACT_GATE_STAGE_2_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_shared__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_shared__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_3_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs--langfuse-shared--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs--langfuse-shared--build' did not succeed (result=${ENACT_GATE_STAGE_3_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1476,18 +1527,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs--langfuse-shared--build' --arg res "${ENACT_GATE_STAGE_3_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__repo_eslint_plugin__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds__repo_eslint_plugin__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_4_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs--repo-eslint-plugin--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs--repo-eslint-plugin--build' did not succeed (result=${ENACT_GATE_STAGE_4_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1502,18 +1562,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs--repo-eslint-plugin--build' --arg res "${ENACT_GATE_STAGE_4_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_ee__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds__langfuse_ee__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_5_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs--langfuse-ee--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs--langfuse-ee--build' did not succeed (result=${ENACT_GATE_STAGE_5_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1528,18 +1597,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs--langfuse-ee--build' --arg res "${ENACT_GATE_STAGE_5_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds_web__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds_web__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_6_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs-web--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs-web--build' did not succeed (result=${ENACT_GATE_STAGE_6_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1554,18 +1632,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs-web--build' --arg res "${ENACT_GATE_STAGE_6_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "builds_worker__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "builds_worker__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_7_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'build-outputs-worker--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'build-outputs-worker--build' did not succeed (result=${ENACT_GATE_STAGE_7_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1580,18 +1667,27 @@ jobs:
             expected_shards="${expected_shards:+$expected_shards,}$stage_shards"
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'build-outputs-worker--build' --arg res "${ENACT_GATE_STAGE_7_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_8_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build' did not succeed (result=${ENACT_GATE_STAGE_8_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1614,18 +1710,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-icons--build' --arg res "${ENACT_GATE_STAGE_8_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_native__build__lang_132f698f" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_native__build__lang_132f698f" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_9_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-native--build--lang-132f698f' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-native--build--lang-132f698f' did not succeed (result=${ENACT_GATE_STAGE_9_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1648,18 +1753,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-icons--build--langfuse-native--build--lang-132f698f' --arg res "${ENACT_GATE_STAGE_9_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_10_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-shared--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-shared--build' did not succeed (result=${ENACT_GATE_STAGE_10_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1682,18 +1796,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-icons--build--langfuse-shared--build' --arg res "${ENACT_GATE_STAGE_10_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_11_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-shared--build--repo-bf8d6583' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-icons--build--langfuse-shared--build--repo-bf8d6583' did not succeed (result=${ENACT_GATE_STAGE_11_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1716,18 +1839,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-icons--build--langfuse-shared--build--repo-bf8d6583' --arg res "${ENACT_GATE_STAGE_11_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_12_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-native--build--langfuse-shared--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-native--build--langfuse-shared--build' did not succeed (result=${ENACT_GATE_STAGE_12_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1750,18 +1882,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-native--build--langfuse-shared--build' --arg res "${ENACT_GATE_STAGE_12_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_13_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-native--build--langfuse-shared--build--rep-ce6c6e4a' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-native--build--langfuse-shared--build--rep-ce6c6e4a' did not succeed (result=${ENACT_GATE_STAGE_13_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1784,18 +1925,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-native--build--langfuse-shared--build--rep-ce6c6e4a' --arg res "${ENACT_GATE_STAGE_13_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_14_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-shared--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-shared--build' did not succeed (result=${ENACT_GATE_STAGE_14_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1818,18 +1968,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-shared--build' --arg res "${ENACT_GATE_STAGE_14_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build__repo_eslint_plugin__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__langfuse_shared__build__repo_eslint_plugin__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_15_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--langfuse-shared--build--repo-eslint-plugin--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--langfuse-shared--build--repo-eslint-plugin--build' did not succeed (result=${ENACT_GATE_STAGE_15_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1852,18 +2011,27 @@ jobs:
             fi
           fi
         fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--langfuse-shared--build--repo-eslint-plugin--build' --arg res "${ENACT_GATE_STAGE_15_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
+        fi
         stage_present=$(printf '%s' "$expected_json" | jq -r --arg k "built__repo_eslint_plugin__build" 'if has($k) then "true" else "false" end')
         stage_count=$(printf '%s' "$expected_json" | jq -r --arg k "built__repo_eslint_plugin__build" '(.[$k] // []) | length')
+        stage_failed=0
+        stage_unexpected_skip=false
+        stage_shards=""
+        stage_recording_shards=""
         case "${ENACT_GATE_STAGE_16_RESULT:-}" in
           success) ;;
           skipped)
             if ! { [ "${ENACT_GATE_DETECT_RESULT:-}" = "success" ] && { { [ "$stage_present" = "true" ] && [ "$stage_count" = "0" ]; } || { [ "${ENACT_GATE_EMPTY_PLAN:-}" = "true" ] && [ "$stage_count" = "0" ]; }; }; }; then
-              echo "::error::enact-gate: required stage 'test-built--repo-eslint-plugin--build' was unexpectedly skipped without affirmative empty-plan evidence" >&2
+              stage_failed=1
+              stage_unexpected_skip=true
               fail=1
             fi
             ;;
           *)
-            echo "::error::enact-gate: required stage 'test-built--repo-eslint-plugin--build' did not succeed (result=${ENACT_GATE_STAGE_16_RESULT:-<empty>})" >&2
+            stage_failed=1
             fail=1
             ;;
         esac
@@ -1885,6 +2053,10 @@ jobs:
               expected_recording_shards="${expected_recording_shards:+$expected_recording_shards,}$stage_recording_shards"
             fi
           fi
+        fi
+        if [ "$stage_failed" -ne 0 ] || [ -n "$stage_shards" ]; then
+          stage_rec=$(jq -cn --arg stage 'test-built--repo-eslint-plugin--build' --arg res "${ENACT_GATE_STAGE_16_RESULT:-<empty>}" --argjson failed "$stage_failed" --argjson unexpected_skip "$stage_unexpected_skip" --arg shards "$stage_shards" --arg rec "$stage_recording_shards" '{stage:$stage,result:$res,failed:($failed==1),unexpected_skip:$unexpected_skip,shards:($shards|split(",")|map(select(length>0))),recording_shards:($rec|split(",")|map(select(length>0)))}')
+          stage_records="${stage_records}${stage_rec}${nl}"
         fi
         gh_api_retry() {
           local _gh_attempt=1
@@ -1932,7 +2104,7 @@ jobs:
         idle_scopes=""
         if [ -z "$expected_shards" ]; then
           if [ "${ENACT_GATE_EMPTY_PLAN:-}" != "true" ] && [ "${succeeded_non_matrix_stages:-0}" -eq 0 ]; then
-            echo "::error::enact-gate: expected shard list is empty without affirmative empty_plan=true from detect" >&2
+            empty_plan_err="expected shard list is empty without affirmative empty_plan=true from detect"
             fail=1
           fi
         else
@@ -1968,7 +2140,7 @@ jobs:
             case "$observed" in
               *",$shard,"*) ;;
               *)
-                echo "::error::enact-gate: missing expected shard receipt '$shard'" >&2
+                missing_receipts="${missing_receipts:+$missing_receipts,}$shard"
                 fail=1
                 ;;
             esac
@@ -1982,7 +2154,7 @@ jobs:
               case "$observed_fp_steps" in
                 *",$shard,"*) ;;
                 *)
-                  echo "::error::enact-gate: missing successful 'Upload Recorded Footprints' step for recording shard '$shard'" >&2
+                  missing_fp_steps="${missing_fp_steps:+$missing_fp_steps,}$shard"
                   fail=1
                   ;;
               esac
@@ -1996,7 +2168,7 @@ jobs:
                       idle_scopes="${idle_scopes:+$idle_scopes,}$shard"
                       ;;
                     *)
-                      echo "::error::enact-gate: missing non-empty uploaded artifact 'enact-footprints-$shard' or 'enact-no-delta-a${GITHUB_RUN_ATTEMPT:-1}-$shard'" >&2
+                      missing_fp_arts="${missing_fp_arts:+$missing_fp_arts,}$shard"
                       fail=1
                       ;;
                   esac
@@ -2009,6 +2181,99 @@ jobs:
           IFS=$old_ifs
         fi
         if [ "$fail" -ne 0 ]; then
+          diag_json=$(printf '%s' "${jobs_json:-}" | jq -s \
+            --arg stages_raw "$stage_records" \
+            --arg miss_rcpt "$missing_receipts" \
+            --arg miss_step "$missing_fp_steps" \
+            --arg miss_art "$missing_fp_arts" \
+            --arg detect_err "$detect_err" \
+            --arg empty_err "$empty_plan_err" \
+            '
+          def split_csv($s): ($s | split(",") | map(select(length > 0)) | unique);
+          def job_scope($j): ([$j.steps[]? | .name | capture("\\[telemetry-(?<scope>[^\\]]+)\\]")? | .scope] | first // null);
+          def first_failed_step($j): ([$j.steps[]? | select(.conclusion == "failure" or .conclusion == "timed_out") | .name] | first // null);
+          ($stages_raw | split("\n") | map(select(length > 0) | fromjson)) as $stages
+          | ([.[].jobs[]?]) as $jobs
+          | ([ $jobs[] | select((.conclusion == "failure" or .conclusion == "timed_out") and (.name // "") != "enact-gate")
+              | { job_id: (.id // 0), job_name: (.name // "<unnamed>"), conclusion: (.conclusion // "failure"),
+                  scope: job_scope(.), failed_step: first_failed_step(.), completed_at: (.completed_at // null) }
+            ] | sort_by([(.completed_at // "9999"), .job_id, .job_name])) as $det
+          | ([ $jobs[] | select(.conclusion == "cancelled") | job_scope(.) | select(. != null) ] | unique) as $cancelled_job_scopes
+          | (reduce $stages[] as $s ({}; reduce ($s.shards[]?) as $sh (.; .[$sh] = $s.stage))) as $shard_stage
+          | (reduce ($stages[] | select(.failed and .result == "cancelled")) as $s ({}; .[$s.stage] = {missing_receipts:[], missing_footprint_steps:[], missing_footprint_artifacts:[]})) as $init_cancelled
+          | ([ $stages[] | select(.failed and .result != "cancelled") | {stage, result, unexpected_skip} ]) as $failed_stages
+          | reduce (split_csv($miss_rcpt)[]) as $sh ({c: $init_cancelled, d: {missing_receipts:[], missing_footprint_steps:[], missing_footprint_artifacts:[]}};
+              ($shard_stage[$sh] // "unknown") as $st
+              | if (.c | has($st)) or ($cancelled_job_scopes | index($sh) != null) then
+                  .c[$st] = ((.c[$st] // {missing_receipts:[], missing_footprint_steps:[], missing_footprint_artifacts:[]}) | .missing_receipts += [$sh])
+                else .d.missing_receipts += [$sh] end)
+          | reduce (split_csv($miss_step)[]) as $sh (.;
+              ($shard_stage[$sh] // "unknown") as $st
+              | if (.c | has($st)) or ($cancelled_job_scopes | index($sh) != null) then
+                  .c[$st] = ((.c[$st] // {missing_receipts:[], missing_footprint_steps:[], missing_footprint_artifacts:[]}) | .missing_footprint_steps += [$sh])
+                else .d.missing_footprint_steps += [$sh] end)
+          | reduce (split_csv($miss_art)[]) as $sh (.;
+              ($shard_stage[$sh] // "unknown") as $st
+              | if (.c | has($st)) or ($cancelled_job_scopes | index($sh) != null) then
+                  .c[$st] = ((.c[$st] // {missing_receipts:[], missing_footprint_steps:[], missing_footprint_artifacts:[]}) | .missing_footprint_artifacts += [$sh])
+                else .d.missing_footprint_artifacts += [$sh] end)
+          | {
+              deterministic_failures: $det,
+              detect_error: (if ($detect_err | length) > 0 then $detect_err else null end),
+              empty_plan_error: (if ($empty_err | length) > 0 then $empty_err else null end),
+              failed_stages: $failed_stages,
+              cancelled_stages: .c,
+              direct_absences: .d
+            }
+        ')
+          if [ -n "${RUNNER_TEMP:-}" ]; then
+            printf '%s\n' "$diag_json" > "${RUNNER_TEMP}/enact-gate-diagnostics.json"
+            echo "enact-gate: full structured failure evidence written to ${RUNNER_TEMP}/enact-gate-diagnostics.json" >&2
+          fi
+          printf '%s' "$diag_json" | jq -r --arg att "${GITHUB_RUN_ATTEMPT:-1}" '
+          def fmt_examples($xs):
+            if ($xs | length) <= 5 then ($xs | join(", "))
+            else (($xs[0:5] | join(", ")) + ", +" + ((($xs | length) - 5) | tostring) + " more") end;
+          def fmt_det($f):
+            (["conclusion=" + $f.conclusion]
+              + (if ($f.scope // "") != "" then ["scope=" + $f.scope] else [] end)
+              + (if ($f.failed_step // "") != "" then ["step=\u0027" + $f.failed_step + "\u0027"] else [] end)
+              | join(", ")) as $details
+            | "::error::enact-gate: first failed member: \u0027" + $f.job_name + "\u0027 (" + $details + ")";
+          (if (.deterministic_failures | length) > 0 then
+            [fmt_det(.deterministic_failures[0])]
+            + (if (.deterministic_failures | length) > 1 then
+                [("::error::enact-gate: " + ((.deterministic_failures | length) | tostring)
+                  + " deterministic failed member(s) total (additional: "
+                  + ([.deterministic_failures[1:5][].job_name] | join(", "))
+                  + (if (.deterministic_failures | length) > 5 then ", +" + (((.deterministic_failures | length) - 5) | tostring) + " more" else "" end)
+                  + ")")]
+              else [] end)
+           else [] end)
+          + (if .detect_error != null then ["::error::enact-gate: " + .detect_error] else [] end)
+          + (if .empty_plan_error != null then ["::error::enact-gate: " + .empty_plan_error] else [] end)
+          + [.failed_stages[] |
+              if .unexpected_skip then
+                "::error::enact-gate: required stage \u0027" + .stage + "\u0027 was unexpectedly skipped without affirmative empty-plan evidence"
+              else
+                "::error::enact-gate: required stage \u0027" + .stage + "\u0027 did not succeed (result=" + .result + ")"
+              end]
+          + [.cancelled_stages | to_entries[] |
+              ((.value.missing_receipts + .value.missing_footprint_steps + .value.missing_footprint_artifacts) | unique) as $scopes
+              | if ($scopes | length) == 0 then
+                  "::error::enact-gate: required stage \u0027" + .key + "\u0027 did not succeed (result=cancelled)"
+                else
+                  "::error::enact-gate: required stage \u0027" + .key + "\u0027 was cancelled: "
+                  + ((.value.missing_receipts | length) | tostring) + " missing receipt(s), "
+                  + ((.value.missing_footprint_steps | length) | tostring) + " missing upload step(s), "
+                  + ((.value.missing_footprint_artifacts | length) | tostring) + " missing footprint/no-delta artifact(s) across "
+                  + (($scopes | length) | tostring) + " scope(s) (examples: " + fmt_examples($scopes) + ")"
+                end]
+          + [.direct_absences.missing_receipts[] | "::error::enact-gate: missing expected shard receipt \u0027" + . + "\u0027"]
+          + [.direct_absences.missing_footprint_steps[] | "::error::enact-gate: missing successful \u0027Upload Recorded Footprints\u0027 step for recording shard \u0027" + . + "\u0027"]
+          + [.direct_absences.missing_footprint_artifacts[] | "::error::enact-gate: missing non-empty uploaded artifact \u0027enact-footprints-" + . + "\u0027 or \u0027enact-no-delta-a" + $att + "-" + . + "\u0027"]
+          | .[]
+        ' >&2
           exit 1
         fi
         if [ -n "${RUNNER_TEMP:-}" ] && [ -n "${GITHUB_RUN_ID:-}" ] && [ "${ENACT_GATE_OBSERVED_SHARDS+set}" != "set" ]; then
@@ -2501,20 +2766,20 @@ jobs:
         case "$arch" in
           x86_64|amd64)
             arch="x86_64"
-            S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+            S_enact="210ff094fd41badca64dafd7d46614099177d77d8e0850ab4440f5a9b3195591"
             S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
             S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
             ;;
           aarch64|arm64)
             arch="aarch64"
-            S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+            S_enact="ed759ba231b3615abc59ad78319cd0074dd9ad164ee35c070bd8768829aabb20"
             S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
             S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
             ;;
           *) echo "unsupported arch: $arch" >&2; exit 1 ;;
         esac
         mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-76b65a827eca84c3"
+        tag="enact-bin-bf1957457fc705b5"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
@@ -2634,6 +2899,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2658,6 +2924,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2686,6 +2953,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2711,6 +2979,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2737,6 +3006,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2762,6 +3032,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2788,6 +3059,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2812,6 +3084,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2837,6 +3110,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -2861,6 +3135,7 @@ jobs:
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
+      recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
       shard_manifest_artifact_id: ${{ needs.detect.outputs.shard_manifest_artifact_id }}
       warm_reach: ${{ inputs.warm_reach }}
@@ -3279,20 +3554,20 @@ jobs:
         case "$arch" in
           x86_64|amd64)
             arch="x86_64"
-            S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+            S_enact="210ff094fd41badca64dafd7d46614099177d77d8e0850ab4440f5a9b3195591"
             S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
             S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
             ;;
           aarch64|arm64)
             arch="aarch64"
-            S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+            S_enact="ed759ba231b3615abc59ad78319cd0074dd9ad164ee35c070bd8768829aabb20"
             S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
             S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
             ;;
           *) echo "unsupported arch: $arch" >&2; exit 1 ;;
         esac
         mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-76b65a827eca84c3"
+        tag="enact-bin-bf1957457fc705b5"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
