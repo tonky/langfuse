@@ -60,28 +60,30 @@ pipeline: {
 				throughput:         0.75
 				timeout_minutes:    60
 			}
-			"mac1": {
-				labels:          ["self-hosted", "Linux", "ARM64", "tonky-ci"]
-				host_id:         "mac1"
-				tier:            "dedicated"
-				available:       1
-				cost_per_min:    0.010
-				throughput:      1.35
-				timeout_minutes: 60
-				pool: {
-					cpus:      16
-					memory_mb: 36864
-					quantization: {
-						label_prefix:       "tonky-ci"
-						cpu_step:           1
-						memory_step_mb:     1024
-						runtime_reserve_mb: 2048
-						min: {cpus: 1, memory_mb: 4096}
-						max: {cpus: 6, memory_mb: 13312}
-						control: {cpus: 2, memory_mb: 6144}
-					}
-				}
-			}
+			// TODO(057-sol): Re-enable mac1 (ARM64) once the 3 unpublished aarch64-linux closures
+			// (pnpm-12.16.1, clickhouse-26.9.5.2, golang-migrate-4.19.1) are signed & pushed to langfuse-cache.tonky.dev.
+			// "mac1": {
+			// 	labels:          ["self-hosted", "Linux", "ARM64", "tonky-ci"]
+			// 	host_id:         "mac1"
+			// 	tier:            "dedicated"
+			// 	available:       1
+			// 	cost_per_min:    0.010
+			// 	throughput:      1.35
+			// 	timeout_minutes: 60
+			// 	pool: {
+			// 		cpus:      16
+			// 		memory_mb: 36864
+			// 		quantization: {
+			// 			label_prefix:       "tonky-ci"
+			// 			cpu_step:           1
+			// 			memory_step_mb:     1024
+			// 			runtime_reserve_mb: 2048
+			// 			min: {cpus: 1, memory_mb: 4096}
+			// 			max: {cpus: 6, memory_mb: 13312}
+			// 			control: {cpus: 2, memory_mb: 6144}
+			// 		}
+			// 	}
+			// }
 			"standard": {
 				labels:          ["self-hosted", "Linux", "X64", "tonky-ci"]
 				host_id:         "ibp8"
