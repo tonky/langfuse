@@ -90,7 +90,7 @@ pipeline: {
 			depends_on: ["rs-root", "js-root"]
 			recorder: "own_linux"
 			target_scope: tests: ["ai-gateway/tests/*.rs", "ai-gateway/src/lib.rs"]
-			fmt: "cargo fmt --all -- --check"
+			fmt: "cargo fmt --check"
 			lint: "cargo clippy --locked --all-targets -- -D warnings -A clippy::assert-is-empty"
 			typecheck: "cargo check --locked --all-targets"
 			build: "cargo build --locked"

@@ -30,6 +30,9 @@ on:
       reach_map_ready:
         type: string
         required: false
+      recording_reach_artifact:
+        type: string
+        required: false
       recording_reach_ready:
         type: string
         required: false
@@ -434,20 +437,20 @@ jobs:
         case "$arch" in
           x86_64|amd64)
             arch="x86_64"
-            S_enact="b337dac5f80e674e112c1ae2f3987668a857f15c9aa0c87fc62e2aa53e79da3d"
+            S_enact="8a939ed9d3d3f90e4a9ced4c0595191e9e8b84e1021d7761720fb91d0b1c7b90"
             S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
             S_loader="c5597efa8ea623eeba7269c6fbfa806c5610193ccb25675fdf493af6dc17b1da"
             ;;
           aarch64|arm64)
             arch="aarch64"
-            S_enact="1e654e3a20d0a6d0a25c7ae5b2121a4ea1ef2c2286e54fa343f5117ba1ec7790"
+            S_enact="0e7ebd2583f1407576b317186620b7e5edad6e7814d73b191ba9dc761ae16db7"
             S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
             S_loader="44c8ad37bbf888e130d43bc135ab731ce3f283ab13aa90f53d46a93f3fff66e3"
             ;;
           *) echo "unsupported arch: $arch" >&2; exit 1 ;;
         esac
         mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-76b65a827eca84c3"
+        tag="enact-bin-94c5182a30528624"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
         curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
@@ -911,9 +914,19 @@ jobs:
     - name: Check enve Stores into the Host Cache
       if: ${{ (steps.runner_caches.outputs.host != '') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       run: enact ci check-store
+    - name: Verify GitHub-Cached Built Outputs
+      id: outputs-github-verify
+      if: ${{ (toJson(matrix.output_keys) != 'null') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      continue-on-error: true
+      run: enact ci host-outputs verify-github
+      env:
+        ENACT_OUTPUTS_NEEDED: ${{ toJson(matrix.output_keys) }}
+        ENACT_OUTPUTS_PLATFORM: ${{ runner.os }}-${{ runner.arch }}
+        ENACT_OUTPUTS_PRODUCERS_FILE: ${{ runner.temp }}/enact-outputs-producers.json
+        ENACT_OUTPUTS_STEPS: ${{ toJson(steps) }}
     - name: Restore Built Outputs Artifact (@langfuse/ee:build)
       id: outputs-artifact--langfuse-ee--build
-      if: ${{ (matrix.output_keys['-langfuse-ee--build'] != '' && steps.outputs-host.outputs['-langfuse-ee--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-ee--build'] != 'true' && steps.outputs--langfuse-ee--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['-langfuse-ee--build'] != '' && steps.outputs-host.outputs['-langfuse-ee--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-ee--build'] != 'true' && (steps.outputs--langfuse-ee--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['-langfuse-ee--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -921,7 +934,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (@langfuse/icons:build)
       id: outputs-artifact--langfuse-icons--build
-      if: ${{ (matrix.output_keys['-langfuse-icons--build'] != '' && steps.outputs-host.outputs['-langfuse-icons--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-icons--build'] != 'true' && steps.outputs--langfuse-icons--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['-langfuse-icons--build'] != '' && steps.outputs-host.outputs['-langfuse-icons--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-icons--build'] != 'true' && (steps.outputs--langfuse-icons--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['-langfuse-icons--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -929,7 +942,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (@langfuse/native:build)
       id: outputs-artifact--langfuse-native--build
-      if: ${{ (matrix.output_keys['-langfuse-native--build'] != '' && steps.outputs-host.outputs['-langfuse-native--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-native--build'] != 'true' && steps.outputs--langfuse-native--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['-langfuse-native--build'] != '' && steps.outputs-host.outputs['-langfuse-native--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-native--build'] != 'true' && (steps.outputs--langfuse-native--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['-langfuse-native--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -937,7 +950,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (@langfuse/shared:build)
       id: outputs-artifact--langfuse-shared--build
-      if: ${{ (matrix.output_keys['-langfuse-shared--build'] != '' && steps.outputs-host.outputs['-langfuse-shared--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-shared--build'] != 'true' && steps.outputs--langfuse-shared--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['-langfuse-shared--build'] != '' && steps.outputs-host.outputs['-langfuse-shared--build'] != 'true' && steps.outputs-remote.outputs['-langfuse-shared--build'] != 'true' && (steps.outputs--langfuse-shared--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['-langfuse-shared--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -945,7 +958,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (@repo/eslint-plugin:build)
       id: outputs-artifact--repo-eslint-plugin--build
-      if: ${{ (matrix.output_keys['-repo-eslint-plugin--build'] != '' && steps.outputs-host.outputs['-repo-eslint-plugin--build'] != 'true' && steps.outputs-remote.outputs['-repo-eslint-plugin--build'] != 'true' && steps.outputs--repo-eslint-plugin--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['-repo-eslint-plugin--build'] != '' && steps.outputs-host.outputs['-repo-eslint-plugin--build'] != 'true' && steps.outputs-remote.outputs['-repo-eslint-plugin--build'] != 'true' && (steps.outputs--repo-eslint-plugin--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['-repo-eslint-plugin--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -953,7 +966,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (web:build)
       id: outputs-artifact-web--build
-      if: ${{ (matrix.output_keys['web--build'] != '' && steps.outputs-host.outputs['web--build'] != 'true' && steps.outputs-remote.outputs['web--build'] != 'true' && steps.outputs-web--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['web--build'] != '' && steps.outputs-host.outputs['web--build'] != 'true' && steps.outputs-remote.outputs['web--build'] != 'true' && (steps.outputs-web--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['web--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -961,7 +974,7 @@ jobs:
         path: '.'
     - name: Restore Built Outputs Artifact (worker:build)
       id: outputs-artifact-worker--build
-      if: ${{ (matrix.output_keys['worker--build'] != '' && steps.outputs-host.outputs['worker--build'] != 'true' && steps.outputs-remote.outputs['worker--build'] != 'true' && steps.outputs-worker--build.outputs.cache-hit != 'true') && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (matrix.output_keys['worker--build'] != '' && steps.outputs-host.outputs['worker--build'] != 'true' && steps.outputs-remote.outputs['worker--build'] != 'true' && (steps.outputs-worker--build.outputs.cache-hit != 'true' || steps.outputs-github-verify.outputs['worker--build'] != 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
@@ -1036,11 +1049,11 @@ jobs:
         ENACT_HANDOFF_ARTIFACT: enact-reach-map
     - name: Download PR Recording Reach Map
       id: recording-reach-download
-      if: ${{ (toJSON(matrix.needs_reach) != 'false' && (inputs.recording_reach_ready == 'true')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
+      if: ${{ (toJSON(matrix.needs_reach) != 'false' && (inputs.recording_reach_ready == 'true' && inputs.recording_reach_artifact != '')) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
       continue-on-error: true
       uses: actions/download-artifact@v8
       with:
-        name: enact-recording-reach-a${{ github.run_attempt }}
+        name: ${{ inputs.recording_reach_artifact }}
         path: ${{ runner.temp }}/enact-recording-reach
     - name: Plan with the Detected Reach Map
       id: reach-pin
@@ -1118,6 +1131,8 @@ jobs:
           fi
           if [ "${ENACT_RECORDING_REACH_DOWNLOADED:-}" = true ] && [ -s "$RUNNER_TEMP/enact-recording-reach/map.bin" ]; then
             echo "ENACT_RECORDING_REACH_FILE=$RUNNER_TEMP/enact-recording-reach/map.bin" >> "$GITHUB_ENV"
+          elif [ "${ENACT_RECORDING_REACH_READY:-}" = true ]; then
+            echo "::warning::PR recording reach hint unavailable (artifact='${ENACT_RECORDING_REACH_ARTIFACT:-}'); falling back to protected base reach map" >&2
           fi
         fi
       env:
@@ -1128,7 +1143,9 @@ jobs:
         ENACT_NEEDS_REACH: ${{ toJSON(matrix.needs_reach) }}
         ENACT_PIN_REACH_AGE_SHA256: ${{ inputs.pin_reach_age_sha256 }}
         ENACT_PIN_REACH_MAP_SHA256: ${{ inputs.pin_reach_map_sha256 }}
+        ENACT_RECORDING_REACH_ARTIFACT: ${{ inputs.recording_reach_artifact }}
         ENACT_RECORDING_REACH_DOWNLOADED: ${{ steps.recording-reach-download.outcome == 'success' }}
+        ENACT_RECORDING_REACH_READY: ${{ inputs.recording_reach_ready }}
         GITHUB_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     - name: Fetch the Revisions Selection Ages By
       if: ${{ (matrix.selects_in_job) && !steps.skip.outputs.hit && steps.outputs-host-recover.outputs.cache-hit != 'true' }}
@@ -1556,17 +1573,8 @@ jobs:
         key: enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}-${{ matrix.output_key }}
         lookup-only: "true"
         path: ${{ matrix.output_paths }}
-    - name: Upload Built Outputs Artifact
-      if: ${{ success() && (!steps.skip.outputs.hit || steps.outputs-publish.outputs.cache-hit == 'true') && (steps.cache_outputs.outcome != 'success' || steps.outputs_cached.outputs.cache-hit != 'true') && matrix.output_key != '' }}
-      continue-on-error: true
-      uses: actions/upload-artifact@v7
-      with:
-        if-no-files-found: error
-        include-hidden-files: "true"
-        name: enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}
-        path: ${{ matrix.output_paths }}
-        retention-days: "1"
     - name: Save Built Outputs to the Remote Cache
+      id: outputs-remote-save
       if: ${{ success() && (github.event_name == 'schedule' || github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch) && steps.outputs-remote-lookup.outputs.cache-hit != 'true' && (!steps.skip.outputs.hit || steps.outputs-publish.outputs.cache-hit == 'true') && matrix.output_key != '' }}
       continue-on-error: true
       run: enact ci host-outputs remote-save
@@ -1578,3 +1586,23 @@ jobs:
         ENACT_OUTPUTS_KEY: enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}-${{ matrix.output_key }}
         ENACT_OUTPUTS_PATHS: ${{ matrix.output_paths }}
         ENACT_R2_BUCKET: ${{ secrets.R2_BUCKET || env.R2_BUCKET }}
+    - name: Pack Built Outputs Artifact
+      id: outputs-pack-artifact
+      if: ${{ success() && (!steps.skip.outputs.hit || steps.outputs-publish.outputs.cache-hit == 'true') && (steps.cache_outputs.outcome != 'success' || steps.outputs_cached.outputs.cache-hit != 'true' || !steps.skip.outputs.hit && steps.outputs-lookup.outputs.cache-hit == 'true') && matrix.output_key != '' }}
+      continue-on-error: true
+      run: enact ci host-outputs pack-artifact
+      env:
+        ENACT_OUTPUTS_KEY: enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}-${{ matrix.output_key }}
+        ENACT_OUTPUTS_PATHS: ${{ matrix.output_paths }}
+    - name: Upload Built Outputs Artifact
+      id: outputs-upload-artifact
+      if: ${{ success() && (!steps.skip.outputs.hit || steps.outputs-publish.outputs.cache-hit == 'true') && (steps.cache_outputs.outcome != 'success' || steps.outputs_cached.outputs.cache-hit != 'true' || !steps.skip.outputs.hit && steps.outputs-lookup.outputs.cache-hit == 'true') && steps.outputs-pack-artifact.outcome == 'success' && matrix.output_key != '' }}
+      continue-on-error: true
+      uses: actions/upload-artifact@v7
+      with:
+        compression-level: "0"
+        if-no-files-found: error
+        include-hidden-files: "true"
+        name: enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}
+        path: .enact/state/cache/enact-outputs-${{ matrix.output_slug }}-${{ runner.os }}${{ !matrix.output_arch_independent && format('-{0}', runner.arch) || '' }}-${{ matrix.output_key }}.tar.zst
+        retention-days: "1"
