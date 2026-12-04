@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - enact
+  workflow_dispatch:
+    inputs:
+      merge_sha:
+        description: "Optional historical 40-char merge SHA on enact to settle"
+        required: false
+        type: string
 
 concurrency:
   group: enact-promote-${{ github.ref }}
@@ -47,8 +53,14 @@ jobs:
       - name: Download pre-merge gate attestation
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ inputs.merge_sha || github.sha }}
         run: |
           set -euo pipefail
+          target_sha="${TARGET_SHA}"
+          if ! [[ "$target_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::enact-promote: merge_sha must be a 40-char lowercase hex SHA (got '${target_sha}')" >&2
+            exit 1
+          fi
           gh_api_retry() {
             local attempt=1
             local tmp_out
@@ -69,14 +81,14 @@ jobs:
             done
           }
           attestation_path="${RUNNER_TEMP}/enact-gate-attestation.json"
-          commit_json=$(gh_api_retry "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}")
+          commit_json=$(gh_api_retry "repos/${GITHUB_REPOSITORY}/commits/${target_sha}")
           pr_head_sha=$(printf '%s' "$commit_json" | jq -r '.parents[1].sha // empty')
           if [ -z "$pr_head_sha" ]; then
-            pr_head_sha=$(gh_api_retry "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" \
+            pr_head_sha=$(gh_api_retry "repos/${GITHUB_REPOSITORY}/commits/${target_sha}/pulls" \
               --jq '[.[] | select(.merged_at != null)] | first | .head.sha // empty')
           fi
           if [ -z "$pr_head_sha" ]; then
-            echo "enact-promote: no merged PR head SHA for ${GITHUB_SHA}; deferring bootstrap disposition check to promote-pr --settle-bootstrap-no-pr"
+            echo "enact-promote: no merged PR head SHA for ${target_sha}; deferring bootstrap disposition check to promote-pr --settle-bootstrap-no-pr"
             exit 0
           fi
 
@@ -159,13 +171,26 @@ jobs:
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           ENACT_R2_BUCKET: ${{ secrets.R2_BUCKET }}
           GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ inputs.merge_sha || github.sha }}
         run: |
           set -euo pipefail
+          target_sha="${TARGET_SHA}"
+          if ! [[ "$target_sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::enact-promote: merge_sha must be a 40-char lowercase hex SHA (got '${target_sha}')" >&2
+            exit 1
+          fi
+          extra_args=()
+          if [ -f "${RUNNER_TEMP}/enact-gate-attestation.json" ] && \
+             jq -e '(.expected_scopes | type == "array") and ((.expected_scopes | length) == 0)' "${RUNNER_TEMP}/enact-gate-attestation.json" >/dev/null; then
+            echo "enact-promote: verified gate attestation declared 0 expected recording scopes; enabling --allow-zero-deltas"
+            extra_args+=(--allow-zero-deltas)
+          fi
           ./bin/linux-x86_64/enact reach store promote-pr \
-            --merge-sha "${{ github.sha }}" \
+            --merge-sha "$target_sha" \
             --branch enact \
             --repo "${{ github.repository }}" \
             --workflow-path .github/workflows/ci.yml \
             --workflow-sha256 "${ENACT_WORKFLOW_SHA256}" \
             --settle-bootstrap-no-pr \
-            --gate-attestation "${RUNNER_TEMP}/enact-gate-attestation.json"
+            --gate-attestation "${RUNNER_TEMP}/enact-gate-attestation.json" \
+            ${extra_args[@]+"${extra_args[@]}"}
