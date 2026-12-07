@@ -58,6 +58,7 @@ pipeline: {
 		}
 	}
 	components: {
+		[string]: environment_file: *"enve.cue" | string
 		root: {
 			title: "Root configuration and manifests"
 			root: "."
