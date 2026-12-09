@@ -1,3 +1,4 @@
+// Gate 103 narrow canary proof (do not merge)
 import type { SandboxOperation } from "./contracts.js";
 
 type BashResult = {
