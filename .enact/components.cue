@@ -62,14 +62,14 @@ pipeline: {
 		root: {
 			title: "Root configuration and manifests"
 			root: "."
-			watch_paths: [".agents/**", ".codespellrc", ".cursor/**", ".dockerignore", ".enact/**", ".env.dev-azure.example", ".env.dev-oci.example", ".env.dev-redis-cluster.example", ".env.dev.example", ".env.prod.example", ".env.test.example", ".github/**", ".gitignore", ".husky/**", ".oxfmtrc.json", ".semgrepignore", "AGENTS.md", "CONTRIBUTING.md", "LICENSE", "README.cn.md", "README.ja.md", "README.kr.md", "README.md", "REVIEW.md", "SECURITY.md", "cue.mod/**", "docker-compose.build.yml", "docker-compose.dev-azure.yml", "docker-compose.dev-redis-cluster.yml", "docker-compose.dev.yml", "docker-compose.yml", "enve.cue", "enve.lock", "fern/**", "knip.jsonc", "patches/**", "skills-lock.json", "specs/**"]
+			watch_paths: [".agents/**", ".codespellrc", ".cursor/**", ".dockerignore", ".enact/*.cue", ".env.dev-azure.example", ".env.dev-oci.example", ".env.dev-redis-cluster.example", ".env.dev.example", ".env.prod.example", ".env.test.example", ".github/**", ".gitignore", ".husky/**", ".oxfmtrc.json", ".semgrepignore", "AGENTS.md", "CONTRIBUTING.md", "LICENSE", "README.cn.md", "README.ja.md", "README.kr.md", "README.md", "REVIEW.md", "SECURITY.md", "cue.mod/**", "docker-compose.build.yml", "docker-compose.dev-azure.yml", "docker-compose.dev-redis-cluster.yml", "docker-compose.dev.yml", "docker-compose.yml", "enve.cue", "enve.lock", "fern/**", "knip.jsonc", "patches/**", "skills-lock.json", "specs/**"]
 		}
 		js_root: {
 			name: "js-root"
 			title: "JavaScript manifests and configuration"
 			root: "."
 			technology: "typescript"
-			watch_paths: [".nvmrc", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "turbo.json", "vitest.workspace.ts"]
+			watch_paths: [".nvmrc", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "turbo.json", "vitest.workspace.ts", ".enact/scripts/node-install.sh"]
 			depends_on: ["root"]
 		}
 		rs_root: {
@@ -77,7 +77,7 @@ pipeline: {
 			title: "Rust manifests and configuration"
 			root: "."
 			technology: "rust"
-			watch_paths: ["deny.toml"]
+			watch_paths: ["deny.toml", ".enact/env/rust/**"]
 			depends_on: ["root"]
 		}
 		// from: ai-gateway/Cargo.toml + ai-gateway/package.json
@@ -319,7 +319,7 @@ pipeline: {
 				cpus:      2
 				memory_mb: 4096
 			}
-			watch_paths: ["packages/shared/**"]
+			watch_paths: ["packages/shared/**", ".enact/env/pg-redis/**"]
 			workspace_scope: include: ["ai-gateway/tests/fixtures/cost-cases.json", "packages/config-oxlint/**"]
 			depends_on: ["@repo/eslint-plugin", "@repo/typescript-config", "js-root"]
 			shards: 4
@@ -381,7 +381,7 @@ pipeline: {
 		web: {
 			title: "web package"
 			root: "web"
-			watch_paths: ["web/**", ".design-sync/**"]
+			watch_paths: ["web/**", ".design-sync/**", ".enact/env/services/**", ".enact/scripts/prepare-dbs.sh"]
 			workspace_scope: include: [
 				"ee/package.json",
 				"ee/tsconfig.json",
@@ -607,7 +607,7 @@ pipeline: {
 		worker: {
 			title: "worker package"
 			root: "worker"
-			watch_paths: ["worker/**"]
+			watch_paths: ["worker/**", ".enact/env/services/**", ".enact/scripts/prepare-dbs.sh"]
 			workspace_scope: include: ["packages/config-oxlint/**", "scripts/vitest/**"]
 			depends_on: ["@langfuse/native", "@langfuse/shared", "@repo/eslint-plugin", "@repo/langfuse-skills", "@repo/typescript-config", "js-root"]
 			shards: 4
@@ -699,7 +699,7 @@ pipeline: {
 			name:       "web-api"
 			title:      "web HTTP API and server e2e suite"
 			root:       "web"
-			watch_paths: []
+			watch_paths: [".enact/scripts/run-web-api-tests.sh"]
 			depends_on: ["web", "worker"]
 			resources: {
 				cpus:      2
