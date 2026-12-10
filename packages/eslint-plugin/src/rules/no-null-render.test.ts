@@ -551,3 +551,5 @@ ruleTester.run("no-null-render", rule, {
     },
   ],
 });
+
+// Gate 141 canary verification
