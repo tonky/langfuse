@@ -118,6 +118,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds__langfuse_ee__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -142,6 +144,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds__langfuse_icons__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -166,6 +170,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds__langfuse_native__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -190,6 +196,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds__langfuse_shared__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -214,6 +222,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds__repo_eslint_plugin__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -240,6 +250,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds_web__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -266,6 +278,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.builds_worker__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -308,6 +322,9 @@ jobs:
       gate_packed_members: ${{ steps.diff.outputs.gate_packed_members }}
       history_input_artifact: ${{ steps.history_restore.outputs.artifact }}
       matrix: ${{ steps.diff.outputs.matrix }}
+      plan_artifact_id: ${{ steps.upload_plan.outputs.artifact-id }}
+      plan_artifact_name: ${{ steps.diff.outputs.plan_artifact_name }}
+      plan_sha256: ${{ steps.diff.outputs.plan_sha256 }}
       reach_map_ready: ${{ steps.diff.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ steps.upload-recording-reach.outcome == 'success' && steps.pr-reach-seed.outputs.artifact || '' }}
       recording_reach_ready: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' && steps.upload-recording-reach.outcome == 'success' }}
@@ -368,8 +385,18 @@ jobs:
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
         export GIT_CONFIG_KEY_1=safe.directory
         export GIT_CONFIG_VALUE_1="$mirror"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
         base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         depth="${ENACT_HOST_FETCH_DEPTH:-50}"
         fetch_args=(--no-tags)
         if [ "$depth" != "0" ]; then
@@ -379,7 +406,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*|refs/pull/*|refs/tags/*) refs+=("+$GITHUB_REF:$GITHUB_REF") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             refs+=("+refs/heads/$base_ref:refs/heads/$base_ref")
         fi
         (
@@ -395,7 +422,7 @@ jobs:
                 *) ref_current="$target_sha" ;;
             esac
             base_missing=0
-            if [ -n "$base_ref" ] && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
+            if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
                 base_missing=1
             fi
             if [ -z "$(find "$mirror/HEAD" -mmin -1 2>/dev/null || true)" ] || [ "$ref_current" != "$target_sha" ] || [ "$base_missing" = 1 ] || ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
@@ -408,6 +435,9 @@ jobs:
                 if ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
                     git -C "$mirror" -c "http.extraheader=$header" fetch -q "${fetch_args[@]}" "$url" "$target_sha"
                 fi
+            fi
+            if is_sha1_hex "$pr_base_sha" && ! git -C "$mirror" cat-file -e "$pr_base_sha^{commit}" 2>/dev/null; then
+                git -C "$mirror" -c "http.extraheader=$header" fetch -q --no-tags --depth=1 "$url" "$pr_base_sha" 2>/dev/null || true
             fi
             touch "$mirror" "$mirror/HEAD" 2>/dev/null || true
         ) 9>"$mirror.lock"
@@ -424,7 +454,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*) mirror_branches+=("${GITHUB_REF#refs/heads/}") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             mirror_branches+=("$base_ref")
         fi
         if [ "${#mirror_branches[@]}" -gt 0 ]; then
@@ -500,6 +530,7 @@ jobs:
         ENACT_CONTROL_CHECKOUT_SHA: ${{ inputs.control_checkout_sha }}
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -549,7 +580,18 @@ jobs:
         export GIT_CONFIG_COUNT=1
         export GIT_CONFIG_KEY_0=safe.directory
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
+        base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         cd "$GITHUB_WORKSPACE"
         # shellcheck disable=SC2015
         find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
@@ -599,11 +641,19 @@ jobs:
         if [ "$narrow_cone" = 1 ]; then
             fetch_args+=(--filter=blob:none)
         fi
-        if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
-            git fetch -q "${fetch_args[@]}" origin "$target_sha"
-        else
-            git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
-                || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+        fetched=0
+        if is_sha1_hex "$pr_base_sha" && [ "$pr_base_sha" != "$target_sha" ]; then
+            if git fetch -q "${fetch_args[@]}" origin "$target_sha" "$pr_base_sha" 2>/dev/null; then
+                fetched=1
+            fi
+        fi
+        if [ "$fetched" -ne 1 ]; then
+            if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
+                git fetch -q "${fetch_args[@]}" origin "$target_sha"
+            else
+                git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
+                    || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+            fi
         fi
         if [ "${#cone[@]}" -gt 0 ]; then
             normalized=()
@@ -648,6 +698,7 @@ jobs:
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_FETCH_DEPTH: "1"
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -667,116 +718,35 @@ jobs:
       timeout-minutes: 5
       run: |
         set -euo pipefail
-        arch="$(uname -m)"
-        case "$arch" in
-          x86_64|amd64)
-            arch="x86_64"
-            S_enact="4d79be9c53c132dca8eb7355ee02f87a72c49c6ae6b444a5c69aaff00d3cab76"
-            S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
-            S_loader="912220adb2c61705b61e916b12731ccec1cf81f862dd3f9435e8961074331bb3"
-            ;;
-          aarch64|arm64)
-            arch="aarch64"
-            S_enact="47f49693264767d32b74c67405adefe33cea5209260e4904a773cd88e1e71afb"
-            S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
-            S_loader="26e525de661e6afa78cb400c3bd3e6defae766fa94f47c9641e022ce9de906ff"
-            ;;
-          *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+        case "$(uname -m)" in
+          aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
+          *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
         esac
-        mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-4a24790e454dc60d-cb-9c566929b171"
+        tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
-        _enact_bin_t0=$(date +%s)
-        _enact_bin_manifest=$(printf '%s  %s
-        %s  %s
-        %s  %s
-        ' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader")
-        _enact_bin_cache_root=""
-        if [ -n "${ENACT_HOST_CACHE:-}" ]; then
-          _enact_bin_cache_root="$ENACT_HOST_CACHE"
-        elif [ -z "${ENACT_HOST_CACHE+x}" ] && [ -d /cache/shared ]; then
-          _enact_bin_cache_root="/cache"
-        fi
-        _enact_bin_cache_dir=""
-        if [ -n "$_enact_bin_cache_root" ] && [ -d "$_enact_bin_cache_root" ]; then
-          _enact_bin_plat="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/^arm64$/aarch64/;s/^amd64$/x86_64/')"
-          _enact_bin_cache_dir="$_enact_bin_cache_root/shared/enact-bin/$_enact_bin_plat"
-        fi
-        _enact_bin_hit=0
-        _enact_bin_miss_reason="disabled"
-        if [ -n "$_enact_bin_cache_dir" ]; then
-          _enact_bin_miss_reason="missing"
-          _enact_bin_all=1
-          _enact_bin_count=0
-          while IFS= read -r _enact_bin_line; do
-            [ -n "$_enact_bin_line" ] || continue
-            _enact_bin_sha="${_enact_bin_line%% *}"
-            _enact_bin_dst="${_enact_bin_line#* }"
-            _enact_bin_dst="${_enact_bin_dst# }"
-            _enact_bin_dst="${_enact_bin_dst#\*}"
-            _enact_bin_name="${_enact_bin_dst##*/}"
-            _enact_bin_cached="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-            case "$_enact_bin_sha" in
-              *[!0-9a-fA-F]*|"") _enact_bin_all=0; break ;;
-            esac
-            if [ -f "$_enact_bin_cached" ] && cp -f "$_enact_bin_cached" "$_enact_bin_dst" 2>/dev/null; then
-              _enact_bin_count=$(( _enact_bin_count + 1 ))
-            else
-              _enact_bin_all=0
-              break
+        dest="${ENACT_BINARIES_DIR:?}/$P"
+        mkdir -p "$dest"
+        bins=(enact enve enact-ebpf-loader)
+        verify_bins() { printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+        dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
+        if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
+          cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
+          mkdir -p "$cdir"
+          ( flock -x 9
+            if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
+              rm -f "$cdir/.complete"
+              dl "$cdir" .tmp
+              for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
+              verify_bins "$cdir" && touch "$cdir/.complete"
             fi
-          done <<< "$_enact_bin_manifest"
-          if [ "$_enact_bin_all" -eq 1 ] && [ "$_enact_bin_count" -gt 0 ]; then
-            if printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet - >/dev/null 2>&1; then
-              _enact_bin_hit=1
-            else
-              _enact_bin_miss_reason="digest-mismatch"
-              echo "enact-bin fetch: host cache digest verification failed; falling back to network download" >&2
-            fi
-          fi
-        fi
-        if [ "$_enact_bin_hit" -ne 1 ]; then
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader" & _enact_fetch_p3=$!
-          _enact_fetch_rc=0
-          wait "$_enact_fetch_p1" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p2" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p3" || _enact_fetch_rc=$?
-          [ "$_enact_fetch_rc" -eq 0 ] || exit "$_enact_fetch_rc"
-          printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet -
-          if [ -n "$_enact_bin_cache_dir" ]; then
-            (
-              mkdir -p "$_enact_bin_cache_dir" 2>/dev/null || exit 0
-              [ -w "$_enact_bin_cache_dir" ] || exit 0
-              while IFS= read -r _enact_bin_line; do
-                [ -n "$_enact_bin_line" ] || continue
-                _enact_bin_sha="${_enact_bin_line%% *}"
-                _enact_bin_dst="${_enact_bin_line#* }"
-                _enact_bin_dst="${_enact_bin_dst# }"
-                _enact_bin_dst="${_enact_bin_dst#\*}"
-                _enact_bin_name="${_enact_bin_dst##*/}"
-                _enact_bin_target="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-                _enact_bin_tmp="$_enact_bin_target.tmp.$$"
-                if cp -f "$_enact_bin_dst" "$_enact_bin_tmp" 2>/dev/null; then
-                  chmod 0755 "$_enact_bin_tmp" 2>/dev/null || true
-                  mv -f "$_enact_bin_tmp" "$_enact_bin_target" 2>/dev/null || rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                else
-                  rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                fi
-              done <<< "$_enact_bin_manifest"
-            ) || true
-          fi
-        fi
-        _enact_bin_dt=$(( $(date +%s) - _enact_bin_t0 ))
-        if [ "$_enact_bin_hit" -eq 1 ]; then
-          echo "enact-bin fetch: cache=hit dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
-        elif [ -n "$_enact_bin_cache_dir" ]; then
-          echo "enact-bin fetch: cache=miss reason=$_enact_bin_miss_reason dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
+          ) 9>"$cdir/.lock"
+          cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
         else
-          echo "enact-bin fetch: cache=disabled elapsed=${_enact_bin_dt}s"
+          dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
         fi
-        chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
+        verify_bins "$dest"
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Install committed enact & enve builds
       run: |
         P="$(uname -s | tr '[:upper:]' '[:lower:]' | sed 's/^darwin$/macos/')-$(uname -m | sed 's/^arm64$/aarch64/')"
@@ -795,6 +765,8 @@ jobs:
           "$E" --version >/dev/null 2>&1 || { echo "::error title=No enact for $P::$E does not run on this $P runner; commit its build as bin/$P/enact"; exit 1; }
           "$E" ci install-binaries
         fi
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Ensure enve & enact CLI on PATH
       id: setup-runner
       run: enact ci setup-runner
@@ -1077,7 +1049,7 @@ jobs:
         if [ "${ENACT_PR_REACH_SEED_READY:-}" = true ] && [ -s "$RUNNER_TEMP/enact-recording-reach/map.bin" ]; then
           REC_REACH_ARGS=(--recording-reach-file "$RUNNER_TEMP/enact-recording-reach/map.bin")
         fi
-        MATRIX=$(enact ci matrix --pipeline .enact --workflow ci --github-output "$GITHUB_OUTPUT" --reach-hand-off "$RUNNER_TEMP/enact-reach" --selection-record .enact/state/selection.json --shard-manifest "$RUNNER_TEMP/enact-shard-manifest" "${REC_REACH_ARGS[@]}" "$@" --format json) || {
+        MATRIX=$(enact ci matrix --pipeline .enact --workflow ci --github-output "$GITHUB_OUTPUT" --reach-hand-off "$RUNNER_TEMP/enact-reach" --selection-record .enact/state/selection.json --shard-manifest "$RUNNER_TEMP/enact-shard-manifest" --plan-artifact "$RUNNER_TEMP/enact-plan/enact-plan.json" "${REC_REACH_ARGS[@]}" "$@" --format json) || {
           status=$?
           if [ "$status" -ge 128 ]; then
             echo "::error::enact ci matrix terminated by signal/OOM (exit $status)" >&2
@@ -1335,14 +1307,23 @@ jobs:
       env:
         ENACT_HANDOFF_ARTIFACT: enact-shard-manifest
         ENACT_HANDOFF_ARTIFACT_ID: ${{ steps.upload_shard_manifest.outputs.artifact-id }}
+    - name: Upload Task Plan Artifact
+      id: upload_plan
+      uses: actions/upload-artifact@v7
+      with:
+        compression-level: "1"
+        if-no-files-found: error
+        name: ${{ steps.diff.outputs.plan_artifact_name }}
+        path: ${{ runner.temp }}/enact-plan/enact-plan.json
+        retention-days: "30"
     - name: Cache reach Handoff on the Receiving Host
-      if: env.ENACT_HOST_CACHE != '' && steps.diff.outputs.reach_map_ready == 'true' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}')
+      if: env.ENACT_HOST_CACHE != '' && steps.diff.outputs.reach_map_ready == 'true' && steps.diff.outputs.needs_reach != 'false' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}')
       continue-on-error: true
       run: enact ci handoff reach --publish --artifact "$ENACT_HANDOFF_ARTIFACT" --directory "$RUNNER_TEMP/enact-reach"
       env:
         ENACT_HANDOFF_ARTIFACT: enact-reach-map
     - name: Hand the Reach Map to the Jobs
-      if: ${{ steps.diff.outputs.reach_map_ready == 'true' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}') }}
+      if: ${{ steps.diff.outputs.reach_map_ready == 'true' && steps.diff.outputs.needs_reach != 'false' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}') }}
       continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
@@ -1353,7 +1334,7 @@ jobs:
         retention-days: "1"
     - name: Upload PR Recording Reach Map
       id: upload-recording-reach
-      if: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}') }}
+      if: ${{ steps.pr-reach-seed.outcome == 'success' && steps.pr-reach-seed.outputs.ready == 'true' && steps.diff.outputs.needs_reach != 'false' && (steps.diff.outputs.matrix != '' && steps.diff.outputs.matrix != '{"include":[]}' || steps.diff.outputs.builds__langfuse_icons__build != '' && steps.diff.outputs.builds__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_native__build != '' && steps.diff.outputs.builds__langfuse_native__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_shared__build != '' && steps.diff.outputs.builds__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.builds__repo_eslint_plugin__build != '' && steps.diff.outputs.builds__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.builds__langfuse_ee__build != '' && steps.diff.outputs.builds__langfuse_ee__build != '{"include":[]}' || steps.diff.outputs.builds_web__build != '' && steps.diff.outputs.builds_web__build != '{"include":[]}' || steps.diff.outputs.builds_worker__build != '' && steps.diff.outputs.builds_worker__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build != '' && steps.diff.outputs.built__langfuse_icons__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '' && steps.diff.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '' && steps.diff.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build != '' && steps.diff.outputs.built__langfuse_shared__build != '{"include":[]}' || steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '' && steps.diff.outputs.built__langfuse_shared__build__repo_eslint_plugin__build != '{"include":[]}' || steps.diff.outputs.built__repo_eslint_plugin__build != '' && steps.diff.outputs.built__repo_eslint_plugin__build != '{"include":[]}') }}
       continue-on-error: true
       uses: actions/upload-artifact@v7
       with:
@@ -1396,122 +1377,40 @@ jobs:
         filter: blob:none
         sparse-checkout: |-
           .enact
-          bin
           .enact/ci.cue
     - name: Fetch enact & enve
       timeout-minutes: 5
       run: |
         set -euo pipefail
-        arch="$(uname -m)"
-        case "$arch" in
-          x86_64|amd64)
-            arch="x86_64"
-            S_enact="4d79be9c53c132dca8eb7355ee02f87a72c49c6ae6b444a5c69aaff00d3cab76"
-            S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
-            S_loader="912220adb2c61705b61e916b12731ccec1cf81f862dd3f9435e8961074331bb3"
-            ;;
-          aarch64|arm64)
-            arch="aarch64"
-            S_enact="47f49693264767d32b74c67405adefe33cea5209260e4904a773cd88e1e71afb"
-            S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
-            S_loader="26e525de661e6afa78cb400c3bd3e6defae766fa94f47c9641e022ce9de906ff"
-            ;;
-          *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+        case "$(uname -m)" in
+          aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
+          *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
         esac
-        mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-4a24790e454dc60d-cb-9c566929b171"
+        tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
-        _enact_bin_t0=$(date +%s)
-        _enact_bin_manifest=$(printf '%s  %s
-        %s  %s
-        %s  %s
-        ' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader")
-        _enact_bin_cache_root=""
-        if [ -n "${ENACT_HOST_CACHE:-}" ]; then
-          _enact_bin_cache_root="$ENACT_HOST_CACHE"
-        elif [ -z "${ENACT_HOST_CACHE+x}" ] && [ -d /cache/shared ]; then
-          _enact_bin_cache_root="/cache"
-        fi
-        _enact_bin_cache_dir=""
-        if [ -n "$_enact_bin_cache_root" ] && [ -d "$_enact_bin_cache_root" ]; then
-          _enact_bin_plat="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/^arm64$/aarch64/;s/^amd64$/x86_64/')"
-          _enact_bin_cache_dir="$_enact_bin_cache_root/shared/enact-bin/$_enact_bin_plat"
-        fi
-        _enact_bin_hit=0
-        _enact_bin_miss_reason="disabled"
-        if [ -n "$_enact_bin_cache_dir" ]; then
-          _enact_bin_miss_reason="missing"
-          _enact_bin_all=1
-          _enact_bin_count=0
-          while IFS= read -r _enact_bin_line; do
-            [ -n "$_enact_bin_line" ] || continue
-            _enact_bin_sha="${_enact_bin_line%% *}"
-            _enact_bin_dst="${_enact_bin_line#* }"
-            _enact_bin_dst="${_enact_bin_dst# }"
-            _enact_bin_dst="${_enact_bin_dst#\*}"
-            _enact_bin_name="${_enact_bin_dst##*/}"
-            _enact_bin_cached="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-            case "$_enact_bin_sha" in
-              *[!0-9a-fA-F]*|"") _enact_bin_all=0; break ;;
-            esac
-            if [ -f "$_enact_bin_cached" ] && cp -f "$_enact_bin_cached" "$_enact_bin_dst" 2>/dev/null; then
-              _enact_bin_count=$(( _enact_bin_count + 1 ))
-            else
-              _enact_bin_all=0
-              break
+        dest="${ENACT_BINARIES_DIR:?}/$P"
+        mkdir -p "$dest"
+        bins=(enact enve enact-ebpf-loader)
+        verify_bins() { printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+        dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
+        if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
+          cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
+          mkdir -p "$cdir"
+          ( flock -x 9
+            if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
+              rm -f "$cdir/.complete"
+              dl "$cdir" .tmp
+              for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
+              verify_bins "$cdir" && touch "$cdir/.complete"
             fi
-          done <<< "$_enact_bin_manifest"
-          if [ "$_enact_bin_all" -eq 1 ] && [ "$_enact_bin_count" -gt 0 ]; then
-            if printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet - >/dev/null 2>&1; then
-              _enact_bin_hit=1
-            else
-              _enact_bin_miss_reason="digest-mismatch"
-              echo "enact-bin fetch: host cache digest verification failed; falling back to network download" >&2
-            fi
-          fi
-        fi
-        if [ "$_enact_bin_hit" -ne 1 ]; then
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader" & _enact_fetch_p3=$!
-          _enact_fetch_rc=0
-          wait "$_enact_fetch_p1" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p2" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p3" || _enact_fetch_rc=$?
-          [ "$_enact_fetch_rc" -eq 0 ] || exit "$_enact_fetch_rc"
-          printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet -
-          if [ -n "$_enact_bin_cache_dir" ]; then
-            (
-              mkdir -p "$_enact_bin_cache_dir" 2>/dev/null || exit 0
-              [ -w "$_enact_bin_cache_dir" ] || exit 0
-              while IFS= read -r _enact_bin_line; do
-                [ -n "$_enact_bin_line" ] || continue
-                _enact_bin_sha="${_enact_bin_line%% *}"
-                _enact_bin_dst="${_enact_bin_line#* }"
-                _enact_bin_dst="${_enact_bin_dst# }"
-                _enact_bin_dst="${_enact_bin_dst#\*}"
-                _enact_bin_name="${_enact_bin_dst##*/}"
-                _enact_bin_target="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-                _enact_bin_tmp="$_enact_bin_target.tmp.$$"
-                if cp -f "$_enact_bin_dst" "$_enact_bin_tmp" 2>/dev/null; then
-                  chmod 0755 "$_enact_bin_tmp" 2>/dev/null || true
-                  mv -f "$_enact_bin_tmp" "$_enact_bin_target" 2>/dev/null || rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                else
-                  rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                fi
-              done <<< "$_enact_bin_manifest"
-            ) || true
-          fi
-        fi
-        _enact_bin_dt=$(( $(date +%s) - _enact_bin_t0 ))
-        if [ "$_enact_bin_hit" -eq 1 ]; then
-          echo "enact-bin fetch: cache=hit dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
-        elif [ -n "$_enact_bin_cache_dir" ]; then
-          echo "enact-bin fetch: cache=miss reason=$_enact_bin_miss_reason dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
+          ) 9>"$cdir/.lock"
+          cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
         else
-          echo "enact-bin fetch: cache=disabled elapsed=${_enact_bin_dt}s"
+          dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
         fi
-        chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
+        verify_bins "$dest"
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Install committed enact & enve builds
       run: |
         P="$(uname -s | tr '[:upper:]' '[:lower:]' | sed 's/^darwin$/macos/')-$(uname -m | sed 's/^arm64$/aarch64/')"
@@ -1530,6 +1429,8 @@ jobs:
           "$E" --version >/dev/null 2>&1 || { echo "::error title=No enact for $P::$E does not run on this $P runner; commit its build as bin/$P/enact"; exit 1; }
           "$E" ci install-binaries
         fi
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Verify Required Stage Results
       run: |
         set -eu
@@ -1866,6 +1767,7 @@ jobs:
         fi
         echo "enact-gate: all required stages passed"
       env:
+        ENACT_GATE_BINARY_DIGESTS_JSON: "{\"aarch64-linux\":\"sha256:c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd\",\"x86_64-linux\":\"sha256:dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35\"}"
         ENACT_GATE_DETECT_RESULT: ${{ needs.detect.result }}
         ENACT_GATE_EMPTY_PLAN: ${{ needs.detect.outputs.empty_plan }}
         ENACT_GATE_EXPECTED: ${{ needs.detect.outputs.gate_expected }}
@@ -1998,8 +1900,18 @@ jobs:
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
         export GIT_CONFIG_KEY_1=safe.directory
         export GIT_CONFIG_VALUE_1="$mirror"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
         base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         depth="${ENACT_HOST_FETCH_DEPTH:-50}"
         fetch_args=(--no-tags)
         if [ "$depth" != "0" ]; then
@@ -2009,7 +1921,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*|refs/pull/*|refs/tags/*) refs+=("+$GITHUB_REF:$GITHUB_REF") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             refs+=("+refs/heads/$base_ref:refs/heads/$base_ref")
         fi
         (
@@ -2025,7 +1937,7 @@ jobs:
                 *) ref_current="$target_sha" ;;
             esac
             base_missing=0
-            if [ -n "$base_ref" ] && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
+            if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
                 base_missing=1
             fi
             if [ -z "$(find "$mirror/HEAD" -mmin -1 2>/dev/null || true)" ] || [ "$ref_current" != "$target_sha" ] || [ "$base_missing" = 1 ] || ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
@@ -2038,6 +1950,9 @@ jobs:
                 if ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
                     git -C "$mirror" -c "http.extraheader=$header" fetch -q "${fetch_args[@]}" "$url" "$target_sha"
                 fi
+            fi
+            if is_sha1_hex "$pr_base_sha" && ! git -C "$mirror" cat-file -e "$pr_base_sha^{commit}" 2>/dev/null; then
+                git -C "$mirror" -c "http.extraheader=$header" fetch -q --no-tags --depth=1 "$url" "$pr_base_sha" 2>/dev/null || true
             fi
             touch "$mirror" "$mirror/HEAD" 2>/dev/null || true
         ) 9>"$mirror.lock"
@@ -2054,7 +1969,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*) mirror_branches+=("${GITHUB_REF#refs/heads/}") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             mirror_branches+=("$base_ref")
         fi
         if [ "${#mirror_branches[@]}" -gt 0 ]; then
@@ -2130,6 +2045,7 @@ jobs:
         ENACT_CONTROL_CHECKOUT_SHA: ${{ inputs.control_checkout_sha }}
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -2170,7 +2086,18 @@ jobs:
         export GIT_CONFIG_COUNT=1
         export GIT_CONFIG_KEY_0=safe.directory
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
+        base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         cd "$GITHUB_WORKSPACE"
         # shellcheck disable=SC2015
         find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
@@ -2220,11 +2147,19 @@ jobs:
         if [ "$narrow_cone" = 1 ]; then
             fetch_args+=(--filter=blob:none)
         fi
-        if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
-            git fetch -q "${fetch_args[@]}" origin "$target_sha"
-        else
-            git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
-                || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+        fetched=0
+        if is_sha1_hex "$pr_base_sha" && [ "$pr_base_sha" != "$target_sha" ]; then
+            if git fetch -q "${fetch_args[@]}" origin "$target_sha" "$pr_base_sha" 2>/dev/null; then
+                fetched=1
+            fi
+        fi
+        if [ "$fetched" -ne 1 ]; then
+            if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
+                git fetch -q "${fetch_args[@]}" origin "$target_sha"
+            else
+                git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
+                    || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+            fi
         fi
         if [ "${#cone[@]}" -gt 0 ]; then
             normalized=()
@@ -2269,6 +2204,7 @@ jobs:
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_FETCH_DEPTH: "1"
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -2279,116 +2215,35 @@ jobs:
       timeout-minutes: 5
       run: |
         set -euo pipefail
-        arch="$(uname -m)"
-        case "$arch" in
-          x86_64|amd64)
-            arch="x86_64"
-            S_enact="4d79be9c53c132dca8eb7355ee02f87a72c49c6ae6b444a5c69aaff00d3cab76"
-            S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
-            S_loader="912220adb2c61705b61e916b12731ccec1cf81f862dd3f9435e8961074331bb3"
-            ;;
-          aarch64|arm64)
-            arch="aarch64"
-            S_enact="47f49693264767d32b74c67405adefe33cea5209260e4904a773cd88e1e71afb"
-            S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
-            S_loader="26e525de661e6afa78cb400c3bd3e6defae766fa94f47c9641e022ce9de906ff"
-            ;;
-          *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+        case "$(uname -m)" in
+          aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
+          *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
         esac
-        mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-4a24790e454dc60d-cb-9c566929b171"
+        tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
-        _enact_bin_t0=$(date +%s)
-        _enact_bin_manifest=$(printf '%s  %s
-        %s  %s
-        %s  %s
-        ' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader")
-        _enact_bin_cache_root=""
-        if [ -n "${ENACT_HOST_CACHE:-}" ]; then
-          _enact_bin_cache_root="$ENACT_HOST_CACHE"
-        elif [ -z "${ENACT_HOST_CACHE+x}" ] && [ -d /cache/shared ]; then
-          _enact_bin_cache_root="/cache"
-        fi
-        _enact_bin_cache_dir=""
-        if [ -n "$_enact_bin_cache_root" ] && [ -d "$_enact_bin_cache_root" ]; then
-          _enact_bin_plat="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/^arm64$/aarch64/;s/^amd64$/x86_64/')"
-          _enact_bin_cache_dir="$_enact_bin_cache_root/shared/enact-bin/$_enact_bin_plat"
-        fi
-        _enact_bin_hit=0
-        _enact_bin_miss_reason="disabled"
-        if [ -n "$_enact_bin_cache_dir" ]; then
-          _enact_bin_miss_reason="missing"
-          _enact_bin_all=1
-          _enact_bin_count=0
-          while IFS= read -r _enact_bin_line; do
-            [ -n "$_enact_bin_line" ] || continue
-            _enact_bin_sha="${_enact_bin_line%% *}"
-            _enact_bin_dst="${_enact_bin_line#* }"
-            _enact_bin_dst="${_enact_bin_dst# }"
-            _enact_bin_dst="${_enact_bin_dst#\*}"
-            _enact_bin_name="${_enact_bin_dst##*/}"
-            _enact_bin_cached="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-            case "$_enact_bin_sha" in
-              *[!0-9a-fA-F]*|"") _enact_bin_all=0; break ;;
-            esac
-            if [ -f "$_enact_bin_cached" ] && cp -f "$_enact_bin_cached" "$_enact_bin_dst" 2>/dev/null; then
-              _enact_bin_count=$(( _enact_bin_count + 1 ))
-            else
-              _enact_bin_all=0
-              break
+        dest="${ENACT_BINARIES_DIR:?}/$P"
+        mkdir -p "$dest"
+        bins=(enact enve enact-ebpf-loader)
+        verify_bins() { printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+        dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
+        if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
+          cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
+          mkdir -p "$cdir"
+          ( flock -x 9
+            if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
+              rm -f "$cdir/.complete"
+              dl "$cdir" .tmp
+              for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
+              verify_bins "$cdir" && touch "$cdir/.complete"
             fi
-          done <<< "$_enact_bin_manifest"
-          if [ "$_enact_bin_all" -eq 1 ] && [ "$_enact_bin_count" -gt 0 ]; then
-            if printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet - >/dev/null 2>&1; then
-              _enact_bin_hit=1
-            else
-              _enact_bin_miss_reason="digest-mismatch"
-              echo "enact-bin fetch: host cache digest verification failed; falling back to network download" >&2
-            fi
-          fi
-        fi
-        if [ "$_enact_bin_hit" -ne 1 ]; then
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader" & _enact_fetch_p3=$!
-          _enact_fetch_rc=0
-          wait "$_enact_fetch_p1" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p2" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p3" || _enact_fetch_rc=$?
-          [ "$_enact_fetch_rc" -eq 0 ] || exit "$_enact_fetch_rc"
-          printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet -
-          if [ -n "$_enact_bin_cache_dir" ]; then
-            (
-              mkdir -p "$_enact_bin_cache_dir" 2>/dev/null || exit 0
-              [ -w "$_enact_bin_cache_dir" ] || exit 0
-              while IFS= read -r _enact_bin_line; do
-                [ -n "$_enact_bin_line" ] || continue
-                _enact_bin_sha="${_enact_bin_line%% *}"
-                _enact_bin_dst="${_enact_bin_line#* }"
-                _enact_bin_dst="${_enact_bin_dst# }"
-                _enact_bin_dst="${_enact_bin_dst#\*}"
-                _enact_bin_name="${_enact_bin_dst##*/}"
-                _enact_bin_target="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-                _enact_bin_tmp="$_enact_bin_target.tmp.$$"
-                if cp -f "$_enact_bin_dst" "$_enact_bin_tmp" 2>/dev/null; then
-                  chmod 0755 "$_enact_bin_tmp" 2>/dev/null || true
-                  mv -f "$_enact_bin_tmp" "$_enact_bin_target" 2>/dev/null || rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                else
-                  rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                fi
-              done <<< "$_enact_bin_manifest"
-            ) || true
-          fi
-        fi
-        _enact_bin_dt=$(( $(date +%s) - _enact_bin_t0 ))
-        if [ "$_enact_bin_hit" -eq 1 ]; then
-          echo "enact-bin fetch: cache=hit dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
-        elif [ -n "$_enact_bin_cache_dir" ]; then
-          echo "enact-bin fetch: cache=miss reason=$_enact_bin_miss_reason dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
+          ) 9>"$cdir/.lock"
+          cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
         else
-          echo "enact-bin fetch: cache=disabled elapsed=${_enact_bin_dt}s"
+          dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
         fi
-        chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
+        verify_bins "$dest"
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Install committed enact & enve builds
       run: |
         P="$(uname -s | tr '[:upper:]' '[:lower:]' | sed 's/^darwin$/macos/')-$(uname -m | sed 's/^arm64$/aarch64/')"
@@ -2407,6 +2262,8 @@ jobs:
           "$E" --version >/dev/null 2>&1 || { echo "::error title=No enact for $P::$E does not run on this $P runner; commit its build as bin/$P/enact"; exit 1; }
           "$E" ci install-binaries
         fi
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Ensure enve & enact CLI on PATH
       id: setup-runner
       run: enact ci setup-runner
@@ -2508,6 +2365,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.matrix }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2533,6 +2392,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_icons__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2562,6 +2423,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_icons__build__langfuse_native__build__lang_132f698f }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2588,6 +2451,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_icons__build__langfuse_shared__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2615,6 +2480,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_icons__build__langfuse_shared__build__repo_bf8d6583 }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2641,6 +2508,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_native__build__langfuse_shared__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2668,6 +2537,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_native__build__langfuse_shared__build__rep_ce6c6e4a }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2693,6 +2564,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_shared__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2719,6 +2592,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__langfuse_shared__build__repo_eslint_plugin__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2744,6 +2619,8 @@ jobs:
       matrix: ${{ needs.detect.outputs.built__repo_eslint_plugin__build }}
       pin_reach_age_sha256: ${{ inputs.pin_reach_age_sha256 }}
       pin_reach_map_sha256: ${{ inputs.pin_reach_map_sha256 }}
+      plan_artifact_id: ${{ needs.detect.outputs.plan_artifact_id }}
+      plan_sha256: ${{ needs.detect.outputs.plan_sha256 }}
       reach_map_ready: ${{ needs.detect.outputs.reach_map_ready }}
       recording_reach_artifact: ${{ needs.detect.outputs.recording_reach_artifact }}
       recording_reach_ready: ${{ needs.detect.outputs.recording_reach_ready }}
@@ -2817,8 +2694,18 @@ jobs:
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
         export GIT_CONFIG_KEY_1=safe.directory
         export GIT_CONFIG_VALUE_1="$mirror"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
         base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         depth="${ENACT_HOST_FETCH_DEPTH:-50}"
         fetch_args=(--no-tags)
         if [ "$depth" != "0" ]; then
@@ -2828,7 +2715,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*|refs/pull/*|refs/tags/*) refs+=("+$GITHUB_REF:$GITHUB_REF") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             refs+=("+refs/heads/$base_ref:refs/heads/$base_ref")
         fi
         (
@@ -2844,7 +2731,7 @@ jobs:
                 *) ref_current="$target_sha" ;;
             esac
             base_missing=0
-            if [ -n "$base_ref" ] && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
+            if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && ! git -C "$mirror" rev-parse --verify -q "refs/heads/$base_ref^{commit}" >/dev/null 2>&1; then
                 base_missing=1
             fi
             if [ -z "$(find "$mirror/HEAD" -mmin -1 2>/dev/null || true)" ] || [ "$ref_current" != "$target_sha" ] || [ "$base_missing" = 1 ] || ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
@@ -2857,6 +2744,9 @@ jobs:
                 if ! git -C "$mirror" cat-file -e "$target_sha^{commit}" 2>/dev/null; then
                     git -C "$mirror" -c "http.extraheader=$header" fetch -q "${fetch_args[@]}" "$url" "$target_sha"
                 fi
+            fi
+            if is_sha1_hex "$pr_base_sha" && ! git -C "$mirror" cat-file -e "$pr_base_sha^{commit}" 2>/dev/null; then
+                git -C "$mirror" -c "http.extraheader=$header" fetch -q --no-tags --depth=1 "$url" "$pr_base_sha" 2>/dev/null || true
             fi
             touch "$mirror" "$mirror/HEAD" 2>/dev/null || true
         ) 9>"$mirror.lock"
@@ -2873,7 +2763,7 @@ jobs:
         case "${GITHUB_REF:-}" in
             refs/heads/*) mirror_branches+=("${GITHUB_REF#refs/heads/}") ;;
         esac
-        if [ -n "$base_ref" ] && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
+        if [ -n "$base_ref" ] && ! is_sha1_hex "$base_ref" && [ "refs/heads/$base_ref" != "${GITHUB_REF:-}" ]; then
             mirror_branches+=("$base_ref")
         fi
         if [ "${#mirror_branches[@]}" -gt 0 ]; then
@@ -2949,6 +2839,7 @@ jobs:
         ENACT_CONTROL_CHECKOUT_SHA: ${{ inputs.control_checkout_sha }}
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -3020,7 +2911,18 @@ jobs:
         export GIT_CONFIG_COUNT=1
         export GIT_CONFIG_KEY_0=safe.directory
         export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+        is_sha1_hex() {
+            [ "${#1}" -eq 40 ] || return 1
+            case "$1" in
+                *[!0-9a-fA-F]*) return 1 ;;
+            esac
+        }
         header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$ENACT_GIT_TOKEN" | base64 | tr -d '\n')"
+        base_ref="${GITHUB_BASE_REF:-${ENACT_BASE_REF:-}}"
+        pr_base_sha="${ENACT_PR_BASE_SHA:-}"
+        if [ -z "$pr_base_sha" ] && is_sha1_hex "$base_ref"; then
+            pr_base_sha="$base_ref"
+        fi
         cd "$GITHUB_WORKSPACE"
         # shellcheck disable=SC2015
         find . -mindepth 1 -maxdepth 1 -exec rm -rf {} +
@@ -3070,11 +2972,19 @@ jobs:
         if [ "$narrow_cone" = 1 ]; then
             fetch_args+=(--filter=blob:none)
         fi
-        if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
-            git fetch -q "${fetch_args[@]}" origin "$target_sha"
-        else
-            git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
-                || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+        fetched=0
+        if is_sha1_hex "$pr_base_sha" && [ "$pr_base_sha" != "$target_sha" ]; then
+            if git fetch -q "${fetch_args[@]}" origin "$target_sha" "$pr_base_sha" 2>/dev/null; then
+                fetched=1
+            fi
+        fi
+        if [ "$fetched" -ne 1 ]; then
+            if [ -n "${ENACT_CONTROL_CHECKOUT_SHA:-}" ]; then
+                git fetch -q "${fetch_args[@]}" origin "$target_sha"
+            else
+                git fetch -q "${fetch_args[@]}" origin "$target_sha" 2>/dev/null \
+                    || git fetch -q "${fetch_args[@]}" origin "$GITHUB_REF"
+            fi
         fi
         if [ "${#cone[@]}" -gt 0 ]; then
             normalized=()
@@ -3119,6 +3029,7 @@ jobs:
         ENACT_CONTROL_PIN_REQUIRED: ${{ inputs.control_pin_required }}
         ENACT_FETCH_DEPTH: "1"
         ENACT_GIT_TOKEN: ${{ github.token }}
+        ENACT_PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
         ENACT_SPARSE_CONE: |-
           .enact
           cue.mod
@@ -3160,116 +3071,35 @@ jobs:
       timeout-minutes: 5
       run: |
         set -euo pipefail
-        arch="$(uname -m)"
-        case "$arch" in
-          x86_64|amd64)
-            arch="x86_64"
-            S_enact="4d79be9c53c132dca8eb7355ee02f87a72c49c6ae6b444a5c69aaff00d3cab76"
-            S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
-            S_loader="912220adb2c61705b61e916b12731ccec1cf81f862dd3f9435e8961074331bb3"
-            ;;
-          aarch64|arm64)
-            arch="aarch64"
-            S_enact="47f49693264767d32b74c67405adefe33cea5209260e4904a773cd88e1e71afb"
-            S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
-            S_loader="26e525de661e6afa78cb400c3bd3e6defae766fa94f47c9641e022ce9de906ff"
-            ;;
-          *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+        case "$(uname -m)" in
+          aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
+          *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
         esac
-        mkdir -p "bin/linux-${arch}"
-        tag="enact-bin-4a24790e454dc60d-cb-9c566929b171"
+        tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
         base="https://github.com/tonky/langfuse/releases/download/$tag"
-        _enact_bin_t0=$(date +%s)
-        _enact_bin_manifest=$(printf '%s  %s
-        %s  %s
-        %s  %s
-        ' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader")
-        _enact_bin_cache_root=""
-        if [ -n "${ENACT_HOST_CACHE:-}" ]; then
-          _enact_bin_cache_root="$ENACT_HOST_CACHE"
-        elif [ -z "${ENACT_HOST_CACHE+x}" ] && [ -d /cache/shared ]; then
-          _enact_bin_cache_root="/cache"
-        fi
-        _enact_bin_cache_dir=""
-        if [ -n "$_enact_bin_cache_root" ] && [ -d "$_enact_bin_cache_root" ]; then
-          _enact_bin_plat="$(uname -s | tr '[:upper:]' '[:lower:]')-$(uname -m | sed 's/^arm64$/aarch64/;s/^amd64$/x86_64/')"
-          _enact_bin_cache_dir="$_enact_bin_cache_root/shared/enact-bin/$_enact_bin_plat"
-        fi
-        _enact_bin_hit=0
-        _enact_bin_miss_reason="disabled"
-        if [ -n "$_enact_bin_cache_dir" ]; then
-          _enact_bin_miss_reason="missing"
-          _enact_bin_all=1
-          _enact_bin_count=0
-          while IFS= read -r _enact_bin_line; do
-            [ -n "$_enact_bin_line" ] || continue
-            _enact_bin_sha="${_enact_bin_line%% *}"
-            _enact_bin_dst="${_enact_bin_line#* }"
-            _enact_bin_dst="${_enact_bin_dst# }"
-            _enact_bin_dst="${_enact_bin_dst#\*}"
-            _enact_bin_name="${_enact_bin_dst##*/}"
-            _enact_bin_cached="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-            case "$_enact_bin_sha" in
-              *[!0-9a-fA-F]*|"") _enact_bin_all=0; break ;;
-            esac
-            if [ -f "$_enact_bin_cached" ] && cp -f "$_enact_bin_cached" "$_enact_bin_dst" 2>/dev/null; then
-              _enact_bin_count=$(( _enact_bin_count + 1 ))
-            else
-              _enact_bin_all=0
-              break
+        dest="${ENACT_BINARIES_DIR:?}/$P"
+        mkdir -p "$dest"
+        bins=(enact enve enact-ebpf-loader)
+        verify_bins() { printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+        dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
+        if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
+          cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
+          mkdir -p "$cdir"
+          ( flock -x 9
+            if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
+              rm -f "$cdir/.complete"
+              dl "$cdir" .tmp
+              for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
+              verify_bins "$cdir" && touch "$cdir/.complete"
             fi
-          done <<< "$_enact_bin_manifest"
-          if [ "$_enact_bin_all" -eq 1 ] && [ "$_enact_bin_count" -gt 0 ]; then
-            if printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet - >/dev/null 2>&1; then
-              _enact_bin_hit=1
-            else
-              _enact_bin_miss_reason="digest-mismatch"
-              echo "enact-bin fetch: host cache digest verification failed; falling back to network download" >&2
-            fi
-          fi
-        fi
-        if [ "$_enact_bin_hit" -ne 1 ]; then
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact" & _enact_fetch_p1=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve" & _enact_fetch_p2=$!
-          curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader" & _enact_fetch_p3=$!
-          _enact_fetch_rc=0
-          wait "$_enact_fetch_p1" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p2" || _enact_fetch_rc=$?
-          wait "$_enact_fetch_p3" || _enact_fetch_rc=$?
-          [ "$_enact_fetch_rc" -eq 0 ] || exit "$_enact_fetch_rc"
-          printf '%s\n' "$_enact_bin_manifest" | sha256sum -c --quiet -
-          if [ -n "$_enact_bin_cache_dir" ]; then
-            (
-              mkdir -p "$_enact_bin_cache_dir" 2>/dev/null || exit 0
-              [ -w "$_enact_bin_cache_dir" ] || exit 0
-              while IFS= read -r _enact_bin_line; do
-                [ -n "$_enact_bin_line" ] || continue
-                _enact_bin_sha="${_enact_bin_line%% *}"
-                _enact_bin_dst="${_enact_bin_line#* }"
-                _enact_bin_dst="${_enact_bin_dst# }"
-                _enact_bin_dst="${_enact_bin_dst#\*}"
-                _enact_bin_name="${_enact_bin_dst##*/}"
-                _enact_bin_target="$_enact_bin_cache_dir/${_enact_bin_name}-${_enact_bin_sha}"
-                _enact_bin_tmp="$_enact_bin_target.tmp.$$"
-                if cp -f "$_enact_bin_dst" "$_enact_bin_tmp" 2>/dev/null; then
-                  chmod 0755 "$_enact_bin_tmp" 2>/dev/null || true
-                  mv -f "$_enact_bin_tmp" "$_enact_bin_target" 2>/dev/null || rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                else
-                  rm -f "$_enact_bin_tmp" 2>/dev/null || true
-                fi
-              done <<< "$_enact_bin_manifest"
-            ) || true
-          fi
-        fi
-        _enact_bin_dt=$(( $(date +%s) - _enact_bin_t0 ))
-        if [ "$_enact_bin_hit" -eq 1 ]; then
-          echo "enact-bin fetch: cache=hit dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
-        elif [ -n "$_enact_bin_cache_dir" ]; then
-          echo "enact-bin fetch: cache=miss reason=$_enact_bin_miss_reason dir=$_enact_bin_cache_dir elapsed=${_enact_bin_dt}s"
+          ) 9>"$cdir/.lock"
+          cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
         else
-          echo "enact-bin fetch: cache=disabled elapsed=${_enact_bin_dt}s"
+          dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
         fi
-        chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
+        verify_bins "$dest"
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Install committed enact & enve builds
       run: |
         P="$(uname -s | tr '[:upper:]' '[:lower:]' | sed 's/^darwin$/macos/')-$(uname -m | sed 's/^arm64$/aarch64/')"
@@ -3288,6 +3118,8 @@ jobs:
           "$E" --version >/dev/null 2>&1 || { echo "::error title=No enact for $P::$E does not run on this $P runner; commit its build as bin/$P/enact"; exit 1; }
           "$E" ci install-binaries
         fi
+      env:
+        ENACT_BINARIES_DIR: ${{ runner.temp }}/enact-bin
     - name: Ensure enve & enact CLI on PATH
       id: setup-runner
       run: enact ci setup-runner

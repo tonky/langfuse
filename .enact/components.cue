@@ -127,6 +127,7 @@ pipeline: {
 					outputs: {
 						paths: ["ee/dist"]
 						key: ["ee/**", "packages/shared/src/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+						exclude: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/tests/**"]
 						arch_independent: true
 					}
 					tasks: [{command: "pnpm --filter @langfuse/ee exec tsc --sourceMap"}]
@@ -224,6 +225,7 @@ pipeline: {
 					outputs: {
 						paths: ["packages/icons/dist"]
 						key: ["packages/icons/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+						exclude: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/tests/**"]
 						arch_independent: true
 					}
 					tasks: [{command: "pnpm --filter @langfuse/icons run build", timeout: "15m"}]
@@ -320,6 +322,7 @@ pipeline: {
 				cpus:      2
 				memory_mb: 4096
 			}
+			record_resources: resources
 			watch_paths: ["packages/shared/**", ".enact/env/pg-redis/**"]
 			workspace_scope: include: ["ai-gateway/tests/fixtures/cost-cases.json", "packages/config-oxlint/**"]
 			depends_on: ["@repo/eslint-plugin", "@repo/typescript-config", "js-root"]
@@ -347,6 +350,7 @@ pipeline: {
 					outputs: {
 						paths: ["packages/shared/dist"]
 						key: ["packages/shared/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+						exclude: ["**/*.test.*", "**/*.spec.*", "**/__tests__/**", "**/tests/**"]
 						arch_independent: true
 					}
 					tasks: [{command: "pnpm --filter @langfuse/shared exec tsc --sourceMap"}]
@@ -355,6 +359,7 @@ pipeline: {
 					name:             "run shared tests"
 					environment_file: ".enact/env/pg-redis/enve.cue"
 					needs:            ["build"]
+					pr_pass_reuse:    true
 					recorded_by:      ["enact-node", "enact-trace"]
 					tasks: [{
 						command: "\"$ENACT_EXE\" helper vitest --arg=--retry=2 {relative_targets}"
@@ -462,16 +467,18 @@ pipeline: {
 					}]
 				}
 				test_client: {
-					name:        "run web Vitest client suite"
-					services:    false
-					shards:      4
-					recorder:    "own_linux"
-					recorded_by: ["enact-node", "enact-trace"]
-					needs:       ["@langfuse/icons:build", "@langfuse/shared:build"]
+					name:          "run web Vitest client suite"
+					services:      false
+					shards:        4
+					pr_pass_reuse: true
+					recorder:      "own_linux"
+					recorded_by:   ["enact-node", "enact-trace"]
+					needs:         ["@langfuse/icons:build", "@langfuse/shared:build"]
 					resources: {
 						cpus:      2
 						memory_mb: 4096
 					}
+					record_resources: resources
 					target_scope: {
 						tests:            ["web/src/**/*.clienttest.ts", "web/src/**/*.clienttest.tsx"]
 						incidental_reads: ["worker/package.json", "worker/tsconfig.json"]
@@ -495,6 +502,7 @@ pipeline: {
 					name:             "run web Vitest server suite"
 					environment_file: ".enact/env/services/enve.cue"
 					shards:           8
+					pr_pass_reuse:    true
 					recorder:         "own_linux"
 					recorded_by:      ["enact-node", "enact-trace"]
 					needs:            ["@langfuse/icons:build", "@langfuse/shared:build"]
@@ -502,6 +510,7 @@ pipeline: {
 						cpus:      2
 						memory_mb: 5120
 					}
+					record_resources: resources
 					target_scope: {
 						tests: ["web/src/**/*.servertest.ts", "web/src/**/*.servertest.tsx"]
 						exclude: [
@@ -643,7 +652,7 @@ pipeline: {
 					outputs: {
 						paths: ["worker/dist"]
 						key: ["worker/**", "packages/shared/src/**", "packages/native/src/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
-						exclude: ["worker/src/**/*.test.ts"]
+						exclude: ["worker/src/**/*.test.ts", "packages/shared/src/**/*.test.ts"]
 					}
 					tasks: [{
 						command: "pnpm --filter worker exec tsc --sourceMap"
@@ -662,11 +671,13 @@ pipeline: {
 				test: {
 					name:             "run tests"
 					environment_file: ".enact/env/services/enve.cue"
+					pr_pass_reuse:    true
 					recorded_by:      ["enact-node", "enact-trace"]
 					resources: {
 						cpus:      2
 						memory_mb: 5120
 					}
+					record_resources: resources
 					needs: ["@langfuse/shared:build", "@langfuse/native:build"]
 					tasks: [
 						{
@@ -706,6 +717,7 @@ pipeline: {
 				cpus:      2
 				memory_mb: 6144
 			}
+			record_resources: resources
 			services: {
 				postgres:   pipeline.services.postgres
 				redis:      pipeline.services.redis
@@ -717,6 +729,7 @@ pipeline: {
 					name:             "run web HTTP API and server e2e suite"
 					environment_file: ".enact/env/services/enve.cue"
 					shards:           4
+					pr_pass_reuse:    true
 					recorder:         "own_linux"
 					recorded_by:      ["enact-node", "enact-trace"]
 					needs:            ["web:build", "worker:build"]

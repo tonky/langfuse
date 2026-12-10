@@ -3,7 +3,8 @@ package enact
 pipeline: {
 	ci: {
 		gate:           true
-		soft_placement: {fallback_seconds: 15}
+		plan_artifact:  true
+		soft_placement: {fallback_seconds: 15, ranked_fallback: true, weight_by_planned_host: true}
 		scheduler: {makespan_tolerance: 1.05, default_task_sec: 180}
 		history: {workflow: ".github/workflows/ci.yml"}
 		concurrency: {
@@ -23,33 +24,37 @@ pipeline: {
 			branch:     "enact"
 		}
 		binaries: {
+			dest:   "job_local"
 			inputs: [".enact/ci.cue"]
 			fetch: """
 				set -euo pipefail
-				arch="$(uname -m)"
-				case "$arch" in
-				  x86_64|amd64)
-				    arch="x86_64"
-				    S_enact="4d79be9c53c132dca8eb7355ee02f87a72c49c6ae6b444a5c69aaff00d3cab76"
-				    S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"
-				    S_loader="912220adb2c61705b61e916b12731ccec1cf81f862dd3f9435e8961074331bb3"
-				    ;;
-				  aarch64|arm64)
-				    arch="aarch64"
-				    S_enact="47f49693264767d32b74c67405adefe33cea5209260e4904a773cd88e1e71afb"
-				    S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"
-				    S_loader="26e525de661e6afa78cb400c3bd3e6defae766fa94f47c9641e022ce9de906ff"
-				    ;;
-				  *) echo "unsupported arch: $arch" >&2; exit 1 ;;
+				case "$(uname -m)" in
+				  aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
+				  *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
 				esac
-				mkdir -p "bin/linux-${arch}"
-				tag="enact-bin-4a24790e454dc60d-cb-9c566929b171"
+				tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
 				base="https://github.com/tonky/langfuse/releases/download/$tag"
-				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-linux-${arch}" -o "bin/linux-${arch}/enact"
-				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enve-linux-${arch}" -o "bin/linux-${arch}/enve"
-				curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/enact-ebpf-loader-linux-${arch}" -o "bin/linux-${arch}/enact-ebpf-loader"
-				printf '%s  %s\n%s  %s\n%s  %s\n' "$S_enact" "bin/linux-${arch}/enact" "$S_enve" "bin/linux-${arch}/enve" "$S_loader" "bin/linux-${arch}/enact-ebpf-loader" | sha256sum -c --quiet -
-				chmod +x "bin/linux-${arch}/enact" "bin/linux-${arch}/enve" "bin/linux-${arch}/enact-ebpf-loader"
+				dest="${ENACT_BINARIES_DIR:?}/$P"
+				mkdir -p "$dest"
+				bins=(enact enve enact-ebpf-loader)
+				verify_bins() { printf '%s  %s\\n%s  %s\\n%s  %s\\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+				dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
+				if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
+				  cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
+				  mkdir -p "$cdir"
+				  ( flock -x 9
+				    if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
+				      rm -f "$cdir/.complete"
+				      dl "$cdir" .tmp
+				      for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
+				      verify_bins "$cdir" && touch "$cdir/.complete"
+				    fi
+				  ) 9>"$cdir/.lock"
+				  cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
+				else
+				  dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
+				fi
+				verify_bins "$dest"
 				"""
 		}
 		workers: {
@@ -68,7 +73,7 @@ pipeline: {
 			// 	tier:            "dedicated"
 			// 	available:       1
 			// 	cost_per_min:    0.010
-			// 	throughput:      1.35
+			// 	throughput:      1.6
 			// 	timeout_minutes: 60
 			// 	pool: {
 			// 		cpus:      16
@@ -106,7 +111,7 @@ pipeline: {
 				}
 			}
 			l7: {
-				labels: ["self-hosted", "Linux", "X64", "tonky-ci"], host_id: "l7", tier: "dedicated", available: 1, cost_per_min: 0.006, throughput: 0.95, timeout_minutes: 60
+				labels: ["self-hosted", "Linux", "X64", "tonky-ci"], host_id: "l7", tier: "dedicated", available: 1, cost_per_min: 0.006, throughput: 1.35, timeout_minutes: 60
 				pool: {
 					cpus: 16, memory_mb: 13312
 					quantization: {
