@@ -187,6 +187,7 @@ pipeline: {
 					outputs: {
 						paths: ["packages/eslint-plugin/dist"]
 						key: ["packages/eslint-plugin/**", "package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+						exclude: ["packages/eslint-plugin/**/*.test.ts", "packages/eslint-plugin/**/*.spec.ts"]
 						arch_independent: true
 					}
 					tasks: [{command: "pnpm --filter @repo/eslint-plugin run build"}]
