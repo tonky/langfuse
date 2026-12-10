@@ -551,3 +551,5 @@ ruleTester.run("no-null-render", rule, {
     },
   ],
 });
+
+// canary g119 leaf proof
