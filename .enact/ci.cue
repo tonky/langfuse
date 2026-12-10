@@ -29,28 +29,30 @@ pipeline: {
 			fetch: """
 				set -euo pipefail
 				case "$(uname -m)" in
-				  aarch64|arm64) P=linux-aarch64; S_enact="c88fe965bf9b782e45c3c6f20a9e0cd9e720628384256ed02468c1405fc4a0bd"; S_enve="d78635dbc6e4b4b53a1513803adc8820bd35a6502cc2b338b48619423d6b155c"; S_loader="6ab495758038232a297acf4189f9a304e8b1221c3a2312363c14cf146ffdeb50" ;;
-				  *) P=linux-x86_64; S_enact="dfdf28f7f4b84762400169860a239b73cdc46300d1592d7be5c83125afabfd35"; S_enve="7180ed5031992354190f1378012af6817391dbe3a61892c9d102c84dbfa05f5a"; S_loader="6395cdfda9a043813803894cde8c6d2a3e0d8e38b894b231e4ac4ed35a6efd44" ;;
+				  aarch64|arm64) P=linux-aarch64; S_enact="cd807c9127dafc05cf2d893dc138df9a55159194768b215f32a93c835a9bf803"; S_enve="9dbb6bac081c80b786738bc586142969dfbca34e7d073487386f75ff862dcf1e"; S_loader="ca7a385b6309303d757a58a163bb771c1278592c1443bb3430f9ff471bc4aa2c" ;;
+				  *) P=linux-x86_64; S_enact="fdcf921bb8478e20e24a82f9c0ff9f9e2e2c7760a9eab8bb5bcf77ab1a36c2c1"; S_enve="485f6451b6ebdeed4fc5fb977aba43df036553cb8581bdac00072f9493a2bfb4"; S_loader="d1a3b76dc678e84c1afa551997382ae6937da24072e2346f0cce49e8978d60c8" ;;
 				esac
-				tag="enact-bin-1e7530cc60ce3262-cb-9c566929b171"
+				tag="enact-bin-2c27da2794f95b22-cb-9c566929b171"
 				base="https://github.com/tonky/langfuse/releases/download/$tag"
 				dest="${ENACT_BINARIES_DIR:?}/$P"
 				mkdir -p "$dest"
 				bins=(enact enve enact-ebpf-loader)
-				verify_bins() { printf '%s  %s\\n%s  %s\\n%s  %s\\n' "$S_enact" "$1/enact" "$S_enve" "$1/enve" "$S_loader" "$1/enact-ebpf-loader" | sha256sum -c --quiet -; }
+				verify_bins() { local s="${2:-}"; printf '%s  %s\\n%s  %s\\n%s  %s\\n' "$S_enact" "$1/enact$s" "$S_enve" "$1/enve$s" "$S_loader" "$1/enact-ebpf-loader$s" | sha256sum -c --quiet -; }
 				dl() { for b in "${bins[@]}"; do curl -fsSL --retry 4 --retry-all-errors --retry-delay 2 --connect-timeout 20 --max-time 120 "$base/$b-$P" -o "$1/$b$2"; done; }
 				if [ -n "${ENACT_HOST_CACHE:-}" ] && [ -d "$ENACT_HOST_CACHE" ]; then
 				  cdir="$ENACT_HOST_CACHE/shared/enact-bin/$tag/$P"
 				  mkdir -p "$cdir"
 				  ( flock -x 9
+				    trap 'rm -f "$cdir"/*.tmp.$$' EXIT
 				    if [ ! -f "$cdir/.complete" ] || ! verify_bins "$cdir"; then
 				      rm -f "$cdir/.complete"
-				      dl "$cdir" .tmp
-				      for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp" && mv -f "$cdir/$b.tmp" "$cdir/$b"; done
-				      verify_bins "$cdir" && touch "$cdir/.complete"
+				      dl "$cdir" ".tmp.$$"
+				      verify_bins "$cdir" ".tmp.$$"
+				      for b in "${bins[@]}"; do chmod +x "$cdir/$b.tmp.$$" && mv -f "$cdir/$b.tmp.$$" "$cdir/$b"; done
+				      touch "$cdir/.complete"
 				    fi
+				    cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
 				  ) 9>"$cdir/.lock"
-				  cp -p "$cdir/enact" "$cdir/enve" "$cdir/enact-ebpf-loader" "$dest/"
 				else
 				  dl "$dest" "" && chmod +x "$dest/enact" "$dest/enve" "$dest/enact-ebpf-loader"
 				fi
